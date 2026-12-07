@@ -35,15 +35,15 @@ h1{position:absolute;left:28px;top:54px;font-weight:300;font-size:28px;line-heig
 <div class="wrap" id="wrap"><div class="sheet" id="sheet">
 <div class="top">I I &nbsp; M A R K &nbsp;·&nbsp; M O T I O N &nbsp;·&nbsp; S K E T C H</div><div class="dot"></div>
 <h1>Frame strips, six variants.</h1>
-<p class="sub">Drawn from the real ii mark. Same six frames in every strip (seconds shown under each): the dots light down the spine and the left dot ends it. Only colour and style differ.</p>
+<p class="sub">Drawn from the real ii mark. Same six frames in every strip (seconds shown under each): the light starts at the big main dot, goes out down the spine and comes back to end on the main dot. Only colour and style differ.</p>
 <div id="rows"></div>
 <div class="sig">ᑕᐣᓯ</div>
 </div></div>
 <div class="nav"><a href="../">live page, all six moving</a><a href="../ii-mark-animation-family.mp4">MP4</a></div>
 <script src="../anim.js"></script>
 <script>
-var A=IIAnim, rows=document.getElementById('rows'), times=[0.3,0.9,1.5,2.1,2.9,4.0];
-var notes={main:'reference · red night · the approved mark',amber:'amber glow',disks:'flat disks, hollow until lit',teal:'teal glow',tealred:'teal at the top, red at the end',redteal:'red at the top, teal at the end',pulse:'amber with a ring pulse at each dot'};
+var A=IIAnim, rows=document.getElementById('rows'), times=[0.1,0.9,2.0,2.9,3.8,5.0];
+var notes={main:'reference · red night · the approved mark',amber:'amber glow',disks:'flat disks, hollow until lit',teal:'teal glow',tealred:'teal at the start, red at the end',redteal:'red at the start, teal at the end',pulse:'amber with a ring pulse at each dot'};
 ['main'].concat(A.ORDER).forEach(function(id,k){
   var v=A.V[id], r=document.createElement('div'); r.className='row'; r.style.top=(150+k*148)+'px';
   r.innerHTML='<div class="l">'+(id==='main'?'MAIN':v.n)+' · '+v.label.toUpperCase()+'<span>'+notes[id]+'</span></div><div class="strip"></div>';

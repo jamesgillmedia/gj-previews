@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" style="background:#060304">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060304">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>ii mark animation · six modes · Gill James</title>
+<style>
+@font-face{font-family:"Poppins";src:url("fonts/poppins-Light.woff2") format("woff2");font-weight:300}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"NCA";src:url("fonts/NotoSansCanAb.ttf")}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#060304;color:#D9626C;font-family:"Poppins",Helvetica,Arial,sans-serif;font-weight:300}
+body{padding:22px 12px 40px;max-width:760px;margin:0 auto}
+.top{font-size:11px;letter-spacing:.32em;font-weight:400;display:flex;justify-content:space-between;align-items:center;padding:0 6px}
+.dot{width:12px;height:12px;border-radius:50%;background:#FF4457}
+h1{font-weight:300;font-size:28px;line-height:1.1;margin:22px 6px 6px;color:#E8747E}
+.sub{font-size:13px;line-height:1.45;color:#B0555C;max-width:40em;padding:0 6px}
+.mode{margin-top:26px;border:1px solid #3a1a1c;padding:12px 8px 12px}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 4px 8px;flex-wrap:wrap}
+.mh .t{font-size:13px;letter-spacing:.2em;font-weight:400;color:#E8747E}
+.mh .t b{font-weight:400;color:#8a3a40;margin-right:6px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.sw span{display:flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.08em;color:#B0555C;white-space:nowrap}
+.sw i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid rgba(255,68,87,.35)}
+.map{font-size:11px;line-height:1.4;color:#9a474e;padding:0 4px 8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tile{position:relative;border:1px solid rgba(255,68,87,.18);padding:4px 2px 6px;cursor:pointer;appearance:none;-webkit-appearance:none;color:inherit;font:inherit;text-align:center}
+.tile .mk{height:150px}
+.tile .nm{font-size:9.5px;letter-spacing:.1em;margin-top:3px}
+.foot{margin-top:22px;font-size:12px;line-height:1.7;color:#9a474e;padding:0 6px}
+.foot a{color:#E8747E;border-bottom:1px solid #6a2a30;text-decoration:none;display:inline-block;padding:3px 0;margin-right:14px}
+.sig{margin-top:18px;font-family:"NCA",sans-serif;font-size:18px;color:#E8747E;padding:0 6px}
+#ov{position:fixed;inset:0;background:#060304;display:none;z-index:9;flex-direction:column;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#ov.on{display:flex}
+#ov .big{width:min(92vw,520px);height:min(76vh,860px)}
+#ov .cap{margin-top:10px;font-size:13px;letter-spacing:.2em}
+#ov .x{position:absolute;right:16px;top:14px;width:44px;height:44px;border:1px solid #5a2226;border-radius:50%;background:#0b0506;color:#E8747E;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+#ov .tp{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;letter-spacing:.2em;color:#7a3238}
+/* recording layouts */
+body.rec{padding:0;max-width:none;overflow:hidden}
+body.rec .top,body.rec h1,body.rec .sub,body.rec .foot,body.rec .sig,body.rec .map{display:none}
+body.recall{width:1080px;height:760px}
+body.recall .mode{margin:0;border:0;padding:6px 6px 0;display:inline-block;width:360px;height:380px;vertical-align:top}
+body.recall .mh{padding:0 4px 4px}
+body.recall .grid{grid-template-columns:repeat(4,1fr);gap:4px}
+body.recall .tile .mk{height:132px}
+body.recone{width:1080px;height:600px}
+body.recone .mode{margin:0;border:0;padding:10px}
+body.recone .grid{grid-template-columns:repeat(7,1fr);gap:6px}
+body.recone .tile .mk{height:470px}
+</style>
+</head>
+<body>
+<div class="top"><span style="white-space:nowrap">I I&nbsp;&nbsp;M A R K&nbsp;&nbsp;·&nbsp;&nbsp;M O D E S</span><i class="dot"></i></div>
+<h1>Out, then back in.<br>Six modes.</h1>
+<p class="sub">The light starts at the big main dot, goes out through the constellation down the spine, and comes back in to end on the main dot. Every dot waits neutral until the light reaches it. Tap any to enlarge.</p>
+<div id="modes"></div>
+<p class="foot">6.0 s loop · moves the same with Reduce Motion on<br>
+<a href="../">the six variants</a><a href="ii-mark-modes-comparison.mp4">MP4 · all six modes</a><br>
+<span id="mpl"></span></p>
+<div class="sig">ᑕᐣᓯ</div>
+<div id="ov" role="dialog" aria-label="enlarged animation"><button class="x" id="ovx" aria-label="close">×</button><div class="big" id="big"></div><div class="cap" id="cap"></div><div class="tp">TAP ANYWHERE TO CLOSE</div></div>
+<script src="anim.js"></script>
+<script>
+(function(){
+var q=new URLSearchParams(location.search), rec=q.get('rec'), only=q.get('mode');
+if(rec==='all') document.body.className='rec recall';
+if(rec==='one') document.body.className='rec recone';
+var A=IIAnim, host=document.getElementById('modes'), ov=document.getElementById('ov'), big=document.getElementById('big'), cap=document.getElementById('cap'), cur=null;
+var SW={
+ standard:[['ground','#8E8E8C'],['ink','#141312'],['red dot','#FF4457']],
+ red:[['ground','#060304'],['red ink','#FF4457'],['night stems','#4A201C'],['red tint','#C13B32'],['amber','#F2A73A'],['teal dot only','#2DD4BF']],
+ bit:[['paper','#8E8E8C'],['ink','#141312']],
+ bitred:[['near-black','#060304'],['red','#FF4457']],
+ night:[['ground','#060304'],['stems','#4A201C'],['points','#C13B32'],['ink dot','#6E3C38'],['red dot','#FF4457']],
+ nightred:[['ground','#060304'],['red ink','#FF4457'],['stems','#4A201C'],['red tint','#C13B32'],['amber','#F2A73A'],['teal dot only','#2DD4BF']]
+};
+var MAP={
+ standard:'Teal and amber are not in the paper palette: teal becomes ink, amber becomes ink; the red dot stays red.',
+ red:'Teal becomes the red tint #C13B32. Amber is allowed and stays amber. Nothing white or mint.',
+ bit:'One bit, ordered dither: ink on paper. Teal and amber become ink.',
+ bitred:'One bit, ordered dither: red on near-black. Teal and amber become red.',
+ night:'Night palette. Teal becomes the red tint #C13B32; amber stays.',
+ nightred:'Teal becomes the red tint #C13B32. Amber is allowed and stays amber. Nothing white or mint.'
+};
+var ids=['main'].concat(A.ORDER), mids=A.MODE_ORDER.filter(function(m){return !only||m===only;});
+mids.forEach(function(mid,mi){
+  var m=A.MODES[mid], s=document.createElement('section'); s.className='mode';
+  var sw=SW[mid].map(function(x){return '<span><i style="background:'+x[1]+'"></i>'+x[0].toUpperCase()+' '+x[1].toUpperCase()+'</span>';}).join('');
+  s.innerHTML='<div class="mh"><div class="t"><b>'+(A.MODE_ORDER.indexOf(mid)+1)+'</b>'+m.label.toUpperCase()+'</div><div class="sw">'+sw+'</div></div><div class="map">'+MAP[mid]+'</div><div class="grid"></div>';
+  var g=s.querySelector('.grid');
+  ids.forEach(function(id){
+    var v=A.V[id], b=document.createElement('button'); b.type='button'; b.className='tile';
+    b.style.background=m.ground; b.style.color=m.text;
+    b.innerHTML='<div class="mk"></div><div class="nm">'+(id==='main'?'MAIN':v.n+' · ')+v.label.toUpperCase()+'</div>';
+    g.appendChild(b); A.mount(b.firstChild,id,mid);
+    b.addEventListener('click',function(){ ov.style.background=m.ground; cap.style.color=m.text; cur=A.mount(big,id,mid); cap.textContent=(id==='main'?'MAIN':v.n)+' · '+v.label.toUpperCase()+' · '+m.label.toUpperCase(); ov.className='on'; });
+  });
+  host.appendChild(s);
+});
+var mpl=document.getElementById('mpl');
+A.MODE_ORDER.forEach(function(mid){var a=document.createElement('a');a.href='ii-mark-mode-'+mid+'.mp4';a.textContent='MP4 · '+A.MODES[mid].label;mpl.appendChild(a);});
+function close(){ ov.className=''; if(cur){A.unmount(cur);cur=null;} }
+ov.addEventListener('click',close);
+window.__setT=function(t){A.setT(t);};
+A.start();
+})();
+</script>
+</body>
+</html>

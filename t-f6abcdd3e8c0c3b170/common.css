@@ -69,3 +69,4 @@ h1{font-weight:300;font-size:34px;line-height:1.05;letter-spacing:-.01em}
 .small{position:absolute;font-size:11px;line-height:1.35;color:var(--soft);font-weight:300}
 .nav{padding-top:22px}
 .nav span.here{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-right:14px}
+img.moon{display:block;width:22px;height:25px;object-fit:contain}
