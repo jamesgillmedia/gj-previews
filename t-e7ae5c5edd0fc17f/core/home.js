@@ -8,7 +8,7 @@
   var GJ = G.GJ, framed = false; try { framed = G.self !== G.top; } catch (e) { framed = true; }
   var standalone = !!((G.matchMedia && G.matchMedia('(display-mode: standalone)').matches) || G.navigator.standalone === true);
   var https = G.location.protocol === 'https:' || (G.isSecureContext && G.location.protocol === 'http:' && /^(localhost|127\.0\.0\.1)$/.test(G.location.hostname)), can = 'serviceWorker' in G.navigator && https && !framed, sw = 'off';
-  if (can && !G.Capacitor && G.location.protocol === 'https:') G.navigator.serviceWorker.register('sw.js').then(function () { sw = 'on'; paint(); }).catch(function () { sw = 'refused'; paint(); });
+  if (false && can && !G.Capacitor && G.location.protocol === 'https:') G.navigator.serviceWorker.register('sw.js').then(function () { sw = 'on'; paint(); }).catch(function () { sw = 'refused'; paint(); });
   var ios = /iPhone|iPad|iPod/.test(G.navigator.userAgent || '');
   function where() { return standalone ? 'installed' : framed ? 'preview' : !https ? 'files' : 'browser'; }
   function line() {
