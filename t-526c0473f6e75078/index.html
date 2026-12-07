@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clean folder names · gill-sky</title>
+<meta name="theme-color" content="#e8e4dc">
+<style>
+  html{color-scheme:light;-webkit-text-size-adjust:100%}
+  body{margin:0;background:#e8e4dc;color:#161410;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:28px 22px 64px}
+  h1{font-weight:600;font-size:1.35rem;letter-spacing:-.01em;margin:0 0 .3em}
+  .sub{color:#4a453d;margin:0 0 1.6em}
+  h2{font-weight:600;font-size:.92rem;text-transform:uppercase;letter-spacing:.06em;margin:1.6em 0 .5em}
+  ul,ol{margin:.2em 0 0;padding:0 0 0 1.15em}
+  li{margin:.28em 0}
+  code{font:0.92em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#dcd6cc;padding:.05em .35em;border-radius:3px}
+  a{color:#8a1f1a}
+  .ok{color:#1d4a2a}
+  .note{color:#4a453d}
+  p{margin:.4em 0 .8em}
+</style>
+</head>
+<body>
+  <h1>Clean folder names</h1>
+  <p class="sub">jamesgillmedia/gill-sky · branch <code>clean-folder-names</code> · <code>b98eacde</code> · not live yet</p>
+
+  <h2>Copied (originals kept)</h2>
+  <ul>
+    <li><code>u4-opus-m1</code> → <code>u4-m1</code></li>
+    <li><code>u4-opus-m2</code> → <code>u4-m2</code></li>
+    <li><code>u4-opus-m3</code> → <code>u4-m3</code></li>
+    <li><code>u4-opus-m4</code> → <code>u4-m4</code></li>
+    <li><code>tonight/fable-m4</code> → <code>tonight/m4-early</code></li>
+  </ul>
+  <p>The five original folders are still in the repo, unedited. Nothing was deleted.</p>
+
+  <h2>Links repointed</h2>
+  <p>83 files, 1,612 path refs outside the originals (plus 36 files / 68 refs inside the new copies so they stay self-consistent, and 12 version-thumb copies named <code>u4-m1.jpg</code>…).</p>
+  <p>The repo root now opens <code>tonight/m4-early/</code>. The plus / mark menu on the m4 pages resolves to that same clean copy via <code>data-tn-root</code>. <code>tonight/m4-1122b</code> media and data refs now load from <code>tonight/m4-early</code> and <code>u4-m4</code>.</p>
+
+  <h2>Link check</h2>
+  <ul>
+    <li class="ok">Key pages at phone size (390×844) with Reduce Motion set to reduce: root, m4-early, m4-1122b, u4-m1–m4, inside — <strong>0 HTTP 404s</strong>, no console 404s.</li>
+    <li class="ok">objects-3d <code>data.js</code> loads on m4-1122b, m4-early and u4-m4 (2 specimens, first: joio cup).</li>
+    <li>28 image 404s on <code>tonight/m4-1122b/objects-3d/</code> only: it still uses <code>../m4-early/media/…</code>, which from that page resolves to <code>tonight/m4-1122b/m4-early/media/</code>. The same depth existed before as <code>../fable-m4/media/</code>, and those cutouts actually live in <code>u4-m4/objects-3d/media/</code>. Not introduced by this rename; left as-is. The u4-m4 objects-3d page itself is clean (0 404s).</li>
+  </ul>
+
+  <h2>To go live (needs your OK)</h2>
+  <ol>
+    <li>Merge branch <code>clean-folder-names</code> into <code>main</code> on <code>jamesgillmedia/gill-sky</code>. GitHub Pages is served from <code>main</code> at <a href="https://jamesgillmedia.github.io/gill-sky/">jamesgillmedia.github.io/gill-sky/</a>, so that merge is the deploy. No DNS change.</li>
+    <li>Do not delete the original folders until you explicitly approve that later step.</li>
+    <li>No pull request was opened.</li>
+  </ol>
+  <p>Branch on GitHub: <a href="https://github.com/jamesgillmedia/gill-sky/tree/clean-folder-names">github.com/jamesgillmedia/gill-sky/tree/clean-folder-names</a></p>
+  <p class="note">This page is a status card only (noindex). A full phone preview of the 600&nbsp;MB copied media was not uploaded here; the working site is on the branch, ready to go live from <code>main</code>.</p>
+</body>
+</html>
