@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>archive · plan</title>
+<style>
+@font-face{font-family:J;src:url(fonts/julius-sans-one.woff2) format('woff2')}@font-face{font-family:P;font-weight:300;src:url(fonts/poppins-300.woff2) format('woff2')}
+:root{--r:#FF4457}*{box-sizing:border-box}html{background:#000;color:var(--r)}body{margin:0;padding:28px 22px 80px;max-width:640px;margin-inline:auto;font:300 16px/1.55 P,system-ui,sans-serif;letter-spacing:.02em}
+h1,h2{font-family:J,serif;font-weight:400;letter-spacing:.28em;text-transform:uppercase}h1{font-size:22px;margin:8px 0 4px}h2{font-size:13px;margin:34px 0 10px;border-top:1px solid var(--r);padding-top:14px}
+.m{font-size:12px;opacity:.85}p{margin:8px 0}ul{padding-left:18px;margin:8px 0}li{margin:6px 0}a{color:var(--r)}
+.t{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--r);margin:10px 0}.t div{padding:9px 10px;border:1px solid var(--r);font-size:14px}.t .h{font-family:J;letter-spacing:.2em;font-size:11px}
+.sig{font-size:26px;letter-spacing:.1em;margin-bottom:6px}
+</style></head><body>
+<div class="sig">ᑕᐣᓯ</div><h1>archive · the app</h1><p class="m">private plan · working name only · 7 dec 2026</p>
+<h2>one line</h2><p>The ii Archive as an empty shell: you add your photos (or point it at a folder), it keeps them on the device, and it shows them in the archive's own look. ii tech: local only, no cloud, no AI, no uploads.</p>
+<h2>recommendation</h2><p><b>A PWA first.</b> Photos live in the browser's private storage (OPFS / IndexedDB) on the phone or Mac. Pick a folder or the camera roll once and it indexes on the device. No account.</p>
+<p>A login, if there ever is one, is for the licence or purchase only. It never stores photos.</p>
+<h2>why not web with login</h2><p>A login with stored photos means servers, uploads, and a promise Gill can't keep: "local only". It also means cost, privacy duty, and a different product. The PWA keeps the premise honest and ships today.</p>
+<h2>forms, in order</h2>
+<div class="t"><div class="h">form</div><div class="h">what it does</div>
+<div>1 · PWA</div><div>Built (empty shell). Add to home screen. Folder or zip import, capture intake, share target.</div>
+<div>2 · iOS / Mac app</div><div>Same code in a Capacitor wrapper. Adds true camera-roll auto-detect (PhotoKit), new-photo watch, App Store presence.</div>
+<div>3 · Lightroom Classic plug-in</div><div>Export button writes the local bundle (index.json + originals). The archive opens it.</div>
+<div>4 · WordPress / Squarespace embed</div><div>A small embed reads the same exported bundle and shows the archive on a site. Nothing is hosted by us.</div></div>
+<h2>auto-detect</h2><ul><li>Browser: choose a folder once (Chrome, Edge, Mac). Safari on iPhone: pick from the camera roll or use the share sheet.</li><li>Capacitor app: watches the camera roll and new exports in the background.</li><li>Other apps: send captures into the archive on the same origin with one line (<code>sendToArchive</code>).</li></ul>
+<h2>built so far</h2><ul><li>Launches empty. Fast grid, pinch to deep zoom, full-res on demand.</li><li>Naming engine: <code>GillJames_Title_Series_YYYY-MM_Medium_##</code>, editable, searchable.</li><li>Bulk import: folder or zip, with a manifest. BMW Drift bundle (40 stills) imports clean.</li><li>Intake from other apps, clips included, plus Capture disc.</li><li>Red mode, 1-bit red, glow slider. Reduce Motion ignored on purpose.</li></ul>
+<h2>decisions only Gill can make</h2><ul><li><b>Public name.</b> "archive" is a neutral working name. Trademark check still open.</li><li><b>Pricing.</b> My lean: free PWA, one-time licence for the app and plug-ins, no subscription (there is no server cost).</li><li><b>Order after the PWA:</b> I'd do Capacitor next, then the Lightroom plug-in, then the embed.</li></ul>
+<h2>links</h2><p><a href="../t-a6677c1b9700cfcee2c9a27b/">open the shell</a></p>
+</body></html>
