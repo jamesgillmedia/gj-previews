@@ -1,0 +1,24 @@
+/* good weather · store build. The widget and watch "pictures" are web-preview stand-ins: the store build leaves them out
+   until the real widget ships. Red mode: the snap glows in safelight red, never white. */
+.gw-as { display: none !important; }
+html.red .dk-snap { animation-name: dk-snap-red !important; }
+@keyframes dk-snap-red { 0% { filter: none; } 35% { filter: brightness(1.15) drop-shadow(0 0 5px rgba(255,68,87,.35)); } 100% { filter: none; } }
+/* red mode house rule: nothing white or mint except the red dot and the teal dot */
+html.red #gh-days button.on { color: #FF4457 !important; text-shadow: 0 0 10px rgba(255,68,87,.45); }
+html.red #gw-float { border-color: rgba(255,68,87,.3) !important; }
+html.red .tn-more, html.red .tn-foot { color: #FF4457 !important; }
+html.red .dkp-dial { border-color: rgba(255,68,87,.25) !important; }
+html.red .fd-lab, html.red text.fd-lab { fill: #FF4457 !important; color: #FF4457 !important; }
+/* environment room: "where I am" and the sound beds belong to later versions (the beds are White Noise's own app) */
+#gw [data-kind="here"], #gw .gw-sound [data-snd] { display: none !important; }
+/* short screens (iPhone SE, a squeezed window): the sun chart, its words and the times list never overlap */
+@media (max-height: 740px) {
+  #r-golden #gh-wx span { font-size: 18px; margin-top: 6px; }
+  #r-golden #gh-chart { top: calc(var(--title-top) + 298px); width: 84px; }
+  #r-golden #gh-sun { width: 84px; height: 84px; }
+  #r-golden #gh-sun-t { position: absolute; left: 96px; top: 24px; margin: 0; }
+  #r-golden #gh-list { line-height: 1.7; }
+}
+
+/* preview: pinch-zoom unlocked; child controls keep their own touch-action */
+html,body{touch-action:auto!important}

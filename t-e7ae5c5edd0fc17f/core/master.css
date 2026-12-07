@@ -1,0 +1,162 @@
+/* the master dial · built from modules/camera-dial/camera-dial.css (the site's #fold-dial geometry), ids renamed */
+:root{--fold-ease:cubic-bezier(.22,.7,.2,1)}
+#master,#master2{position:fixed;right:0;top:50%;z-index:61;width:36px;height:122px;margin-top:0;padding:0;
+ border:1px solid rgba(var(--gd-ink,232,228,220),.2);border-right:0;border-radius:16px 0 0 16px;background:rgba(5,6,7,.54);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:-4px 6px 22px rgba(0,0,0,.46),inset 0 1px 0 rgba(232,228,220,.08);
+ cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;color:inherit;
+ transition:transform .5s var(--fold-ease),opacity .3s linear}
+#master svg,#master2 svg{position:absolute;right:2px;top:1px;width:32px;height:120px;overflow:visible}
+#master .fd-arc{fill:none;stroke:rgba(var(--gd-ink,232,228,220),.62);stroke-width:1.1}
+#master .fd-tick{stroke:rgba(var(--gd-ink,232,228,220),.65);stroke-width:1}
+#master .fd-dot{fill:#e8e4dc}
+#master .fd-lab,#master2 .fd-lab{font:400 9px "Julius Sans One",Poppins,sans-serif;letter-spacing:.2em;fill:rgba(var(--gd-ink,232,228,220),.88)}
+html.md-open #master{transform:translateX(-2px) perspective(200px) rotateY(-24deg)}
+html.md-open #master .fd-arc{stroke:rgba(var(--gd-ink,232,228,220),.8)}
+html.fold-cover #master{opacity:0;pointer-events:none}
+html[data-gj-c="red"] #master{background:rgba(12,3,4,.68);border-color:rgba(var(--gj-red-ink,140,30,28),.36)}
+#master:focus-visible{outline:1px solid rgba(232,228,220,.6);outline-offset:2px}
+
+/* ---- the panel: comes out of the camera dial (right edge), like #markmenu comes out of #fold-dial ---- */
+#master-panel{position:fixed;z-index:60;left:auto;right:calc(34px + env(safe-area-inset-right,0px));
+ top:max(calc(54px + env(safe-area-inset-top,0px)),calc(50% - 46vh));
+ width:min(300px,calc(100vw - 72px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+ max-height:calc(100dvh - 80px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));overflow:auto;scrollbar-width:none;
+ box-sizing:border-box;padding:14px 16px 16px 18px;color:#e8e4dc;letter-spacing:.04em;
+ background:rgba(5,6,7,.56);border:1px solid rgba(232,228,220,.16);border-radius:14px;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 18px 44px rgba(0,0,0,.52),inset 0 1px 0 rgba(232,228,220,.08);
+ perspective:900px;perspective-origin:var(--ox,100%) var(--oy,50%);opacity:0;transition:opacity .34s linear}
+#master-panel::-webkit-scrollbar{display:none}
+#master-panel[hidden]{display:none}
+#master-panel.cd-in{opacity:1}
+#master-panel.cd-folding{opacity:0;transition:opacity .4s linear .2s;pointer-events:none}
+#master-panel .cd-3d{position:relative;transform-style:preserve-3d;transform-origin:var(--ox,100%) var(--oy,50%);
+ transform:translateZ(-60px) scale(.12) rotateY(-64deg);transition:transform .62s var(--fold-ease)}
+#master-panel.cd-in .cd-3d{transform:rotateX(calc(var(--py,0) * -3deg)) rotateY(calc(var(--px,0) * 4deg))}
+#master-panel.cd-folding .cd-3d{transition:transform .5s cubic-bezier(.5,0,.75,.3) .08s}
+#master-panel.cd-held .cd-3d{transition:none}
+#master-panel .cd-3d>*{position:relative;transform-origin:50% 0;transform:translateY(-6px) rotateX(-88deg);opacity:0;
+ transition:transform .56s var(--fold-ease) calc(var(--i,0) * 38ms),opacity .3s linear calc(var(--i,0) * 38ms)}
+#master-panel.cd-in .cd-3d>*{transform:translateZ(var(--z,0px));opacity:1}
+#master-panel.cd-folding .cd-3d>*{transition:transform .38s cubic-bezier(.5,0,.75,.3) calc((var(--n,8) - var(--i,0)) * 22ms),opacity .26s linear calc((var(--n,8) - var(--i,0)) * 22ms)}
+#master-panel h3{margin:0 0 6px;font:400 10px "Julius Sans One",Poppins,sans-serif;letter-spacing:.24em;color:rgba(232,228,220,.55);display:flex;justify-content:space-between}
+#master-panel h3 span{color:#e8e4dc;letter-spacing:.14em}
+#master-panel .cd-orb{display:block;width:100%;aspect-ratio:1/1;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#master-panel .cd-orb.grab{cursor:grabbing}
+#master-panel .cd-rows{margin:4px 0 0;padding:0;list-style:none}
+#master-panel .cd-row{display:flex;align-items:center;min-height:36px;gap:6px;border-top:1px solid rgba(232,228,220,.06)}
+#master-panel .cd-row b{flex:0 0 58px;font:400 9px "Julius Sans One",Poppins,sans-serif;letter-spacing:.2em;color:rgba(232,228,220,.5);font-weight:400}
+#master-panel .cd-row.f b{color:#e8e4dc}
+#master-panel .cd-opts{display:flex;flex-wrap:wrap;gap:2px}
+#master-panel .cd-opts button{appearance:none;background:none;border:0;padding:8px 6px;min-height:32px;font:300 12px/1 Poppins,sans-serif;letter-spacing:.04em;color:rgba(232,228,220,.5);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#master-panel .cd-opts button.on{color:#e8e4dc;box-shadow:inset 0 -1px 0 #e8e4dc}
+#master-panel .cd-hint{margin:8px 0 0;font:300 11px/1.4 Poppins,sans-serif;color:rgba(232,228,220,.42)}
+html[data-gj-c="red"] #master-panel{background:rgba(12,3,4,.68)}
+/* catch-up: ii moves the same with Reduce Motion on or off (Gill's rule) · the dial's Reduce Motion branch removed */
+
+/* ---- ii: the master dial's own touches ---- */
+/* the camera dial's tab and the two ghost arcs fold into the master (their engines stay: camera numbers, touch-and-slide) */
+#cam-dial, #cam-panel, .gdial, .gchip { display: none !important; }
+#master .fd-dot { transition: cx .12s linear, cy .12s linear; }
+#master.live { transform: translateX(-2px) perspective(200px) rotateY(-14deg); }
+#master.live .fd-arc { stroke: rgba(var(--gd-ink,232,228,220),.85); }
+html.red #master { background: rgba(12,3,4,.68); border-color: rgba(255,68,87,.34); }
+html.red #master .fd-arc, html.red #master .fd-tick { stroke: rgba(255,68,87,.7); } html.red #master .fd-dot { fill: #FF4457; } html.red #master .fd-lab { fill: rgba(255,68,87,.9); }
+/* the plate: one plane of the drawer, unfolding left of the dial while you turn */
+#master-read { position: fixed; z-index: 60; right: 42px; min-width: 96px; padding: 8px 12px 9px; border-radius: 12px; pointer-events: none;
+  background: rgba(5,6,7,.56); border: 1px solid rgba(232,228,220,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #e8e4dc; text-align: right; opacity: 0; transform-origin: 100% 50%; transform: perspective(300px) rotateY(-70deg) translateX(8px);
+  transition: transform .5s var(--fold-ease), opacity .3s linear; }
+#master-read.on { opacity: 1; transform: none; }
+#master-read b { display: block; font: 400 9px "Julius Sans One", Poppins, sans-serif; letter-spacing: .22em; color: rgba(232,228,220,.55); }
+#master-read span { display: block; margin-top: 4px; font: 300 17px/1.1 Poppins, sans-serif; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+#master-read i { display: block; margin-top: 4px; font: 300 10px Poppins, sans-serif; font-style: normal; letter-spacing: .08em; color: rgba(232,228,220,.42); }
+#master-read i:empty { display: none; }
+html.red #master-read { background: rgba(12,3,4,.7); border-color: rgba(255,68,87,.3); } html.red #master-read, html.red #master-read b, html.red #master-read i { color: #FF4457; }
+/* the panel's planes: the place you are in · camera · sky · ii */
+#master-panel h3 em { font-style: normal; }
+#master-panel .md-planes { display: flex; gap: 2px; margin: 0 0 2px -6px; flex-wrap: wrap; }
+#master-panel .md-planes button { appearance: none; background: none; border: 0; padding: 9px 6px; min-height: 34px; font: 400 9px "Julius Sans One", Poppins, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,228,220,.42); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#master-panel .md-planes button.on { color: #e8e4dc; box-shadow: inset 0 -1px 0 #e8e4dc; }
+html.red #master-panel { border-color: rgba(255,68,87,.28); }
+html.red #master-panel, html.red #master-panel h3, html.red #master-panel .cd-row b, html.red #master-panel .cd-opts button, html.red #master-panel .md-planes button, html.red #master-panel .cd-hint { color: rgba(255,68,87,.62); }
+html.red #master-panel h3 span, html.red #master-panel .cd-opts button.on, html.red #master-panel .md-planes button.on { color: #FF4457; box-shadow: inset 0 -1px 0 #FF4457; }
+html.red #master-panel h3 span { box-shadow: none; }
+/* the edge's quiet ticks stay: they show the two layers above and below the dial */
+
+/* the dial a pixel or two larger (17 Nov) · the stacked second dial · the teaching title */
+#master .fd-arc,#master2 .fd-arc{fill:none;stroke:rgba(var(--gd-ink,232,228,220),.62);stroke-width:1.1}
+#master2 .fd-tick{stroke:rgba(var(--gd-ink,232,228,220),.65);stroke-width:1} #master2 .fd-dot{fill:#e8e4dc}
+#master2{height:96px;opacity:0;pointer-events:none;transform:translateX(8px)}
+#master2 svg{height:94px}
+html.stacked #master2{opacity:1;pointer-events:auto;transform:none}
+html.md-open #master2,html.fold-cover #master2{opacity:0;pointer-events:none}
+#master2.live,#master.live{border-color:rgba(var(--gd-ink,232,228,220),.38)}
+html.red #master2{background:rgba(12,3,4,.68);border-color:rgba(255,68,87,.34)} html.red #master2 .fd-dot{fill:#FF4457}
+html.red #master2 .fd-arc,html.red #master2 .fd-tick{stroke:rgba(255,68,87,.7)} html.red #master2 .fd-lab{fill:#FF4457}
+#dial-tip{position:fixed;z-index:60;right:46px;max-width:58vw;text-align:right;font:300 11px/1.35 Poppins,sans-serif;letter-spacing:.08em;color:rgba(232,228,220,.72);
+ pointer-events:none;opacity:0;transform:translateX(6px);transition:opacity .35s,transform .45s var(--fold-ease);text-shadow:0 0 8px #03050b}
+#dial-tip.on{opacity:1;transform:none} html.red #dial-tip{color:#FF4457;text-shadow:0 0 8px #000}
+
+/* ---- the dial at rest (17 Nov): our own auto-hide, three forms to try side by side (master.js 1b) ----
+   Untouched, the dial lets go of its glass, ticks and name; what stays is chosen in Tune → The dial:
+     slip · only the arc, as a hairline, and its dot      tick · only the value      rest · a thin slider on the edge's own
+     hairline, which still slides under the finger. The edge's value dots step back while a resting form is up.
+   The 36×122 place on the edge stays and takes the touch, so nothing about the gestures changes. Only opacity and
+   stroke move (no transform), so it is calm under reduced motion too. Red mode: every part is red ink. */
+#master,#master2{transition:transform .5s var(--fold-ease),opacity .3s linear,background-color .5s linear,border-color .5s linear,box-shadow .5s linear,-webkit-backdrop-filter .5s linear,backdrop-filter .5s linear}
+#master .fd-arc,#master2 .fd-arc,#master .fd-tick,#master2 .fd-tick,#master .fd-lab,#master2 .fd-lab{transition:opacity .45s linear,stroke-width .45s linear}
+#master .fd-dot{transition:cx .12s linear,cy .12s linear,opacity .45s linear} #master2 .fd-dot{transition:opacity .45s linear}
+#master .fd-rail,#master2 .fd-rail{stroke:rgba(var(--gd-ink,232,228,220),.62);stroke-width:1;opacity:0;transition:opacity .45s linear,stroke .3s linear}
+#master .fd-thumb,#master2 .fd-thumb{fill:#e8e4dc;opacity:0;transition:opacity .45s linear,y .12s linear}
+#master .fd-val,#master2 .fd-val{font:300 11px Poppins,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums;fill:rgba(var(--gd-ink,232,228,220),.86);opacity:0;transition:opacity .45s linear;pointer-events:none}
+html #master.resting,html #master2.resting{background-color:rgba(5,6,7,0);border-color:rgba(232,228,220,0);box-shadow:-4px 6px 22px rgba(0,0,0,0),inset 0 1px 0 rgba(232,228,220,0);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px)}
+html #master.resting .fd-tick,html #master2.resting .fd-tick,html #master.resting .fd-lab,html #master2.resting .fd-lab{opacity:0}
+/* slip */
+html[data-dial-rest="slip"] #master.resting .fd-arc,html[data-dial-rest="slip"] #master2.resting .fd-arc{stroke-width:.7;opacity:.72}
+/* tick */
+html[data-dial-rest="tick"] #master.resting .fd-arc,html[data-dial-rest="tick"] #master2.resting .fd-arc,html[data-dial-rest="tick"] #master.resting .fd-dot,html[data-dial-rest="tick"] #master2.resting .fd-dot{opacity:0}
+html[data-dial-rest="tick"] #master.resting .fd-val,html[data-dial-rest="tick"] #master2.resting .fd-val{opacity:1}
+/* rest */
+html[data-dial-rest="rest"] #master.resting .fd-arc,html[data-dial-rest="rest"] #master2.resting .fd-arc,html[data-dial-rest="rest"] #master.resting .fd-dot,html[data-dial-rest="rest"] #master2.resting .fd-dot{opacity:0}
+html[data-dial-rest="rest"] #master.resting .fd-rail,html[data-dial-rest="rest"] #master2.resting .fd-rail,html[data-dial-rest="rest"] #master.resting .fd-thumb,html[data-dial-rest="rest"] #master2.resting .fd-thumb{opacity:1}
+/* red mode: red ink, nothing else */
+html.red #master .fd-rail,html.red #master2 .fd-rail{stroke:rgba(255,68,87,.7)}
+html.red #master .fd-thumb,html.red #master2 .fd-thumb{fill:#FF4457} html.red #master .fd-val,html.red #master2 .fd-val{fill:rgba(255,68,87,.9)}
+/* rest, under the finger: it stays a slider (no lean), its rail and thumb lit */
+html[data-dial-rest="rest"] #master.resting.live,html[data-dial-rest="rest"] #master2.resting.live{transform:none}
+html[data-dial-rest="rest"] #master.resting.live .fd-rail,html[data-dial-rest="rest"] #master2.resting.live .fd-rail{stroke:rgba(var(--gd-ink,232,228,220),.95)}
+html.red[data-dial-rest="rest"] #master.resting.live .fd-rail,html.red[data-dial-rest="rest"] #master2.resting.live .fd-rail{stroke:#FF4457}
+/* one mark for one value: the edge's own dots step back while a resting form is up */
+html.dial-rests .gzone .gz-dot{opacity:0}
+/* the plate sits by the thin slider while it is turned at rest */
+html.dial-rests #master-read{right:16px}
+/* the second dial is drawn smaller (its svg is scaled .78): its slider sits on the same edge hairline and its value reads at the same size */
+#master2 .fd-rail,#master2 .fd-thumb{transform:translateX(3.7px)}
+#master2 .fd-val{font-size:14px;transform:translate(1.2px,1.1px)}
+
+
+/* ---------- the slate (the timer's readout, js/readout.js) — 17 Nov, later. Always red, as a slate's digits are; a little
+   smaller (its SIZE dial: small .76 · mid .87 · large 1 of the first 116 px); LIGHT and GLOW come from its hold-down dial.
+   While it is up, the word beside the Mark steps aside, so the two never stack. (Its first rules are in tools.css, by
+   "the readout"; these come after them. Move the two together when tools.css is next tidied.) ---------- */
+html.readout #back { opacity: 0; pointer-events: none; }
+html:root.readout #readout { opacity: var(--sl-l, .86); }
+#readout { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: none; }
+#readout .ro-main svg { width: calc(116px * var(--sl-k, .87)); margin: 0 auto; }   /* the count sits centred over its lines */
+#readout .ro-sub svg { width: calc(34px * var(--sl-k, .87)); }
+#readout .ro-sub b { font-size: max(7px, calc(7.5px * var(--sl-k, .87))); }
+html:root #readout path, html:root #readout .ro-dot { fill: rgba(255,68,87,.08); }
+html:root #readout path.on, html:root #readout .ro-dot { fill: #FF4457;
+  filter: drop-shadow(0 0 1.6px rgba(255,68,87,calc(.8 * var(--sl-g, 1)))) drop-shadow(0 0 calc(3px + 3px * var(--sl-g, 1)) rgba(255,68,87,calc(.35 * var(--sl-g, 1)))); }
+html:root #readout .ro-sub b { color: var(--red-ink, #FF4457); }
+#readout .ro-sub .ro-ap { margin-left: -1px; letter-spacing: .12em; } #readout .ro-sub .ro-ap:empty { display: none; }
+#readout .ro-tip { display: block; max-height: 0; overflow: hidden; opacity: 0; margin-top: 0; font-size: 8px; letter-spacing: .22em; text-transform: uppercase; text-align: center;
+  color: var(--red-ink, #FF4457); transition: opacity .4s, max-height .4s, margin-top .4s; pointer-events: none; }
+#readout.tip .ro-tip { max-height: 14px; opacity: .8; margin-top: 5px; }
+/* ii 3 · the dial tucks away while Tune is open (it covered the right end of the rows; the rail already did this) */
+html.tune #master,html.tune #master2,html.tune #master-read{opacity:0;pointer-events:none;transform:translateX(18px)}
+/* ii 3 · a dial steps back from what it is changing (Gill's standing rule): while the master dial is turned, its glass and
+   its value plate clear so the sky it is changing shows through; the arc, the dot and the value stay */
+#master,#master2,#master-read{transition:transform .5s var(--fold-ease),opacity .3s linear,background-color .25s,box-shadow .25s}
+html.dial-turning #master.live,html.dial-turning #master2.live{background-color:rgba(5,6,7,.12);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+html.dial-turning #master-read.on{background-color:rgba(5,6,7,.22);-webkit-backdrop-filter:none;backdrop-filter:none;border-color:rgba(232,228,220,.06)}

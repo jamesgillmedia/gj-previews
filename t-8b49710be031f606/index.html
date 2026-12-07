@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" class="red">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060304">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="white noise">
+<title>white noise</title>
+<link rel="icon" href="icons/icon-180.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>html,body{background:#060304;margin:0}html:not(.red){background:#04070b}</style>
+<script>try{if(localStorage.getItem('ii.wn.red')==='0')document.documentElement.classList.remove('red')}catch(e){}</script>
+<link rel="stylesheet" href="css/wn.css">
+</head>
+<body>
+<canvas id="air" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="top">
+  <span id="mk" aria-hidden="true"><svg viewBox="-120 -220 560 1000"><rect class="st" x="-73.5" y="0" width="147" height="714"/><rect class="st" x="169.5" y="0" width="147" height="714"/><circle class="rd" cx="0" cy="-114" r="74"/><circle class="st" cx="243" cy="-114" r="74"/></svg></span>
+  <b class="jul" id="ttl">white noise</b>
+  <button type="button" id="disc" aria-label="red mode" aria-pressed="true"><i></i></button>
+</header>
+
+<main id="stage" aria-live="polite">
+  <button type="button" id="prev" class="nav" aria-label="previous weather">&#8249;</button>
+  <button type="button" id="play" aria-label="play or rest">
+    <span id="name" class="jul">rain</span>
+    <span id="line">rain on the roof</span>
+    <span id="hint">tap to begin</span>
+  </button>
+  <button type="button" id="next" class="nav" aria-label="next weather">&#8250;</button>
+</main>
+
+<nav id="dots" aria-label="weathers"></nav>
+
+<footer id="foot">
+  <button type="button" id="timer" class="pill">timer · off</button>
+  <button type="button" id="tunebtn" class="pill" aria-expanded="false">tune</button>
+</footer>
+
+<aside id="tune" aria-label="tune" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <h3 class="jul">sound</h3>
+  <div class="row"><span>volume</span><input type="range" min="0" max="1" step="0.01" data-k="vol"><em></em></div>
+  <div class="row"><span>warmth</span><input type="range" min="0" max="1" step="0.01" data-k="warm"><em></em></div>
+  <div class="row"><span>breath</span><input type="range" min="0" max="1" step="0.01" data-k="breath"><em></em></div>
+  <div class="row seg"><span>noise</span><div class="segs" data-k="col"><button type="button" data-v="a">A white</button><button type="button" data-v="b">B pink</button><button type="button" data-v="c">C brown</button></div></div>
+  <h3 class="jul">air</h3>
+  <div class="row"><span>mist</span><input type="range" min="0" max="1" step="0.01" data-k="mist"><em></em></div>
+  <div class="row"><span>rain</span><input type="range" min="0" max="1" step="0.01" data-k="rain"><em></em></div>
+  <div class="row"><span>fog</span><input type="range" min="0" max="1" step="0.01" data-k="fog"><em></em></div>
+  <div class="row"><span>dust</span><input type="range" min="0" max="1" step="0.01" data-k="dust"><em></em></div>
+  <div class="row"><span>dim</span><input type="range" min="0" max="0.85" step="0.01" data-k="dim"><em></em></div>
+  <div class="row"><span>reset this weather</span><button type="button" id="reset" class="pill sm">reset</button></div>
+  <p class="note">made on this phone, from nothing but random numbers · nothing leaves it</p>
+</aside>
+
+<script src="js/ii-bits.js"></script>
+<script src="js/wn.js"></script>
+</body>
+</html>

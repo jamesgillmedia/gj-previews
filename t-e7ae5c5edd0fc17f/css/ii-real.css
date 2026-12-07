@@ -1,0 +1,172 @@
+/* ii-real · the real aesthetic pass (20 Nov, Gill: "the moon dial completely lost its connection to my photos ... not feeling
+   the simplicity and artistry of ii"). Looks only: no behaviour, no timing, no hit areas change. Loaded last (end of body)
+   so it sits over js/moonfree.js's injected style. Photos are never touched. Mint stays on the dot. */
+
+/* ---------- 1 · the Moon dial: his photos (IMG_5021 crescent, IMG_3756 full moon halo). Pure moon, no branch, free to move. ---------- */
+/* the halo: light on the sky, not a ring. It sits behind the moon inside the button. */
+html.v-after #moonfree .mf-m { filter: drop-shadow(0 0 1.5px rgba(255,247,228,.95)) drop-shadow(0 0 7px rgba(255,236,204,.5)); }
+html.v-after #moonfree .mf-m::before { content: ""; position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; pointer-events: none; z-index: -1;
+  background: radial-gradient(circle, rgba(255,244,222,.26) 0, rgba(255,240,214,.13) 9%, rgba(240,232,220,.06) 22%, rgba(220,226,240,.025) 40%, transparent 66%); transition: opacity .6s, transform .6s; }
+/* the full moon (awake): blown-out white like IMG_3756, the faintest maria, a wide halo */
+html.v-after #moonfree .mf-m i { background: radial-gradient(circle at 38% 36%, rgba(214,206,190,.08) 0 8%, transparent 18%), radial-gradient(circle at 61% 61%, rgba(214,206,190,.06) 0 10%, transparent 20%),
+  radial-gradient(circle at 50% 50%, #fffdf8 0 52%, #f8f2e6 76%, #ece3d0 100%); box-shadow: none; }
+html.v-after #moonfree:not(.rest):not(.dot) .mf-m::before { transform: scale(1.25); background: radial-gradient(circle, rgba(255,250,240,.38) 0, rgba(255,246,230,.2) 10%, rgba(240,236,228,.08) 24%, rgba(220,226,240,.03) 42%, transparent 66%); }
+html.v-after #moonfree:not(.rest) .mf-m i::after { background: rgba(3,5,11,.94); }
+/* the crescent (rest): a thin sliver, lit lower right as in IMG_5021, its dark limb a faint pale earthshine — never a dark coin */
+html.v-after #moonfree.rest .mf-m i { opacity: 1;
+  background: radial-gradient(circle at 70% 62%, #fffdf6 0 40%, #fbefd6 70%, #f2dcb4 100%);
+  -webkit-mask-image: radial-gradient(circle 18.4px at 15.5px 16px, rgba(0,0,0,.045) 0 17.3px, #000 19.3px); mask-image: radial-gradient(circle 18.4px at 15.5px 16px, rgba(0,0,0,.045) 0 17.3px, #000 19.3px); }
+html.v-after #moonfree.rest .mf-m i::after { opacity: 0; }
+html.v-after #moonfree.rest .mf-m::before { transform: translate(5px, 4px) scale(.62); }
+html.v-after #moonfree.rest.mf-home .mf-m::before { transform: translate(5px, 4px) scale(.9); }
+/* a faint light pillar above the crescent, the phone's own flare in IMG_5021; only at home in the sky */
+html.v-after #moonfree .mf-m::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 2px; height: 74px; margin-left: 4px; pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: linear-gradient(to top, rgba(255,240,215,.0), rgba(255,240,215,.11) 35%, rgba(255,240,215,0)); filter: blur(.6px); }
+html.v-after #moonfree.rest.mf-home .mf-m::after { opacity: 1; }
+/* the edge dot: a small star, not a disc */
+html.v-after #moonfree.dot .mf-m i { width: 6px; height: 6px; margin: -3px 0 0 -3px; opacity: .9; -webkit-mask-image: none; mask-image: none; }
+html.v-after #moonfree.dot .mf-m::before { transform: scale(.22); }
+/* the env mark on the moon's shoulder: the one companion star group, quieter and a little further off */
+html.v-after #moonfree .env-mspark { left: 22px; top: -44px; color: rgba(221,188,137,.9); }
+html.v-after #moonfree.rest .env-mspark { opacity: .5; }
+
+/* red mode: the same light in red luminance, no white pixels */
+html.red.v-after #moonfree .mf-m { filter: drop-shadow(0 0 1.5px rgba(255,90,104,.9)) drop-shadow(0 0 7px rgba(255,68,87,.45)); }
+html.red.v-after #moonfree .mf-m::before { background: radial-gradient(circle, rgba(255,68,87,.22) 0, rgba(255,68,87,.11) 9%, rgba(255,68,87,.045) 22%, rgba(255,68,87,.018) 40%, transparent 66%); }
+html.red.v-after #moonfree:not(.rest):not(.dot) .mf-m::before { background: radial-gradient(circle, rgba(255,68,87,.3) 0, rgba(255,68,87,.15) 10%, rgba(255,68,87,.06) 24%, rgba(255,68,87,.02) 42%, transparent 66%); }
+html.red.v-after #moonfree .mf-m i { background: radial-gradient(circle at 50% 50%, #ff8592 0 52%, #ff6170 78%, #e84a5a 100%); box-shadow: none; }
+html.red.v-after #moonfree.rest .mf-m i { background: radial-gradient(circle at 70% 62%, #ff8a96 0 40%, #ff5a6a 75%, #e8485a 100%); }
+html.red.v-after #moonfree .mf-m::after { background: linear-gradient(to top, rgba(255,68,87,0), rgba(255,68,87,.12) 35%, rgba(255,68,87,0)); }
+html.red.v-after #moonfree .env-mspark { color: rgba(232,160,166,.9); }
+
+/* unfolded: hairline constellation, as IMG_6284 — small stars, hairlines between them, small spaced caps. Same buttons, same places. */
+html.v-after #moonfree .mf-disc { background: radial-gradient(circle, rgba(2,3,7,.78) 0 50%, rgba(2,3,7,.5) 62%, transparent 72%); }
+html.v-after #moonfree .mf-ring::before { display: none; }
+html.v-after #moonfree .ii-fig { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+html.v-after #moonfree .ii-fig path { fill: none; stroke: rgba(232,214,190,.42); stroke-width: .6; stroke-linecap: round; stroke-linejoin: round; }
+html.v-after #moonfree .mf-a { border: 0; background: none; box-shadow: none; color: rgba(232,228,220,.78);
+  font: 400 8.5px/1 'Julius Sans One', var(--f-ui, sans-serif); letter-spacing: .24em; text-transform: uppercase; padding: 22px 0 0; text-indent: .24em; }
+html.v-after #moonfree .mf-a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #f6eedf; box-shadow: 0 0 5px 1px rgba(255,238,210,.55), 0 0 14px 3px rgba(255,230,200,.14); }
+html.v-after #moonfree .mf-a[data-k=red] { color: rgba(225,98,107,.95); }
+html.v-after #moonfree .mf-a[data-k=red]::before { background: #E1626B; box-shadow: 0 0 6px 1px rgba(225,98,107,.6), 0 0 14px 3px rgba(225,98,107,.16); }
+html.v-after #moonfree .mf-a[data-k=home]::before { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; background: #fff3dc; }
+html.v-after #moonfree .mf-a:focus-visible { outline: 1px solid rgba(232,228,220,.35); outline-offset: -8px; border-radius: 50%; }
+html.red.v-after #moonfree .mf-disc { background: radial-gradient(circle, rgba(8,1,3,.82) 0 50%, rgba(8,1,3,.5) 62%, transparent 72%); }
+html.red.v-after #moonfree .ii-fig path { stroke: rgba(255,68,87,.42); }
+html.red.v-after #moonfree .mf-a { color: rgba(255,68,87,.88); }
+html.red.v-after #moonfree .mf-a::before { background: #ff6f7c; box-shadow: 0 0 5px 1px rgba(255,68,87,.55), 0 0 14px 3px rgba(255,68,87,.14); }
+
+/* ---------- 2 · the sky ---------- */
+#lt-edge i { width: 1px; background: linear-gradient(rgba(221,188,137,0), rgba(221,188,137,.55), rgba(221,188,137,0)); box-shadow: none; opacity: .6; }
+html.red #lt-edge i { background: linear-gradient(rgba(255,68,87,0), rgba(255,68,87,.55), rgba(255,68,87,0)); box-shadow: none; }
+#env-spark { opacity: .5; }
+
+/* ---------- 3 · Golden Hour: the poem carries the room; the glance is a quiet line, not a card ---------- */
+#r-golden #gh-glance, html.red #r-golden #gh-glance { background: none; border-color: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; justify-content: center; text-align: center; font-weight: 300; font-size: 13px; letter-spacing: .04em; color: rgba(232,228,220,.82); top: calc(var(--title-top) + 58px); }
+#r-golden #gh-glance span { flex: 0 1 auto; }
+#gh-glance em { display: none; }
+#gh-glance .gw-mark.sm { width: 5px; height: 5px; background: #DDBC89; box-shadow: 0 0 6px rgba(221,188,137,.6); }
+html.red #gh-glance .gw-mark.sm { background: #FF4457; box-shadow: 0 0 6px rgba(255,68,87,.6); }
+#gw-float, html.red #gw-float { border-color: transparent; background: none; box-shadow: none; }
+#gw-float .gw-mark.sm { width: 9px; height: 9px; background: radial-gradient(circle, #fbe9c8, #DDBC89); box-shadow: 0 0 10px 2px rgba(221,188,137,.35); }
+html.red #gw-float .gw-mark.sm { background: #FF4457; box-shadow: 0 0 10px 2px rgba(255,68,87,.35); }
+
+/* ---------- 4 · the timer: one hairline ring and the time; the rest steps back ---------- */
+#rm-pre button.on, html.red #rm-pre button.on { box-shadow: none; position: relative; }
+#rm-pre button.on::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: currentColor; opacity: .8; }
+#rm-lead #rm-estb { text-decoration: none; opacity: .55; }
+#rm-lead, #rm-pre { opacity: .78; }
+
+/* ---------- 5 · Circle: an ii room, not an iOS screen ---------- */
+#circle .ci-head h1 { font: 400 13px/1 'Julius Sans One', sans-serif; letter-spacing: .42em; text-transform: lowercase; text-align: center; margin-right: -44px; color: rgba(232,228,220,.86); }
+html.red #circle .ci-head h1 { color: var(--red-ink, #FF4457); }
+#circle .ci-hint { font: 300 11.5px/1.5 Poppins, sans-serif; letter-spacing: .02em; text-align: center; opacity: .7; text-transform: lowercase; }
+#circle .ci-layers { justify-content: center; gap: 18px; }
+#circle .ci-layers button { flex: none; background: none; border-radius: 0; padding: 10px 2px; min-height: 40px; font: 400 9.5px/1 'Julius Sans One', sans-serif; letter-spacing: .26em; text-transform: uppercase; opacity: .6; }
+#circle .ci-layers button.on { background: none; opacity: 1; color: #F3ECDF; box-shadow: inset 0 -1px 0 rgba(221,188,137,.7); }
+html.red #circle .ci-layers button, html.red #circle .ci-layers button.on { color: var(--red-ink, #FF4457); }
+html.red #circle .ci-layers button.on { box-shadow: inset 0 -1px 0 rgba(255,68,87,.7); }
+#circle .ci-mic { background: none; }
+
+/* ---------- 6 · Messages (their skin): lighter, hairline ---------- */
+#msg .mz-find, html.red #msg .mz-find { background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.14); border-radius: 0; font-size: 13px; letter-spacing: .02em; }
+html.red #msg .mz-find { border-bottom-color: rgba(255,68,87,.25); }
+#msg .mz-av { box-shadow: none; border-width: .75px; }
+html.red #msg .mz-av { box-shadow: none; }
+
+/* ---------- 7 · Ask / ii chat compose: hairline, not filled ---------- */
+.im-plus, .im-mic { background: none !important; }
+.im-field { background: none !important; border: 0 !important; border-bottom: 1px solid rgba(232,228,220,.16) !important; border-radius: 0 !important; }
+html.red .im-field { border-bottom-color: rgba(255,68,87,.28) !important; }
+.im-sys { background: none !important; box-shadow: none !important; font-size: 11px; letter-spacing: .04em; opacity: .7; }
+
+/* Reduce Motion parity: the same stills, nothing loops here (no keyframes in this file); transitions are single fades */
+
+/* ---------- pass 2 (by eye) ---------- */
+#gh-glance .gw-mark.sm { display: none; }
+#r-golden #gh-glance, html.red #r-golden #gh-glance { font-size: 12.5px; letter-spacing: .02em; left: 12px; right: 12px; }
+/* Circle names: hairline Poppins Light, lowercase; red ink in red mode (no white pixels) */
+#circle .ci-star span, #circle .ci-you span { font: 300 10px/1 Poppins, sans-serif; letter-spacing: .08em; text-transform: lowercase; color: rgba(232,228,220,.78); }
+html.red #circle .ci-star span, html.red #circle .ci-you span, html.red #circle .ci-hint { color: var(--red-ink, #FF4457); }
+/* ours skin (the Tune toggle): its header clears the Mark instead of sitting under it; nothing else of its look changes */
+#msg-ours .mg-list-head { margin-top: 46px; }
+
+/* ---------- pass 3 (Gill, 20 Nov 5:37 PM: pure moon) ---------- */
+/* the resting crescent: thinner, with a soft terminator and a soft limb, as in IMG_5021 */
+html.v-after #moonfree.rest .mf-m i { border-radius: 0; overflow: visible;
+  -webkit-mask-image: radial-gradient(circle 21px at 13.5px 15px, rgba(0,0,0,.025) 0 20.1px, #000 22.3px), radial-gradient(circle 21px at 50% 50%, #000 0 18.6px, transparent 20.4px);
+  -webkit-mask-composite: source-in; mask-image: radial-gradient(circle 21px at 13.5px 15px, rgba(0,0,0,.025) 0 20.1px, #000 22.3px), radial-gradient(circle 21px at 50% 50%, #000 0 18.6px, transparent 20.4px); mask-composite: intersect; }
+html.v-after #moonfree.rest .mf-m { filter: drop-shadow(0 0 1.2px rgba(255,248,232,.95)) drop-shadow(0 0 5px rgba(255,238,206,.55)) drop-shadow(0 0 14px rgba(255,232,196,.18)); }
+html.red.v-after #moonfree.rest .mf-m { filter: drop-shadow(0 0 1.2px rgba(255,100,112,.9)) drop-shadow(0 0 5px rgba(255,68,87,.5)) drop-shadow(0 0 14px rgba(255,68,87,.16)); }
+/* the wake halo: luminous close to the disc, gone within a moon's width; never a grey wash */
+html.v-after #moonfree:not(.rest):not(.dot) .mf-m { filter: drop-shadow(0 0 1.5px rgba(255,251,240,.85)) drop-shadow(0 0 8px rgba(255,242,218,.38)); }
+html.v-after #moonfree:not(.rest):not(.dot) .mf-m::before { transform: scale(1);
+  background: radial-gradient(circle, rgba(255,250,236,.32) 0 17%, rgba(255,244,222,.15) 20%, rgba(255,238,210,.05) 26%, rgba(255,234,204,.014) 32%, transparent 40%); }
+html.red.v-after #moonfree:not(.rest):not(.dot) .mf-m { filter: drop-shadow(0 0 1.5px rgba(255,110,122,.8)) drop-shadow(0 0 8px rgba(255,68,87,.35)); }
+html.red.v-after #moonfree:not(.rest):not(.dot) .mf-m::before {
+  background: radial-gradient(circle, rgba(255,90,104,.28) 0 17%, rgba(255,68,87,.13) 20%, rgba(255,68,87,.045) 26%, rgba(255,68,87,.012) 32%, transparent 40%); }
+/* by the dot (in a room, off its home): the same light, smaller */
+html.v-after #moonfree:not(.mf-home):not(.rest):not(.dot):not(.open) .mf-m::before { transform: scale(.85); }
+html.v-after #moonfree.rest:not(.mf-home) .mf-m::before { transform: translate(5px, 4px) scale(.5); }
+/* pure moon: no flare line either */
+html.v-after #moonfree .mf-m::after, html.v-after #moonfree.rest.mf-home .mf-m::after { display: none; }
+/* the resting halo: close to the crescent, no wide wash */
+html.v-after #moonfree.rest .mf-m::before { background: radial-gradient(circle, rgba(255,244,222,.2) 0, rgba(255,240,214,.1) 10%, rgba(240,232,220,.035) 20%, rgba(220,226,240,.01) 30%, transparent 42%); }
+html.red.v-after #moonfree.rest .mf-m::before { background: radial-gradient(circle, rgba(255,68,87,.18) 0, rgba(255,68,87,.09) 10%, rgba(255,68,87,.03) 20%, rgba(255,68,87,.008) 30%, transparent 42%); }
+
+/* ---------- pass 4 (20 Nov, builder r5b merge, by eye): the builder's new pieces, quieted to ii ---------- */
+/* the dock: just the dotted star-line icons on the sky, no tiles */
+#dock button, html.red #dock button, html[data-palette="fullred"] #dock button { background: none; border-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html.day #dock button { background: none; border-color: transparent; }
+#dock button svg { opacity: .82; }
+/* the count by the dot: a plain small number, no capsule */
+#ii-count, html.red #ii-count, html.day #ii-count { background: none; border-color: transparent; box-shadow: none; }
+/* your status: marks floating on a soft veil, not a boxed panel; the chosen one is a small dot under it */
+#st-pick { background: radial-gradient(closest-side, rgba(4,6,10,.92), rgba(4,6,10,.78) 70%, rgba(4,6,10,0)); border-color: transparent; box-shadow: none; padding: 22px 16px 16px; }
+html.red #st-pick { background: radial-gradient(closest-side, rgba(10,2,4,.92), rgba(10,2,4,.78) 70%, rgba(10,2,4,0)); border-color: transparent; }
+#st-pick .st-grid button, #st-pick .st-grid button[aria-pressed="true"] { background: none; border-color: transparent; box-shadow: none; position: relative; }
+#st-pick .st-grid button[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--depth-here, #DDBC89); }
+html.red #st-pick .st-grid button[aria-pressed="true"]::after { background: #FF4457; }
+/* waiting / who can always reach me: hairline rows, words instead of pills */
+#iiwait .ii-grp, #iiwho .ii-grp { background: none; border: 0; border-radius: 0; }
+#iiwait .ii-row + .ii-row, #iiwho .ii-row + .ii-row { border-top: 1px solid rgba(232,228,220,.08); }
+html.red #iiwait .ii-row + .ii-row, html.red #iiwho .ii-row + .ii-row { border-top-color: rgba(255,68,87,.14); }
+#iiwait .nt-d.d-near, #iiwait .nt-d.d-mid, #iiwait .nt-d.d-far { width: 5px; height: 5px; box-shadow: none; }
+#iiwait .ii-seg button, #iiwho .ii-seg button { background: none; border: 0; border-radius: 0; padding: 10px 2px; margin-right: 18px; border-bottom: 1px solid rgba(232,228,220,.22); }
+html.red #iiwait .ii-seg button, html.red #iiwho .ii-seg button { border-bottom-color: rgba(255,68,87,.32); }
+#iiwho .ii-seg button[aria-pressed="true"] { border-bottom-color: var(--depth-here, #DDBC89); }
+/* Golden Hour, with the plain light line: close the gap the step-down left, and keep the poem clear of the hour dial */
+#r-golden #gh-days { top: calc(var(--title-top) + 100px); }
+#r-golden #gh-wx { top: calc(var(--title-top) + 152px); right: 58px; left: 58px; }
+#r-golden #gh-chart { top: calc(var(--title-top) + 284px); }
+html.red #st-pick, html.red #st-pick .st-grid button { color: var(--red-ink, #FF4457); }
+html.red #st-pick .quiet { color: rgba(255,120,132,.75); }
+
+/* ---------- pass 5 (20 Nov, builder r6 merge, by eye): the camera's review actions as words, not pills ---------- */
+#cam .cm-acts { gap: 4px 18px; }
+#cam .cm-acts button, #cam .cm-looks button { min-height: 40px; padding: 0 1px; border: 0; border-radius: 0; background: none; box-shadow: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: rgba(232,228,220,.35); }
+html.red #cam .cm-acts button, html.red #cam .cm-looks button { text-decoration-color: rgba(255,68,87,.45); }
+#cam .cm-acts button[aria-pressed="true"], #cam .cm-looks button[aria-pressed="true"] { text-decoration-color: var(--depth-here, #DDBC89); }
+html[data-palette="fullred"] #msg-ours .mo-photo, html[data-palette="fullred"] #msg-ours .mo-sticker, html[data-palette="fullred"] #msg-ours .mo-stk img,
+html[data-palette="fullred"] #msg .mz-media, html[data-palette="fullred"] #msg .mz-sticker { filter: url(#ii-fullred) brightness(.9); }
