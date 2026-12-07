@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" class="nojs"><head><meta charset="utf-8"><script>
+(function(){
+  try{
+    var p=(location&&location.pathname)||'';
+    var on=localStorage.getItem('ii-pack-red:'+p)==='1';
+    if(on){
+      document.documentElement.setAttribute('data-red','1');
+      document.documentElement.style.background='#0B0A09';
+      document.documentElement.style.color='#C41212';
+    }
+    var g=localStorage.getItem('ii-pack-glow:'+p);
+    if(g!=null) document.documentElement.style.setProperty('--glow',g);
+  }catch(e){}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow">
+<meta name="description" content="ii studio, the design studio of Gill James. Private media pack.">
+<meta name="theme-color" content="#8E8E8C"><link rel="icon" href="assets/marks/ii-app-icon-night-1024.png">
+<title>ii studio · media pack</title>
+<style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/fonts/poppins-Light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:400;src:url(assets/fonts/poppins-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/poppins-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Syl;font-weight:400;src:url(assets/fonts/noto-canab-sig.woff2) format("woff2");unicode-range:U+1400-167F}
+:root{--paper:#8E8E8C;--ink:#1F1E1C;--rule:rgba(43,42,40,.55);--red:#C41212;--moon:#2A2118;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:transparent;color:var(--ink);font:400 15px/1.65 Poppins,Syl,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.paper,.flecks,.glow{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.paper{background-color:var(--paper);background-image:radial-gradient(circle,rgba(60,60,58,.2) 1px,transparent 1.3px);background-size:14px 14px}
+.flecks{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22900%22%3E%3Ccircle%20cx%3D%22291%22%20cy%3D%22136%22%20r%3D%221.4%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22482%22%20cy%3D%22329%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%2234%22%20cy%3D%22390%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.49%22/%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%22744%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22565%22%20cy%3D%22853%22%20r%3D%221.3%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22879%22%20cy%3D%2242%22%20r%3D%221.6%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22130%22%20cy%3D%22106%22%20r%3D%221.1%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.78%22/%3E%3Ccircle%20cx%3D%22163%22%20cy%3D%22523%22%20r%3D%221.4%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.60%22/%3E%3Ccircle%20cx%3D%22493%22%20cy%3D%2257%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%22612%22%20cy%3D%22385%22%20r%3D%221.1%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22408%22%20cy%3D%22270%22%20r%3D%221.5%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22220%22%20cy%3D%22517%22%20r%3D%221.3%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%22657%22%20cy%3D%22259%22%20r%3D%221.7%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.50%22/%3E%3Ccircle%20cx%3D%22376%22%20cy%3D%22681%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.65%22/%3E%3Ccircle%20cx%3D%2235%22%20cy%3D%22601%22%20r%3D%221.5%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.68%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22282%22%20r%3D%221.4%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.69%22/%3E%3Ccircle%20cx%3D%22522%22%20cy%3D%22411%22%20r%3D%221.6%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.83%22/%3E%3Ccircle%20cx%3D%22427%22%20cy%3D%22598%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22582%22%20cy%3D%22894%22%20r%3D%221.5%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22347%22%20cy%3D%22602%22%20r%3D%220.8%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%22105%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.76%22/%3E%3Ccircle%20cx%3D%22116%22%20cy%3D%22223%22%20r%3D%221.2%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%2273%22%20cy%3D%22404%22%20r%3D%221.3%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.80%22/%3E%3Ccircle%20cx%3D%22737%22%20cy%3D%22778%22%20r%3D%221.1%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22323%22%20cy%3D%22796%22%20r%3D%221.7%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22159%22%20cy%3D%22209%22%20r%3D%221.0%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.64%22/%3E%3Ccircle%20cx%3D%22530%22%20cy%3D%22236%22%20r%3D%220.8%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22510%22%20r%3D%221.7%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.73%22/%3E%3Ccircle%20cx%3D%22464%22%20cy%3D%22556%22%20r%3D%221.4%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22810%22%20cy%3D%22702%22%20r%3D%221.6%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.77%22/%3E%3Ccircle%20cx%3D%22353%22%20cy%3D%22359%22%20r%3D%220.9%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.70%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2261%22%20r%3D%221.0%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22306%22%20cy%3D%2247%22%20r%3D%220.8%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%2291%22%20cy%3D%22327%22%20r%3D%220.8%22%20fill%3D%22rgb%28208%2C152%2C154%29%22%20fill-opacity%3D%220.80%22/%3E%3C/svg%3E");background-size:900px 900px}
+.glow{background:radial-gradient(circle at 0% 100%,rgba(198,48,40,.3) 0,rgba(198,48,40,.1) 26%,rgba(198,48,40,0) 48%)}
+a{color:inherit}
+.sync a,section p a{display:inline-block;padding:11px 0}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+.cap{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0 18px;border-bottom:1px solid var(--rule)}
+.sig{display:flex;align-items:center;gap:12px}
+.mark{display:block;width:44px;height:21px;background:url(assets/mark.png) center/contain no-repeat}
+.moon{display:block;width:17px;height:19px;background:url(assets/moon.png) center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(42,33,24,.35))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{padding:26px 0 8px}
+.cover{display:block;width:100%;aspect-ratio:1/1;background:#333;line-height:0;border:1px solid var(--rule)}
+.cover img{width:100%;height:100%;display:block;object-fit:cover}
+h1{font-weight:300;font-size:44px;line-height:1.05;letter-spacing:-.01em;margin:22px 0 6px}
+.sub{margin-bottom:14px}
+.sync{font-weight:500;font-size:16px;margin:10px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.sync a{text-decoration:underline;text-underline-offset:3px}
+section{padding-top:34px}
+h2{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+p+p{margin-top:12px}
+.player{display:flex;align-items:center;gap:14px;background:var(--ink);color:#d9d8d2;padding:12px 14px;margin-top:22px}
+.pb{flex:none;width:44px;height:44px;border:1px solid #d9d8d2;border-radius:50%;background:none;color:#d9d8d2;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.pb i{display:block;width:0;height:0;border-left:13px solid #d9d8d2;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.pb.on i{width:13px;height:15px;border:0;margin:0;background:linear-gradient(90deg,#d9d8d2 0 38%,transparent 38% 62%,#d9d8d2 62%)}
+.track{flex:1;min-width:0}
+.tl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;margin-bottom:2px;font-weight:400;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#d9d8d2 var(--p,0%),rgba(217,216,210,.3) var(--p,0%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(217,216,210,.3)}
+input[type=range]::-moz-range-progress{height:2px;background:#d9d8d2}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:0;margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:0}
+.note{font-size:12px;margin-top:8px}
+dl{display:grid;grid-template-columns:minmax(0,10.5em) 1fr;gap:0}
+dt,dd{padding:7px 0;border-bottom:1px solid rgba(43,42,40,.28)}
+dt{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding-top:11px}
+.pron{margin-bottom:10px}
+.lyr{font-weight:300;font-size:22px;line-height:1.4;margin:2px 0 10px}
+ul.l{list-style:none}
+ul.l li{border-bottom:1px solid rgba(43,42,40,.28)}
+ul.l a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;text-decoration:none;min-height:44px}
+ul.l a span:last-child{font-size:12px;opacity:.9}
+.art{display:grid;grid-template-columns:1fr 1fr .5625fr;gap:10px;align-items:end}
+.art figure{min-width:0}
+.art .th{display:block;background:#333;border:1px solid var(--rule);line-height:0}
+.art img{width:100%;display:block;object-fit:cover}
+.art figcaption{font-size:11px;line-height:1.35;margin-top:8px}
+.art .dl{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.btn{display:block;text-align:center;border:1px solid var(--ink);padding:16px 14px;text-decoration:none;font-weight:500;letter-spacing:.12em;text-transform:uppercase;font-size:12px;background:var(--ink);color:#e3e2dc}
+.review{border:1px dashed var(--ink);padding:14px 14px 12px;margin-top:34px}
+.review h2{border:0;padding:0;margin-bottom:8px}
+.review li{margin:0 0 4px 18px;font-size:13px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 4px rgba(198,48,40,.4)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+@media(min-width:560px){h1{font-size:56px}}
+
+:root{--pack-red:#C41212}
+/* 1-bit red, look drawer, capture disc, edit bar. Normal mode is unchanged. */
+:root{--glow:.35;--amber-hi:#ffd98e;--amber:#f2a73a;--amber-lo:#c97a16;--red-paper:#0B0A09}
+html[data-red="1"]{
+  --paper:#0B0A09;
+  --ink:var(--pack-red,#C41212);
+  --rule:rgba(196,18,18,.45);
+  --red:var(--pack-red,#C41212);
+  --rose:var(--pack-red,#C41212);
+  --line:rgba(196,18,18,.45);
+  --moon:var(--pack-red,#C41212);
+  background:#0B0A09 !important;
+  color:var(--pack-red,#C41212);
+  color-scheme:dark;
+}
+html[data-red="1"] body{background:transparent;color:var(--pack-red,#C41212)}
+html[data-red="1"] .paper{
+  background-color:#0B0A09;
+  background-image:radial-gradient(circle,rgba(196,18,18,.35) 1px,transparent 1.3px);
+}
+html[data-red="1"] .grid{
+  background-image:radial-gradient(circle,rgba(196,18,18,.42) .55px,transparent .65px);
+}
+html[data-red="1"] .flecks{background-image:none;filter:none;opacity:1}
+html[data-red="1"] .fleck{background:var(--pack-red,#C41212) !important}
+html[data-red="1"] .glow{
+  background:radial-gradient(circle at 0% 100%,
+    rgba(196,18,18,calc(.5 * var(--glow,0))) 0,
+    rgba(196,18,18,calc(.18 * var(--glow,0))) 26%,
+    rgba(196,18,18,0) 48%) !important;
+}
+html[data-red="1"] h1,html[data-red="1"] h2,html[data-red="1"] h3,
+html[data-red="1"] .tansi,html[data-red="1"] .cap,html[data-red="1"] .sync,
+html[data-red="1"] .lede,html[data-red="1"] .caption,html[data-red="1"] .lyr,
+html[data-red="1"] .date,html[data-red="1"] a{
+  text-shadow:0 0 calc(20px * var(--glow,0)) rgba(196,18,18,calc(.8 * var(--glow,0)));
+}
+html[data-red="1"] .mark,html[data-red="1"] .moon,
+html[data-red="1"] .dot,html[data-red="1"] .rdot,html[data-red="1"] .caption .dot{
+  filter:drop-shadow(0 0 calc(12px * var(--glow,0)) rgba(196,18,18,calc(.7 * var(--glow,0))));
+  box-shadow:none;
+}
+html[data-red="1"] .dot,html[data-red="1"] .rdot,html[data-red="1"] .caption .dot{
+  background:var(--pack-red,#C41212);
+  box-shadow:0 0 calc(16px * var(--glow,0)) calc(2px * var(--glow,0)) rgba(196,18,18,calc(.55 * var(--glow,0)));
+}
+html[data-red="1"] .player{
+  background:#0B0A09;
+  color:var(--pack-red,#C41212);
+  border:1px solid rgba(196,18,18,.45);
+}
+html[data-red="1"] .pb{border-color:var(--pack-red,#C41212);color:var(--pack-red,#C41212)}
+html[data-red="1"] .pb i{border-left-color:var(--pack-red,#C41212)}
+html[data-red="1"] .pb.on i{background:linear-gradient(90deg,var(--pack-red,#C41212) 0 38%,transparent 38% 62%,var(--pack-red,#C41212) 62%)}
+html[data-red="1"] input[type=range]::-webkit-slider-runnable-track{
+  background:linear-gradient(90deg,var(--pack-red,#C41212) var(--p,0%),rgba(196,18,18,.3) var(--p,0%));
+}
+html[data-red="1"] input[type=range]::-moz-range-track{background:rgba(196,18,18,.3)}
+html[data-red="1"] input[type=range]::-moz-range-progress{background:var(--pack-red,#C41212)}
+html[data-red="1"] input[type=range]::-webkit-slider-thumb,
+html[data-red="1"] input[type=range]::-moz-range-thumb{background:var(--pack-red,#C41212)}
+html[data-red="1"] .btn{
+  background:#0B0A09;
+  color:var(--pack-red,#C41212);
+  border-color:var(--pack-red,#C41212);
+}
+html[data-red="1"] .cover,html[data-red="1"] .art .th,
+html[data-red="1"] .heroes .ph,html[data-red="1"] .wide .ph,
+html[data-red="1"] .heroes img,html[data-red="1"] .shot img{
+  background:#0B0A09 !important;
+}
+html[data-red="1"] .mark{background-image:url("assets/red/mark.png")}
+html[data-red="1"] header .moon{background-image:url("assets/red/moon.png")}
+html[data-red="1"] ::selection{background:var(--pack-red,#C41212);color:#0B0A09}
+html[data-red="1"] :focus-visible{outline:1px solid var(--pack-red,#C41212);outline-offset:2px}
+
+/* image overlays sit in the same box as the source */
+.imbox,.ph{position:relative}
+.imbox{display:block;width:100%;height:100%}
+.imbox>img,.ph>img{display:block}
+.imbox>.red-layer,.ph>.red-layer{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center;
+  display:none;pointer-events:none;
+}
+.imbox.contain>.red-layer,.ph.contain>.red-layer{object-fit:contain}
+html[data-red="1"] .imbox>.red-layer,html[data-red="1"] .ph>.red-layer{display:block}
+
+/* look control + drawer */
+.look-open{
+  appearance:none;-webkit-appearance:none;
+  background:none;border:0;padding:10px 0;margin:0;
+  font:inherit;color:inherit;
+  font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;
+}
+.look{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  max-width:640px;margin:0 auto;
+  padding:14px 20px calc(22px + env(safe-area-inset-bottom,0px));
+  background:var(--paper);
+  color:var(--ink);
+  border-top:1px solid var(--rule,rgba(43,42,40,.55));
+  box-shadow:0 -12px 28px rgba(11,10,9,.18);
+}
+html[data-red="1"] .look{background:#0B0A09;box-shadow:0 -12px 28px rgba(11,10,9,.55)}
+.look[hidden]{display:none !important}
+.look-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.look-row + .look-row{border-top:1px solid var(--rule,rgba(43,42,40,.28))}
+#redToggle{
+  appearance:none;-webkit-appearance:none;
+  background:none;border:1px solid var(--ink);color:var(--ink);
+  font:inherit;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  padding:8px 14px;min-width:3.6em;
+  -webkit-tap-highlight-color:transparent;
+}
+html[data-red="1"] #redToggle{border-color:var(--pack-red,#C41212);color:var(--pack-red,#C41212)}
+#glow{flex:1;max-width:12rem;height:30px;margin:0;accent-color:var(--red,#C41212);background:transparent}
+.look-reset{
+  appearance:none;-webkit-appearance:none;
+  background:none;border:0;padding:12px 0 4px;margin:0;width:100%;
+  text-align:left;color:inherit;
+  font:inherit;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  -webkit-tap-highlight-color:transparent;
+}
+
+/* amber capture disc — photo blender disc, softer at rest */
+#cap{
+  position:fixed;z-index:56;
+  right:max(18px, env(safe-area-inset-right,0px));
+  bottom:max(22px, calc(env(safe-area-inset-bottom,0px) + 18px));
+  width:34px;height:34px;border-radius:50%;border:0;padding:0;
+  opacity:.45;
+  background:radial-gradient(circle at 36% 30%, #ffd98e 0%, #f2a73a 58%, #c97a16 100%);
+  box-shadow:0 0 10px rgba(255,170,60,.45);
+  -webkit-tap-highlight-color:transparent;
+}
+#cap:hover,#cap:active,#cap.down{opacity:1}
+#cap:active,#cap.down{transform:scale(.94)}
+html[data-red="1"] #cap{background:#f2a73a}
+
+.editbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  display:flex;gap:10px;justify-content:flex-end;
+  max-width:640px;margin:0 auto;
+  padding:12px 20px calc(16px + env(safe-area-inset-bottom,0px));
+  background:var(--paper);color:var(--ink);
+  border-top:1px solid var(--rule,rgba(43,42,40,.55));
+}
+.editbar[hidden]{display:none !important}
+html[data-red="1"] .editbar{background:#0B0A09}
+.editbar button{
+  appearance:none;-webkit-appearance:none;
+  background:none;border:1px solid var(--ink);color:var(--ink);
+  font:inherit;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  padding:10px 16px;
+  -webkit-tap-highlight-color:transparent;
+}
+html[data-red="1"] .editbar button{border-color:var(--pack-red,#C41212);color:var(--pack-red,#C41212)}
+.is-editing{outline:1px dashed var(--red,#C41212);outline-offset:3px}
+
+#packToast{
+  position:fixed;left:24px;right:24px;top:max(24px, env(safe-area-inset-top,0px));
+  z-index:80;text-align:center;
+  font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--ink);opacity:0;pointer-events:none;
+}
+#packToast.on{opacity:1}
+html[data-red="1"] #packToast{color:var(--pack-red,#C41212);text-shadow:0 0 8px #0B0A09}
+
+/* keep room for the disc; pinch-zoom stays unlocked */
+body{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* Bypass Reduce Motion: motion still runs, including reveals already on the page */
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+  .rv.in{opacity:1;transform:none}
+  #cap{transition:opacity .35s ease,transform .15s ease}
+  #packToast{transition:opacity .4s ease}
+}
+
+
+.marks .imbox{width:28px;height:28px;flex:none}
+.marks .imbox>img{width:100%;height:100%;object-fit:contain}
+
+
+#lookOpen{position:fixed;z-index:57;left:max(16px, env(safe-area-inset-left,0px));bottom:max(22px, calc(env(safe-area-inset-bottom,0px) + 18px));padding:10px 8px}
+#look{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:50}
+
+
+.pack-tray{
+  position:fixed;left:0;right:0;bottom:0;z-index:54;
+  height:calc(52px + env(safe-area-inset-bottom,0px));
+  background:var(--paper);
+  border-top:.5px solid var(--rule,rgba(43,42,40,.35));
+  pointer-events:none;
+}
+html[data-red="1"] .pack-tray{background:#0B0A09;border-top-color:rgba(196,18,18,.45)}
+#lookOpen{
+  position:fixed;z-index:57;
+  left:max(14px, env(safe-area-inset-left,0px));
+  bottom:max(10px, calc(env(safe-area-inset-bottom,0px) + 8px));
+  padding:10px 8px;
+}
+#cap{
+  bottom:max(9px, calc(env(safe-area-inset-bottom,0px) + 9px));
+  right:max(16px, env(safe-area-inset-right,0px));
+  z-index:57;
+}
+.wrap{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important}
+
+
+/* The red-mode dot is the only mint. Photos stay true colour. */
+.mode-dot{display:none;width:8px;height:8px;border-radius:50%;background:#55DAA1;box-shadow:0 0 7px 1px rgba(85,218,161,.7);flex:none;margin-right:8px;vertical-align:middle}
+html[data-red="1"] .mode-dot,html[data-look="red"] .mode-dot{display:inline-block}
+html[data-red="1"] footer .dot,html[data-red="1"] .rdot{
+  background:#55DAA1 !important;
+  box-shadow:0 0 7px 1px rgba(85,218,161,.7) !important;
+  filter:none !important;
+}
+/* Never tint photographs, stills, clips or film. Mark overlays (chrome) may go red. */
+html[data-red="1"] .cover img,html[data-red="1"] .art img,
+html[data-red="1"] .heroes img:not(.red-layer),html[data-red="1"] .shot img:not(.red-layer),
+html[data-red="1"] .ph img:not(.red-layer),html[data-red="1"] img.frame,html[data-red="1"] img.photo{
+  filter:none !important;
+  mix-blend-mode:normal !important;
+  opacity:1 !important;
+}
+/* glow is chrome only — do not let it land on photographs */
+html[data-red="1"] .cover,html[data-red="1"] .art .th,html[data-red="1"] .ph,html[data-red="1"] .imbox:not(.contain){
+  filter:none;text-shadow:none;
+}
+
+
+/* ---- ii media pack extras ---- */
+.drafttag{display:inline-block;font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin-left:8px;vertical-align:middle;font-weight:500}
+.plan{display:inline-block;font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;border:1px dashed var(--ink);padding:2px 7px;margin-left:8px;vertical-align:middle}
+.mk{display:inline-block;line-height:0}
+.mk img{display:block}
+.mk .n{display:none}
+html[data-red="1"] .mk .p{display:none}
+html[data-red="1"] .mk .n{display:block}
+.herom{display:flex;align-items:flex-end;gap:22px;padding:30px 0 6px}
+.herom .mk img{height:150px;width:auto}
+.herom h1{margin:0 0 4px}
+.big1{font-weight:300;font-size:21px;line-height:1.4;margin:14px 0 10px}
+.priv{margin-top:14px;font-size:12px}
+dl.k{grid-template-columns:minmax(0,9em) 1fr}
+.svc{display:grid;gap:0}
+.svc .it{padding:14px 0;border-bottom:1px solid rgba(43,42,40,.28)}
+.svc .it h3{font-weight:500;font-size:15px;margin-bottom:4px}
+.svc .it p{font-size:14px}
+html[data-red="1"] .svc .it,html[data-red="1"] dt,html[data-red="1"] dd,html[data-red="1"] ul.l li{border-color:rgba(196,18,18,.3)}
+.roster{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rc{border:1px solid var(--rule);padding:12px 12px 14px;min-width:0}
+.rc h3{font-weight:500;font-size:14px;margin:10px 0 4px}
+.rc p{font-size:12.5px;line-height:1.5}
+.rc .ph{display:block;background:#333;line-height:0;border:1px solid var(--rule)}
+.rc .ph img{width:100%;height:auto}
+.rc .soon{display:grid;place-items:center;aspect-ratio:9/19.5;border:1px dashed var(--ink);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px}
+.rc a.o{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;padding:10px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.tile{border:1px solid var(--rule);padding:16px 10px 10px;min-width:0;text-align:center}
+.tile.night{background:#060304;border-color:#060304}
+.tile .mk img{margin:0 auto;height:130px;width:auto}
+.tile .cap{display:block;margin-top:10px}
+.tile.night .cap{color:#C13B32}
+.lkrow{display:grid;gap:12px;margin-top:10px}
+.lk{display:flex;align-items:baseline;gap:.3em;line-height:1;padding:.5em .6em .4em;background:var(--lkbg,#8E8E8C);color:#141312;border:1px solid rgba(17,17,17,.5);overflow:hidden;white-space:nowrap}
+.lk.night{--lkbg:#060304;background:#060304;color:#C13B32;border-color:#060304}
+.lk .mk{align-self:baseline}
+.lk .mk img{height:.729em;width:auto}
+.lk .m{font-family:Syl,Poppins,sans-serif;font-weight:400;line-height:1;letter-spacing:0}
+.lk .w{font-weight:300;letter-spacing:-.01em}
+.lk .d{font-weight:300;opacity:.7}
+.imgs{display:grid;gap:10px;margin-top:8px}
+.imgs .ph{display:block;background:#333;line-height:0;border:1px solid var(--rule)}
+.imgs .ph img{width:100%;height:auto;display:block}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sw div{border:1px solid var(--rule);min-width:0}
+.sw i{display:block;height:44px;border-bottom:1px solid var(--rule)}
+.sw span{display:block;font-size:10.5px;line-height:1.35;padding:6px 7px 8px;letter-spacing:.04em}
+.sw b{font-weight:500;display:block}
+.tyb{margin-top:14px}
+.tyb .sp{font-weight:300;font-size:26px;line-height:1.2}
+.tyb .sp2{font-weight:500;font-size:15px}
+.tyb .sy{font-family:Syl,sans-serif;font-size:34px;line-height:1.2;letter-spacing:0}
+.mir{display:flex;justify-content:center;align-items:flex-end;gap:2px;padding:24px 0 14px;border-bottom:1px solid var(--rule);font-weight:300;font-size:46px;line-height:1;position:relative}
+.mir span{display:inline-block;min-width:.66em;text-align:center}
+.mir .c{font-weight:500;color:#FF4457}
+html[data-red="1"] .mir .c{color:var(--pack-red)}
+.mirnote{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;padding-top:8px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{aspect-ratio:9/19.5;border:1px dashed var(--ink);display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px;line-height:1.5}
+.dlrow{display:grid;gap:10px}
+.btn.alt{background:transparent;color:var(--ink)}
+html[data-red="1"] .btn.alt{background:#0B0A09}
+.ctr{font-weight:500}
+.tick{list-style:none}
+.tick li{padding:10px 0;border-bottom:1px solid rgba(43,42,40,.28);font-size:14px}
+.tick li b{font-weight:500}
+html[data-red="1"] .tick li{border-color:rgba(196,18,18,.3)}
+.draftbox{border:1px dashed var(--ink);padding:10px 12px;margin-top:16px;font-size:12px}
+.nr{color:inherit;opacity:.85}
+@media print{
+  @page{size:8.5in 11in;margin:.55in}
+  html{background:#8E8E8C !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .look-open,#look,#cap,.editbar,.pack-tray,#packToast,.btn,.dlrow,.nopr{display:none !important}
+  .rv{opacity:1 !important;transform:none !important}
+  .wrap{max-width:none;padding:0 !important}
+  .paper,.flecks,.glow{position:fixed}
+  section{break-inside:avoid}
+  h2{break-after:avoid}
+  .roster,.tiles,.slots{break-inside:avoid}
+  body{font-size:12.5px;line-height:1.55}
+  h1{font-size:44px}
+  .herom .mk img{height:120px}
+  .rc .ph img{max-height:380px;width:auto;margin:0 auto}
+  a{text-decoration:none}
+}
+.lk.night .mk .p,.tile.night .mk .p{display:none}
+.lk.night .mk .n,.tile.night .mk .n{display:block}
+html[data-red="1"] .lk:not(.night),html[data-red="1"] .tile:not(.night){background:#0B0A09;color:var(--pack-red);border-color:rgba(196,18,18,.45)}
+html[data-red="1"] .lk.night,html[data-red="1"] .tile.night{background:#0B0A09;color:var(--pack-red);border-color:rgba(196,18,18,.45)}
+html[data-red="1"] .tile.night .cap,html[data-red="1"] .tile .cap{color:var(--pack-red)}
+html[data-red="1"] .rc,html[data-red="1"] .sw div,html[data-red="1"] .sw i,html[data-red="1"] .drafttag,html[data-red="1"] .plan,html[data-red="1"] .draftbox,html[data-red="1"] .slot,html[data-red="1"] .rc .soon{border-color:rgba(196,18,18,.6)}
+html[data-red="1"] .mir{border-color:rgba(196,18,18,.45)}
+
+.mk.ic img{width:120px;height:120px;margin:0 auto}
+.dotsw{position:relative}
+.dotsw em{display:none}
+html[data-red="1"] .dotsw{background:#0B0A09 !important}
+html[data-red="1"] .dotsw em{display:block;position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#55DAA1;box-shadow:0 0 7px 1px rgba(85,218,161,.7)}
+</style></head><body>
+<div class="paper"></div><div class="flecks"></div><div class="glow"></div>
+<div class="wrap"><header class="top"><span class="cap">ii studio · Media pack</span>
+<span class="sig"><span class="mark" role="img" aria-label="ᑕᐣᓯ"></span><span class="moon" aria-hidden="true"></span></span></header>
+<div class="herom rv"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark: two i stems with the local constellation between them"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><div><h1>ii studio</h1><p class="cap">Design studio · Vancouver</p></div></div>
+<p class="big1 rv">ii studio designs immersive work that fuses art, natural materials and function, and local tools that run on the device.<span class="drafttag">Draft</span></p>
+<p class="cap priv rv">Private · unlisted · not yet public</p>
+<p class="cap rv" style="margin-top:6px">ii.design <span class="plan">Planned</span> &nbsp;·&nbsp; ii.tools <span class="plan">Planned</span></p>
+<section class="rv"><h2>The studio</h2><p class="cap pron" style="margin-bottom:10px">he/him · Two-Spirit · Vancouver</p>
+<p>Gill James is a multidisciplinary artist based in Vancouver. A Cree-Métis voice rising, he blends visual storytelling with nature-focused design and thought-provoking imagery and movement. His artful eye and practical nature create immersive work that fuses art, natural materials and function, redefining spaces and experiences from a culturally resonant, human-centred perspective.</p>
+<p>Spirit Eye of skwácháýs, a public art concept co-created with Joshua Ngenda, was recognized with Best Public Art Concept and Council's Choice within the BIDC Public Art Intensive. The same hand shapes joio, where his love of coffee, food and natural materials becomes unexpected objects within the public realm of usefulness.</p>
+<p class="note">Wording from Gill’s approved bio. <span class="drafttag">Draft</span> Which lines the studio page keeps is for Gill to choose.</p></section><section class="rv"><h2>Three things the studio makes</h2><div class="svc">
+<div class="it"><h3>Local tools (ii tech)<span class="drafttag">Draft</span></h3><p>Apps and tools that run on the device and nowhere else. No cloud, no uploads, no accounts. Designed to open straight into use.</p></div>
+<div class="it"><h3>Spatial and public-art design<span class="drafttag">Draft</span></h3><p>Immersive work that fuses art, natural materials and function, redefining spaces and experiences.</p></div>
+<div class="it"><h3>Image and motion<span class="drafttag">Draft</span></h3><p>Visual storytelling, with imagery and movement, from a culturally resonant, human-centred perspective.</p></div></div></section><section class="rv"><h2>ii tools, in use</h2><p class="note" style="margin:0 0 12px">The tools ii studio has made so far. Each one runs on the device. Open White Noise or Good Weather in Safari, then Share, Add to Home Screen.</p>
+<div class="roster">
+<div class="rc"><a class="ph" href="assets/img/wn1.jpg"><img src="assets/img/wn1.jpg" alt="White Noise on a phone: Rain, in red"></a><h3>White Noise</h3><p>Rain, fog, snow and sea, as sound and light.<span class="drafttag">Draft</span></p><a class="o" href="https://jamesgillmedia.github.io/gj-previews/t-8b49710be031f606/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="rc"><a class="ph" href="assets/img/gw1.jpg"><img src="assets/img/gw1.jpg" alt="Good Weather on a phone: Golden Hour"></a><h3>Good Weather</h3><p>The day’s light, read for a place and a date: golden hour, blue hour.<span class="drafttag">Draft</span></p><a class="o" href="https://jamesgillmedia.github.io/gj-previews/t-e7ae5c5edd0fc17f/" target="_blank" rel="noopener">Open ↗</a></div>
+<div class="rc"><div class="soon">Screen to add</div><h3>ii Archive</h3><p>Your own library of stills and clips, kept on the device.<span class="drafttag">Draft</span></p><p class="note">Link: to add</p></div>
+<div class="rc"><div class="soon">Screen to add</div><h3>ii red camera</h3><p>A full-screen camera. Night look by default, with red mode and 1-bit as options.<span class="drafttag">Draft</span></p><p class="note">Link: to add</p></div>
+</div>
+<div class="imgs" style="margin-top:12px"><a class="ph" href="assets/img/wn2.jpg"><img src="assets/img/wn2.jpg" alt="White Noise: Snow, night look"></a><a class="ph" href="assets/img/gw2.jpg"><img src="assets/img/gw2.jpg" alt="Good Weather: Golden Hour, night look"></a></div>
+<p class="note">Screens are from the real builds. Red mode never tints a photo or a screen.</p></section><section class="rv"><h2>The ii mark</h2><p>Two i stems with the local constellation between them. It is drawn to match ᑕᐣᓯ: same baseline, same height. The syllabics are never redrawn or altered.</p>
+<div class="tiles"><div class="tile"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark, primary, on paper"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="cap">Primary · paper</span></div><div class="tile night"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark, primary, night"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="cap">Primary · night</span></div></div>
+<div class="tiles"><div class="tile"><span class="mk ic"><img class="p" src="assets/marks/ii-app-icon-paper-1024.png" alt="ii app icon, paper"><img class="n" src="assets/marks/ii-app-icon-night-1024.png" alt="" aria-hidden="true"></span><span class="cap">App icon · paper</span></div><div class="tile night"><span class="mk ic"><img class="p" src="assets/marks/ii-app-icon-paper-1024.png" alt="" aria-hidden="true"><img class="n" src="assets/marks/ii-app-icon-night-1024.png" alt="ii app icon, night"></span><span class="cap">App icon · night</span></div></div>
+<h2 style="margin-top:26px">With ᑕᐣᓯ</h2>
+<div class="lkrow">
+<div class="lk" style="font-size:46px"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="m" lang="cr">ᑕᐣᓯ</span></div>
+<div class="lk night" style="font-size:46px"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="m" lang="cr">ᑕᐣᓯ</span></div></div>
+<h2 style="margin-top:26px">With the studio name<span class="drafttag">Draft</span></h2>
+<div class="lkrow">
+<div class="lk" style="font-size:40px"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="w">studio</span></div>
+<div class="lk night" style="font-size:40px"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="w">studio</span></div></div>
+<p class="note">The studio name always appears with the stems drawing, never as bare letters. That is the rule for every use.</p>
+<h2 style="margin-top:26px">Three weights</h2>
+<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+<div class="tile"><span class="mk"><img class="p" src="assets/marks/ii-mark-paper.svg" alt="ii mark, geometric"><img class="n" src="assets/marks/ii-mark-night.svg" alt="" aria-hidden="true"></span><span class="cap">1 · Primary</span></div>
+<div class="tile"><span class="mk"><img class="p" src="assets/marks/ii-mark-stars-paper.svg" alt="ii mark, stars as stems"><img class="n" src="assets/marks/ii-mark-stars-night.svg" alt="" aria-hidden="true"></span><span class="cap">2 · Large only</span></div>
+<div class="tile"><span class="mk"><img class="p" src="assets/marks/ii-mark-monoline-paper.svg" alt="ii mark, monoline"><img class="n" src="assets/marks/ii-mark-monoline-night.svg" alt="" aria-hidden="true"></span><span class="cap">3 · Small</span></div></div>
+<div class="imgs" style="margin-top:18px"><a class="ph" href="assets/img/constellation.jpg"><img src="assets/img/constellation.jpg" alt="The ii constellation viewer on a phone, in paper, red mode, closer and tune"></a></div>
+<p class="note">The ii constellation viewer: paper, red mode, closer, and tune.</p>
+<p class="note" style="margin-top:12px">Files: <a href="assets/marks/ii-mark-paper.svg" download>mark · paper (svg)</a> · <a href="assets/marks/ii-mark-night.svg" download>mark · night (svg)</a> · <a href="assets/marks/ii-app-icon-night-1024.png" download>app icon (png)</a></p></section><section class="rv"><h2>Colour and type</h2><div class="sw">
+<div><i style="background:#8E8E8C"></i><span><b>Paper</b>#8E8E8C</span></div>
+<div><i style="background:#141312"></i><span><b>Ink</b>#141312</span></div>
+<div><i style="background:#FF4457"></i><span><b>ii red</b>#FF4457</span></div>
+<div><i style="background:#0B0A09"></i><span><b>Red-mode ground</b>#0B0A09</span></div>
+<div><i style="background:#C41212"></i><span><b>Red-mode ink</b>#C41212</span></div>
+<div><i class="dotsw" style="background:#55DAA1"><em></em></i><span><b>Red-mode dot</b>#55DAA1, the dot only</span></div></div>
+<div class="tyb"><p class="sp">Poppins Light</p><p class="sp2">Poppins Medium · small caps with wide tracking</p><p class="sy" lang="cr">ᑕᐣᓯ</p><p class="note">ᑕᐣᓯ is set in Noto Sans Canadian Aboriginal and never altered.</p></div>
+<p class="note">1-bit look: a grey paper with a dot grid, ink type, one red dot. Red mode turns only the chrome red: paper, type and the grid. Photos and screens keep their true colour.</p></section><section class="rv"><h2>Domains</h2><dl class="k"><dt>ii.design</dt><dd>Home of ii studio <span class="plan">Planned</span></dd><dt>ii.tools</dt><dd>Home of ii tools <span class="plan">Planned</span></dd></dl>
+<p class="note">Not bought yet.</p></section><section class="rv"><h2>Contact</h2><p class="ctr">[Studio contact email: to add]</p><p class="note">Placeholder. Gill picks the address.</p></section><section class="rv"><h2>Download</h2><div class="dlrow"><a class="btn" href="assets/ii-studio-media-pack.pdf">Open the PDF</a></div><p class="note">One-sheet of this page, in the 1-bit ᑕᐣᓯ look.</p></section><section class="review rv"><h2>For Gill to approve or fill</h2><ul>
+<li>Positioning line, the three services and the four tool descriptions are draft copy I wrote.</li>
+<li>Studio bio and the Spirit Eye line are your approved wording. Choose which lines stay.</li>
+<li>Studio contact email.</li><li>ii Archive and ii red camera links and screens.</li>
+<li>ii.design and ii.tools are planned, not bought.</li></ul></section><footer><span class="cap"><span lang="cr" style="letter-spacing:0;font-size:1.25em">ᑕᐣᓯ</span> · ii studio</span><span class="dot" aria-hidden="true"></span></footer>
+</div>
+<script>
+(function(){
+var d=document.documentElement;d.classList.remove('nojs');
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500)}else{els.forEach(function(e){e.classList.add('in')})}
+})();
+</script>
+<div class="pack-tray" aria-hidden="true"></div>
+<button type="button" class="look-open cap" id="lookOpen" aria-expanded="false" aria-controls="look"><i class="mode-dot" aria-hidden="true"></i>1-bit red</button>
+<div id="look" class="look" hidden>
+  <div class="look-row"><span class="cap">1-bit red</span><button type="button" id="redToggle" role="switch" aria-checked="false">Off</button></div>
+  <label class="look-row" for="glow"><span class="cap">Glow</span><input id="glow" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Glow"></label>
+  <button type="button" id="resetEdits" class="cap look-reset">Reset edits</button>
+</div>
+<button type="button" id="cap" aria-label="Capture this view"></button>
+<div class="editbar" id="editbar" hidden>
+  <button type="button" id="editCancel">Cancel</button>
+  <button type="button" id="editSave">Save</button>
+</div>
+<div id="packToast" role="status" aria-live="polite"></div>
+<script>window.PACK_RED="#C41212";window.PACK_PAPER="#8E8E8C";</script>
+<script src="assets/archive-intake.js"></script>
+<script src="assets/html2canvas.min.js"></script>
+<script src="assets/pack.js"></script>
+</body></html>
