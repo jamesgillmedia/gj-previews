@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" style="background:#060304">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060304">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<title>ii mark animation family · Gill James</title>
+<style>
+@font-face{font-family:"Poppins";src:url("fonts/poppins-Light.woff2") format("woff2");font-weight:300}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"NCA";src:url("fonts/NotoSansCanAb.ttf")}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#060304;color:#D9626C;font-family:"Poppins",Helvetica,Arial,sans-serif;font-weight:300}
+body{min-height:100vh;padding:22px 16px 40px;max-width:640px;margin:0 auto}
+.top{font-size:11px;letter-spacing:.32em;font-weight:400;display:flex;justify-content:space-between;align-items:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#FF4457}
+h1{font-weight:300;font-size:28px;line-height:1.1;margin:22px 0 6px;color:#E8747E}
+.sub{font-size:13px;line-height:1.45;color:#B0555C;max-width:34em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tile{position:relative;border:1px solid #3a1a1c;background:#0b0506;padding:8px 6px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;color:inherit;font:inherit;text-align:center}
+.tile.main{grid-column:1 / -1;border-color:#5a2226}
+.tile .mk{height:230px}
+.tile.main .mk{height:200px}
+.tile .nm{font-size:12px;letter-spacing:.14em;font-weight:400;margin-top:4px;color:#E8747E}
+.tile .nm b{font-weight:400;color:#8a3a40;margin-right:6px}
+.tile .hint{font-size:10px;letter-spacing:.18em;color:#7a3238;margin-top:2px}
+.foot{margin-top:22px;font-size:12px;line-height:1.6;color:#9a474e}
+.foot a{color:#E8747E;border-bottom:1px solid #6a2a30;text-decoration:none;display:inline-block;padding:3px 0;margin-right:14px}
+.sig{margin-top:18px;font-family:"NCA",sans-serif;font-size:18px;color:#E8747E}
+#ov{position:fixed;inset:0;background:#060304;display:none;z-index:9;flex-direction:column;align-items:center;justify-content:center;touch-action:pinch-zoom}
+#ov.on{display:flex}
+#ov .big{width:min(92vw,520px);height:min(78vh,860px)}
+#ov .cap{margin-top:10px;font-size:13px;letter-spacing:.2em;color:#E8747E}
+#ov .x{position:absolute;right:16px;top:14px;width:44px;height:44px;border:1px solid #5a2226;border-radius:50%;background:#0b0506;color:#E8747E;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+#ov .tp{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:10px;letter-spacing:.2em;color:#7a3238}
+body.rec{padding:0;max-width:none;width:540px;height:810px;overflow:hidden}
+body.rec .top,body.rec h1,body.rec .sub,body.rec .foot,body.rec .sig,body.rec .tile.main,body.rec .hint{display:none}
+body.rec .grid{margin:0;gap:0;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,270px)}
+body.rec .tile{border:0;height:270px;padding:12px 0 0}
+body.rec .tile .mk{height:216px}
+</style>
+</head>
+<body>
+<div class="top"><span>I I &nbsp; M A R K &nbsp;·&nbsp; M O T I O N</span><i class="dot"></i></div>
+<h1>Six ways the dots light up.</h1>
+<p class="sub">One mark, one timing. The dots light down the middle spine and the sequence ends at the left dot. Only colour and style change. Tap any to enlarge.</p>
+<div class="grid" id="grid"></div>
+<p class="foot">6.0 s loop · moves the same with Reduce Motion on<br><a href="sketch/">concept sketch</a><a href="ii-mark-animation-family.mp4">MP4 of all six</a></p>
+<div class="sig">ᑕᐣᓯ</div>
+<div id="ov" role="dialog" aria-label="enlarged animation"><button class="x" id="ovx" aria-label="close">×</button><div class="big" id="big"></div><div class="cap" id="cap"></div><div class="tp">TAP ANYWHERE TO CLOSE</div></div>
+<script src="anim.js"></script>
+<script>
+(function(){
+var rec=/[?&]rec/.test(location.search); if(rec) document.body.className='rec';
+var A=IIAnim, grid=document.getElementById('grid'), ov=document.getElementById('ov'), big=document.getElementById('big'), cap=document.getElementById('cap'), cur=null;
+var ids=['main'].concat(A.ORDER);
+ids.forEach(function(id){
+  var v=A.V[id], b=document.createElement('button'); b.type='button'; b.className='tile'+(id==='main'?' main':'');
+  b.innerHTML='<div class="mk"></div><div class="nm"><b>'+(id==='main'?'MAIN':v.n)+'</b>'+v.label.toUpperCase()+'</div><div class="hint">TAP TO ENLARGE</div>';
+  grid.appendChild(b); A.mount(b.firstChild,id);
+  b.addEventListener('click',function(){ cur=A.mount(big,id); cap.textContent=(id==='main'?'MAIN':v.n)+' · '+v.label.toUpperCase(); ov.className='on'; });
+});
+function close(){ ov.className=''; if(cur){A.unmount(cur);cur=null;} }
+ov.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+window.__setT=function(t){A.setT(t);};
+if(!rec) A.start(); else A.start();
+})();
+</script>
+</body>
+</html>
