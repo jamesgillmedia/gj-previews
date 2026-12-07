@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" class="nojs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#8E8E8C"><link rel="icon" href="assets/mark.png">
+<title>Lost Coffee · Silence · depth listen</title>
+<style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/fonts/poppins-Light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:400;src:url(assets/fonts/poppins-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/poppins-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Syl;font-weight:400;src:url(assets/fonts/noto-canab-sig.woff2) format("woff2");unicode-range:U+1400-167F}
+:root{--paper:#8E8E8C;--ink:#1F1E1C;--rule:rgba(43,42,40,.55);--red:#C41212;--moon:#2A2118;--paper2:#d9d8d2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:transparent;color:var(--ink);font:400 15px/1.65 Poppins,Syl,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.paper,.flecks,.glow{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.paper{background-color:var(--paper);background-image:radial-gradient(circle,rgba(60,60,58,.2) 1px,transparent 1.3px);background-size:14px 14px}
+
+.glow{background:radial-gradient(circle at 0% 100%,rgba(198,48,40,.3) 0,rgba(198,48,40,.1) 26%,rgba(198,48,40,0) 48%)}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+.cap{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0 18px;border-bottom:1px solid var(--rule)}
+.sig{display:flex;align-items:center;gap:12px}
+.mark{display:block;width:44px;height:21px;background:url(assets/mark.png) center/contain no-repeat}
+.moon{display:block;width:17px;height:19px;background:url(assets/moon.png) center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(42,33,24,.35))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{padding:26px 0 8px}
+h1{font-weight:300;font-size:40px;line-height:1.05;letter-spacing:-.01em;margin:0 0 8px}
+.sub{margin-bottom:10px}
+.caveat{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+section{padding-top:28px}
+h2{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+.versions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 12px}
+.versions button{min-height:44px;padding:8px 6px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 11px/1.2 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.versions button[aria-pressed="true"]{background:var(--ink);color:var(--paper2)}
+.note{font-size:14px;line-height:1.55;min-height:4.4em}
+.specs{font-size:12px;margin-top:8px;letter-spacing:.02em}
+.player{display:flex;align-items:center;gap:14px;background:var(--ink);color:#d9d8d2;padding:12px 14px;margin-top:14px}
+.pb{flex:none;width:44px;height:44px;border:1px solid #d9d8d2;border-radius:50%;background:none;color:#d9d8d2;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pb i{display:block;width:0;height:0;border-left:13px solid #d9d8d2;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.pb.on i{width:13px;height:15px;border:0;margin:0;background:linear-gradient(90deg,#d9d8d2 0 38%,transparent 38% 62%,#d9d8d2 62%)}
+.track{flex:1;min-width:0}
+.tl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;margin-bottom:2px;font-weight:400;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#d9d8d2 var(--p,0%),rgba(217,216,210,.3) var(--p,0%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(217,216,210,.3)}
+input[type=range]::-moz-range-progress{height:2px;background:#d9d8d2}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:0;margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:0}
+.hint{font-size:12px;margin-top:10px}
+.dls{list-style:none;margin-top:8px}
+.dls li{border-bottom:1px solid rgba(43,42,40,.28)}
+.dls a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;text-decoration:none;min-height:44px}
+.dls a span:last-child{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 4px rgba(198,48,40,.4)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+@media(min-width:560px){h1{font-size:52px}}
+</style></head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+<div class="flecks" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+<header class="top"><div class="sig"><span class="mark" aria-hidden="true"></span><span class="sr">ᑕᐣᓯ</span><span class="moon" aria-hidden="true"></span></div><span class="cap">Listen · Compare</span></header>
+<div class="hero">
+<p class="cap">Lost Coffee · Silence</p>
+<h1>Depth listen</h1>
+<p class="sub">v5, depth A and depth B, loudness-matched so you can flip between them on your phone.</p>
+<p class="caveat">These are options to compare. Nothing here is named a new master. The media pack is unchanged.</p>
+</div>
+
+<section>
+<h2>Play</h2>
+<div class="versions" role="group" aria-label="Version">
+<button type="button" id="btn-v5" aria-pressed="true">v5</button>
+<button type="button" id="btn-a" aria-pressed="false">Depth A</button>
+<button type="button" id="btn-b" aria-pressed="false">Depth B</button>
+</div>
+<p class="note" id="note">The current widen release candidate. No depth pass. Pending ear check.</p>
+<p class="specs" id="specs">−14.0 LUFS · LRA 5.2 · TP −1.7 · corr 0.982</p>
+<div class="player" id="pl"><button class="pb" id="pb" aria-label="Play"><i></i></button>
+<div class="track"><div class="tl"><span id="vn">v5</span><span id="tm">0:00 / 3:42</span></div>
+<input type="range" id="sk" min="0" max="1000" value="0" aria-label="Seek"></div></div>
+<audio id="au" preload="auto" src="assets/silence_master_widen_v5_listen_320.mp3"></audio>
+<p class="hint">Switching versions keeps your place in the song. All three are at −14.0 LUFS.</p>
+</section>
+
+<section class="rv">
+<h2>What each one is</h2>
+<p class="note" style="min-height:0;margin-bottom:14px"><strong>v5.</strong> The current widen release candidate. No depth pass. Pending ear check.</p>
+<p class="note" style="min-height:0;margin-bottom:14px"><strong>Depth A.</strong> Subtle parallel saturation on the 80–200 Hz body, so the bass can read on phones, plus a short early-reflection layer (32 ms pre-delay, returns high-passed). No extra widening, no new sub.</p>
+<p class="note" style="min-height:0"><strong>Depth B.</strong> The same pass, a little more (48 ms pre-delay, a stronger blend).</p>
+</section>
+
+<section class="rv">
+<h2>Download</h2>
+<p class="hint" style="margin-top:0;margin-bottom:8px">MP3 320 for listening. WAV 24-bit / 44.1 kHz.</p>
+<ul class="dls">
+<li><a href="assets/silence_master_widen_v5_listen_320.mp3" download="silence_master_widen_v5_listen_320.mp3"><span>v5 · MP3 320</span><span>Download</span></a></li>
+<li><a href="assets/silence_master_widen_v5_24-44.wav" download="silence_master_widen_v5_24-44.wav"><span>v5 · WAV 24/44.1</span><span>Download</span></a></li>
+<li><a href="assets/silence_depth_a_listen.mp3" download="silence_depth_a_listen.mp3"><span>Depth A · MP3 320</span><span>Download</span></a></li>
+<li><a href="assets/silence_depth_a_24-44.wav" download="silence_depth_a_24-44.wav"><span>Depth A · WAV 24/44.1</span><span>Download</span></a></li>
+<li><a href="assets/silence_depth_b_listen.mp3" download="silence_depth_b_listen.mp3"><span>Depth B · MP3 320</span><span>Download</span></a></li>
+<li><a href="assets/silence_depth_b_24-44.wav" download="silence_depth_b_24-44.wav"><span>Depth B · WAV 24/44.1</span><span>Download</span></a></li>
+</ul>
+</section>
+
+<footer><span class="cap"><span lang="cr" style="letter-spacing:0;font-size:1.25em">ᑕᐣᓯ</span> · Lost Coffee</span><span class="dot" aria-hidden="true"></span></footer>
+</div>
+<script>
+(function(){
+var d=document.documentElement;d.classList.remove('nojs');
+var els=[].slice.call(document.querySelectorAll('.rv'));
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  els.forEach(function(e){io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);
+}else{els.forEach(function(e){e.classList.add('in')})}
+var au=document.getElementById('au'),pb=document.getElementById('pb'),sk=document.getElementById('sk'),tm=document.getElementById('tm'),vn=document.getElementById('vn'),note=document.getElementById('note'),specs=document.getElementById('specs'),drag=false,cur='v5';
+var info={
+  v5:{src:'assets/silence_master_widen_v5_listen_320.mp3',label:'v5',note:'The current widen release candidate. No depth pass. Pending ear check.',specs:'−14.0 LUFS · LRA 5.2 · TP −1.7 · corr 0.982'},
+  a:{src:'assets/silence_depth_a_listen.mp3',label:'Depth A',note:'Subtle parallel saturation on the 80–200 Hz body, so the bass can read on phones, plus a short early-reflection layer (32 ms pre-delay, returns high-passed). No extra widening, no new sub.',specs:'−14.0 LUFS · LRA 5.5 · TP −1.9 · corr 0.984'},
+  b:{src:'assets/silence_depth_b_listen.mp3',label:'Depth B',note:'The same pass, a little more (48 ms pre-delay, a stronger blend).',specs:'−14.0 LUFS · LRA 5.7 · TP −2.0 · corr 0.982'}
+};
+function f(t){t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
+function ui(){var D=au.duration||222.55,c=au.currentTime||0;if(!drag){sk.value=Math.round(c/D*1000);}sk.style.setProperty('--p',(sk.value/10)+'%');tm.textContent=f(c)+' / '+f(D)}
+function setVersion(id){
+  if(id===cur) return;
+  var t=au.currentTime||0, was=!au.paused && !au.ended;
+  cur=id;
+  ['v5','a','b'].forEach(function(k){document.getElementById('btn-'+k).setAttribute('aria-pressed', k===id?'true':'false')});
+  vn.textContent=info[id].label;
+  note.textContent=info[id].note;
+  specs.textContent=info[id].specs;
+  au.src=info[id].src;
+  var start=function(){try{au.currentTime=t}catch(e){} ui(); if(was) au.play(); au.removeEventListener('loadedmetadata',start)};
+  au.addEventListener('loadedmetadata',start);
+  au.load();
+}
+pb.addEventListener('click',function(){if(au.paused){au.play()}else{au.pause()}});
+au.addEventListener('play',function(){pb.classList.add('on');pb.setAttribute('aria-label','Pause')});
+au.addEventListener('pause',function(){pb.classList.remove('on');pb.setAttribute('aria-label','Play')});
+au.addEventListener('ended',function(){au.currentTime=0;ui()});
+au.addEventListener('timeupdate',ui);au.addEventListener('loadedmetadata',ui);
+sk.addEventListener('input',function(){drag=true;var D=au.duration||222.55;au.currentTime=sk.value/1000*D;ui()});
+sk.addEventListener('change',function(){drag=false;ui()});
+document.getElementById('btn-v5').addEventListener('click',function(){setVersion('v5')});
+document.getElementById('btn-a').addEventListener('click',function(){setVersion('a')});
+document.getElementById('btn-b').addEventListener('click',function(){setVersion('b')});
+})();
+</script></body></html>
