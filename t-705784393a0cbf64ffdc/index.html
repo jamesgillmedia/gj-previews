@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* motion is the same for everyone */
+(function(){var m=window.matchMedia;if(!m)return;window.matchMedia=function(q){if(/prefers-reduced-motion/.test(String(q)))return {matches:false,media:String(q),onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}};return m.call(window,q)}})();
+(function(){try{if(localStorage.getItem("drift-sheets-red")==="1")document.documentElement.setAttribute("data-look","red");var g=localStorage.getItem("drift-sheets-glow");if(g!==null)document.documentElement.style.setProperty("--glow",g);}catch(e){}})();
+</script>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMW Drift</title>
+<style>
+:root{--bg:#0c0c0c;--ink:#c8c4bc;--dim:#8a8680;--red:#FF4457;--paper:#060304;--teal:#55DAA1;--amber:#E2C15A;--glow:0.35;}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%;}
+html[data-look=red],html[data-look=red] body{background:var(--paper);color:var(--red);}
+*{box-sizing:border-box;}
+img{display:block;width:100%;height:auto;background:#111;border:0;vertical-align:top;}
+html[data-look=red] img.frame{background:var(--paper);}
+a{color:inherit;text-decoration:none;}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 14px 8px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-top:max(14px,env(safe-area-inset-top));}
+.titles{flex:1 1 100%;min-width:0;}
+@media (min-width:700px){.titles{flex:1 1 auto;}}
+h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.credit{margin:4px 0 0;font-size:11px;color:var(--dim);letter-spacing:.02em;}
+html[data-look=red] .credit{color:var(--red);opacity:.7;}
+.corner{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-left:auto;}
+.redtog{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:44px;padding:0 2px;user-select:none;-webkit-user-select:none;}
+.redtog input{position:absolute;opacity:0;pointer-events:none;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 6px rgba(255,68,87,.45);display:block;}
+html[data-look=red] .dot{background:var(--teal);box-shadow:0 0 7px 1px rgba(85,218,161,.7);}
+.redtog span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+.glowbox{display:none;align-items:center;gap:6px;min-height:44px;}
+html[data-look=red] .glowbox{display:flex;}
+.glowbox label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;}
+.glowbox input[type=range]{-webkit-appearance:none;appearance:none;width:72px;height:2px;background:rgba(255,68,87,.35);outline:none;}
+.glowbox input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:0;}
+.capture{width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;flex:0 0 44px;-webkit-tap-highlight-color:transparent;}
+.capture i{display:block;width:16px;height:16px;border-radius:50%;background:var(--amber);opacity:.45;box-shadow:0 0 10px rgba(226,193,90,.25);}
+.capture:active i,.capture.is-down i{opacity:1;box-shadow:0 0 16px rgba(226,193,90,.7);}
+main{padding:6px 10px 48px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(48px,env(safe-area-inset-bottom));}
+section{margin:0 0 22px;}
+h2{margin:0 0 8px 4px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);}
+html[data-look=red] h2{color:var(--red);opacity:.75;}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media (min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.cell{display:block;min-width:0;}
+.pic{position:relative;display:block;overflow:hidden;background:#111;}
+html[data-look=red] .pic{background:var(--paper);}
+.pic .glow{position:absolute;inset:0;width:100%;height:100%;opacity:0;filter:blur(8px);mix-blend-mode:screen;pointer-events:none;}
+html[data-look=red] .pic .glow{opacity:var(--glow,0);}
+.lab{display:block;margin-top:4px;font-size:11px;letter-spacing:.04em;color:var(--dim);}
+html[data-look=red] .lab{color:var(--red);opacity:.75;}
+.why{margin:3px 0 0;font-size:11px;line-height:1.35;color:var(--ink);}
+html[data-look=red] .why{color:var(--red);}
+html[data-look=red] img.frame{visibility:hidden;}
+html[data-look=red].is-ready img.frame{visibility:visible;}
+html[data-look=red]:not(.is-ready) .pic .glow{opacity:1;filter:none;}
+</style>
+</head>
+<body>
+<header>
+  <div class="titles">
+    <h1>BMW Drift</h1>
+    <p class="credit">Cinematography Gill James · dir. Ryan Bergmann</p>
+  </div>
+  <div class="corner">
+    <label class="redtog" title="1-bit red">
+      <input type="checkbox" id="red">
+      <i class="dot" aria-hidden="true"></i>
+      <span>red</span>
+    </label>
+    <div class="glowbox">
+      <label for="glow">glow</label>
+      <input type="range" id="glow" min="0" max="1" step="0.01" value="0.35">
+    </div>
+    <button type="button" class="capture" id="capture" aria-label="Capture"><i></i></button>
+  </div>
+</header>
+<main>
+<section class="heroes"><h2>Hero picks</h2><div class="grid hero">
+<a class="cell" data-stem="06_s06_00-06.08" data-shot="6" data-tc="00:06.08" href="full/06_s06_00-06.08.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/06_s06_00-06.08-red.png" loading="lazy"><img class="frame" alt="Shot 6 at 00:06.08" src="thumbs/06_s06_00-06.08.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">6  00:06.08</span><p class="why">Johan in the frame, the credit held, plenty of sky to crop.</p>
+</a>
+<a class="cell" data-stem="08_s08_00-11.21" data-shot="8" data-tc="00:11.21" href="full/08_s08_00-11.21.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/08_s08_00-11.21-red.png" loading="lazy"><img class="frame" alt="Shot 8 at 00:11.21" src="thumbs/08_s08_00-11.21.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">8  00:11.21</span><p class="why">The M5 head-on. Holds as a tight crop on the kidneys.</p>
+</a>
+<a class="cell" data-stem="23_s22_00-32.15" data-shot="22" data-tc="00:32.15" href="full/23_s22_00-32.15.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/23_s22_00-32.15-red.png" loading="lazy"><img class="frame" alt="Shot 22 at 00:32.15" src="thumbs/23_s22_00-32.15.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">22  00:32.15</span><p class="why">The portrait: helmet, suit, a clear face.</p>
+</a>
+<a class="cell" data-stem="24_s23_00-33.13" data-shot="23" data-tc="00:33.13" href="full/24_s23_00-33.13.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/24_s23_00-33.13-red.png" loading="lazy"><img class="frame" alt="Shot 23 at 00:33.13" src="thumbs/24_s23_00-33.13.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">23  00:33.13</span><p class="why">Overhead of the circle, the car as a mark.</p>
+</a>
+<a class="cell" data-stem="28_s28_00-39.03" data-shot="28" data-tc="00:39.03" href="full/28_s28_00-39.03.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/28_s28_00-39.03-red.png" loading="lazy"><img class="frame" alt="Shot 28 at 00:39.03" src="thumbs/28_s28_00-39.03.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">28  00:39.03</span><p class="why">Profile on the kerb, a strong line to crop to.</p>
+</a>
+<a class="cell" data-stem="39_s38_01-00.01" data-shot="38" data-tc="01:00.01" href="full/39_s38_01-00.01.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/39_s38_01-00.01-red.png" loading="lazy"><img class="frame" alt="Shot 38 at 01:00.01" src="thumbs/39_s38_01-00.01.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">38  01:00.01</span><p class="why">Dusk silhouette and flare, still reads when cropped.</p>
+</a>
+</div></section>
+<section><h2>Opening</h2><div class="grid">
+<a class="cell" data-stem="01_s01_00-00.10" data-shot="1" data-tc="00:00.10" href="full/01_s01_00-00.10.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/01_s01_00-00.10-red.png" loading="lazy"><img class="frame" alt="Shot 1 at 00:00.10" src="thumbs/01_s01_00-00.10.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">1  00:00.10</span>
+</a>
+<a class="cell" data-stem="02_s02_00-01.06" data-shot="2" data-tc="00:01.06" href="full/02_s02_00-01.06.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/02_s02_00-01.06-red.png" loading="lazy"><img class="frame" alt="Shot 2 at 00:01.06" src="thumbs/02_s02_00-01.06.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">2  00:01.06</span>
+</a>
+<a class="cell" data-stem="03_s03_00-02.10" data-shot="3" data-tc="00:02.10" href="full/03_s03_00-02.10.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/03_s03_00-02.10-red.png" loading="lazy"><img class="frame" alt="Shot 3 at 00:02.10" src="thumbs/03_s03_00-02.10.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">3  00:02.10</span>
+</a>
+<a class="cell" data-stem="04_s04_00-03.04" data-shot="4" data-tc="00:03.04" href="full/04_s04_00-03.04.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/04_s04_00-03.04-red.png" loading="lazy"><img class="frame" alt="Shot 4 at 00:03.04" src="thumbs/04_s04_00-03.04.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">4  00:03.04</span>
+</a>
+<a class="cell" data-stem="05_s05_00-04.19" data-shot="5" data-tc="00:04.19" href="full/05_s05_00-04.19.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/05_s05_00-04.19-red.png" loading="lazy"><img class="frame" alt="Shot 5 at 00:04.19" src="thumbs/05_s05_00-04.19.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">5  00:04.19</span>
+</a>
+<a class="cell" data-stem="06_s06_00-06.08" data-shot="6" data-tc="00:06.08" href="full/06_s06_00-06.08.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/06_s06_00-06.08-red.png" loading="lazy"><img class="frame" alt="Shot 6 at 00:06.08" src="thumbs/06_s06_00-06.08.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">6  00:06.08</span>
+</a>
+</div></section>
+<section><h2>The car</h2><div class="grid">
+<a class="cell" data-stem="07_s07_00-08.19" data-shot="7" data-tc="00:08.19" href="full/07_s07_00-08.19.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/07_s07_00-08.19-red.png" loading="lazy"><img class="frame" alt="Shot 7 at 00:08.19" src="thumbs/07_s07_00-08.19.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">7  00:08.19</span>
+</a>
+<a class="cell" data-stem="08_s08_00-11.21" data-shot="8" data-tc="00:11.21" href="full/08_s08_00-11.21.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/08_s08_00-11.21-red.png" loading="lazy"><img class="frame" alt="Shot 8 at 00:11.21" src="thumbs/08_s08_00-11.21.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">8  00:11.21</span>
+</a>
+<a class="cell" data-stem="09_s09_00-13.12" data-shot="9" data-tc="00:13.12" href="full/09_s09_00-13.12.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/09_s09_00-13.12-red.png" loading="lazy"><img class="frame" alt="Shot 9 at 00:13.12" src="thumbs/09_s09_00-13.12.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">9  00:13.12</span>
+</a>
+<a class="cell" data-stem="10_s10_00-14.09" data-shot="10" data-tc="00:14.09" href="full/10_s10_00-14.09.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/10_s10_00-14.09-red.png" loading="lazy"><img class="frame" alt="Shot 10 at 00:14.09" src="thumbs/10_s10_00-14.09.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">10  00:14.09</span>
+</a>
+<a class="cell" data-stem="11_s11_00-16.18" data-shot="11" data-tc="00:16.18" href="full/11_s11_00-16.18.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/11_s11_00-16.18-red.png" loading="lazy"><img class="frame" alt="Shot 11 at 00:16.18" src="thumbs/11_s11_00-16.18.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">11  00:16.18</span>
+</a>
+<a class="cell" data-stem="12_s12_00-18.10" data-shot="12" data-tc="00:18.10" href="full/12_s12_00-18.10.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/12_s12_00-18.10-red.png" loading="lazy"><img class="frame" alt="Shot 12 at 00:18.10" src="thumbs/12_s12_00-18.10.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">12  00:18.10</span>
+</a>
+<a class="cell" data-stem="13_s13_00-18.22" data-shot="13" data-tc="00:18.22" href="full/13_s13_00-18.22.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/13_s13_00-18.22-red.png" loading="lazy"><img class="frame" alt="Shot 13 at 00:18.22" src="thumbs/13_s13_00-18.22.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">13  00:18.22</span>
+</a>
+<a class="cell" data-stem="14_s14_00-20.23" data-shot="14" data-tc="00:20.23" href="full/14_s14_00-20.23.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/14_s14_00-20.23-red.png" loading="lazy"><img class="frame" alt="Shot 14 at 00:20.23" src="thumbs/14_s14_00-20.23.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">14  00:20.23</span>
+</a>
+</div></section>
+<section><h2>On the pad</h2><div class="grid">
+<a class="cell" data-stem="15_s15_00-21.09" data-shot="15" data-tc="00:21.09" href="full/15_s15_00-21.09.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/15_s15_00-21.09-red.png" loading="lazy"><img class="frame" alt="Shot 15 at 00:21.09" src="thumbs/15_s15_00-21.09.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">15  00:21.09</span>
+</a>
+<a class="cell" data-stem="16_s16_00-24.03" data-shot="16" data-tc="00:24.03" href="full/16_s16_00-24.03.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/16_s16_00-24.03-red.png" loading="lazy"><img class="frame" alt="Shot 16 at 00:24.03" src="thumbs/16_s16_00-24.03.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">16  00:24.03</span>
+</a>
+<a class="cell" data-stem="17_s17_00-25.04" data-shot="17" data-tc="00:25.04" href="full/17_s17_00-25.04.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/17_s17_00-25.04-red.png" loading="lazy"><img class="frame" alt="Shot 17 at 00:25.04" src="thumbs/17_s17_00-25.04.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">17  00:25.04</span>
+</a>
+<a class="cell" data-stem="18_s18_00-26.22" data-shot="18" data-tc="00:26.22" href="full/18_s18_00-26.22.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/18_s18_00-26.22-red.png" loading="lazy"><img class="frame" alt="Shot 18 at 00:26.22" src="thumbs/18_s18_00-26.22.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">18  00:26.22</span>
+</a>
+<a class="cell" data-stem="19_s18_00-28.21" data-shot="18" data-tc="00:28.21" href="full/19_s18_00-28.21.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/19_s18_00-28.21-red.png" loading="lazy"><img class="frame" alt="Shot 18 at 00:28.21" src="thumbs/19_s18_00-28.21.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">18  00:28.21</span>
+</a>
+<a class="cell" data-stem="20_s19_00-30.10" data-shot="19" data-tc="00:30.10" href="full/20_s19_00-30.10.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/20_s19_00-30.10-red.png" loading="lazy"><img class="frame" alt="Shot 19 at 00:30.10" src="thumbs/20_s19_00-30.10.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">19  00:30.10</span>
+</a>
+<a class="cell" data-stem="21_s20_00-30.21" data-shot="20" data-tc="00:30.21" href="full/21_s20_00-30.21.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/21_s20_00-30.21-red.png" loading="lazy"><img class="frame" alt="Shot 20 at 00:30.21" src="thumbs/21_s20_00-30.21.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">20  00:30.21</span>
+</a>
+<a class="cell" data-stem="22_s21_00-31.15" data-shot="21" data-tc="00:31.15" href="full/22_s21_00-31.15.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/22_s21_00-31.15-red.png" loading="lazy"><img class="frame" alt="Shot 21 at 00:31.15" src="thumbs/22_s21_00-31.15.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">21  00:31.15</span>
+</a>
+<a class="cell" data-stem="23_s22_00-32.15" data-shot="22" data-tc="00:32.15" href="full/23_s22_00-32.15.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/23_s22_00-32.15-red.png" loading="lazy"><img class="frame" alt="Shot 22 at 00:32.15" src="thumbs/23_s22_00-32.15.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">22  00:32.15</span>
+</a>
+<a class="cell" data-stem="24_s23_00-33.13" data-shot="23" data-tc="00:33.13" href="full/24_s23_00-33.13.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/24_s23_00-33.13-red.png" loading="lazy"><img class="frame" alt="Shot 23 at 00:33.13" src="thumbs/24_s23_00-33.13.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">23  00:33.13</span>
+</a>
+<a class="cell" data-stem="25_s24_00-34.10" data-shot="24" data-tc="00:34.10" href="full/25_s24_00-34.10.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/25_s24_00-34.10-red.png" loading="lazy"><img class="frame" alt="Shot 24 at 00:34.10" src="thumbs/25_s24_00-34.10.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">24  00:34.10</span>
+</a>
+<a class="cell" data-stem="26_s25_00-36.09" data-shot="25" data-tc="00:36.09" href="full/26_s25_00-36.09.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/26_s25_00-36.09-red.png" loading="lazy"><img class="frame" alt="Shot 25 at 00:36.09" src="thumbs/26_s25_00-36.09.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">25  00:36.09</span>
+</a>
+<a class="cell" data-stem="27_s27_00-37.21" data-shot="27" data-tc="00:37.21" href="full/27_s27_00-37.21.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/27_s27_00-37.21-red.png" loading="lazy"><img class="frame" alt="Shot 27 at 00:37.21" src="thumbs/27_s27_00-37.21.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">27  00:37.21</span>
+</a>
+<a class="cell" data-stem="28_s28_00-39.03" data-shot="28" data-tc="00:39.03" href="full/28_s28_00-39.03.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/28_s28_00-39.03-red.png" loading="lazy"><img class="frame" alt="Shot 28 at 00:39.03" src="thumbs/28_s28_00-39.03.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">28  00:39.03</span>
+</a>
+<a class="cell" data-stem="29_s29_00-39.12" data-shot="29" data-tc="00:39.12" href="full/29_s29_00-39.12.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/29_s29_00-39.12-red.png" loading="lazy"><img class="frame" alt="Shot 29 at 00:39.12" src="thumbs/29_s29_00-39.12.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">29  00:39.12</span>
+</a>
+<a class="cell" data-stem="30_s30_00-41.01" data-shot="30" data-tc="00:41.01" href="full/30_s30_00-41.01.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/30_s30_00-41.01-red.png" loading="lazy"><img class="frame" alt="Shot 30 at 00:41.01" src="thumbs/30_s30_00-41.01.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">30  00:41.01</span>
+</a>
+</div></section>
+<section><h2>Inside</h2><div class="grid">
+<a class="cell" data-stem="31_s31_00-42.23" data-shot="31" data-tc="00:42.23" href="full/31_s31_00-42.23.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/31_s31_00-42.23-red.png" loading="lazy"><img class="frame" alt="Shot 31 at 00:42.23" src="thumbs/31_s31_00-42.23.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">31  00:42.23</span>
+</a>
+<a class="cell" data-stem="32_s32_00-44.01" data-shot="32" data-tc="00:44.01" href="full/32_s32_00-44.01.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/32_s32_00-44.01-red.png" loading="lazy"><img class="frame" alt="Shot 32 at 00:44.01" src="thumbs/32_s32_00-44.01.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">32  00:44.01</span>
+</a>
+<a class="cell" data-stem="33_s33_00-45.08" data-shot="33" data-tc="00:45.08" href="full/33_s33_00-45.08.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/33_s33_00-45.08-red.png" loading="lazy"><img class="frame" alt="Shot 33 at 00:45.08" src="thumbs/33_s33_00-45.08.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">33  00:45.08</span>
+</a>
+</div></section>
+<section><h2>Dusk</h2><div class="grid">
+<a class="cell" data-stem="34_s34_00-45.18" data-shot="34" data-tc="00:45.18" href="full/34_s34_00-45.18.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/34_s34_00-45.18-red.png" loading="lazy"><img class="frame" alt="Shot 34 at 00:45.18" src="thumbs/34_s34_00-45.18.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">34  00:45.18</span>
+</a>
+<a class="cell" data-stem="35_s34_00-51.22" data-shot="34" data-tc="00:51.22" href="full/35_s34_00-51.22.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/35_s34_00-51.22-red.png" loading="lazy"><img class="frame" alt="Shot 34 at 00:51.22" src="thumbs/35_s34_00-51.22.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">34  00:51.22</span>
+</a>
+<a class="cell" data-stem="36_s35_00-56.13" data-shot="35" data-tc="00:56.13" href="full/36_s35_00-56.13.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/36_s35_00-56.13-red.png" loading="lazy"><img class="frame" alt="Shot 35 at 00:56.13" src="thumbs/36_s35_00-56.13.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">35  00:56.13</span>
+</a>
+<a class="cell" data-stem="37_s36_00-57.06" data-shot="36" data-tc="00:57.06" href="full/37_s36_00-57.06.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/37_s36_00-57.06-red.png" loading="lazy"><img class="frame" alt="Shot 36 at 00:57.06" src="thumbs/37_s36_00-57.06.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">36  00:57.06</span>
+</a>
+<a class="cell" data-stem="38_s37_00-58.01" data-shot="37" data-tc="00:58.01" href="full/38_s37_00-58.01.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/38_s37_00-58.01-red.png" loading="lazy"><img class="frame" alt="Shot 37 at 00:58.01" src="thumbs/38_s37_00-58.01.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">37  00:58.01</span>
+</a>
+<a class="cell" data-stem="39_s38_01-00.01" data-shot="38" data-tc="01:00.01" href="full/39_s38_01-00.01.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/39_s38_01-00.01-red.png" loading="lazy"><img class="frame" alt="Shot 38 at 01:00.01" src="thumbs/39_s38_01-00.01.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">38  01:00.01</span>
+</a>
+</div></section>
+<section><h2>End</h2><div class="grid">
+<a class="cell" data-stem="40_s39_01-01.04" data-shot="39" data-tc="01:01.04" href="full/40_s39_01-01.04.jpg">
+  <span class="pic"><img class="glow" alt="" aria-hidden="true" src="thumbs/40_s39_01-01.04-red.png" loading="lazy"><img class="frame" alt="Shot 39 at 01:01.04" src="thumbs/40_s39_01-01.04.jpg" loading="lazy" width="640" height="360"></span>
+  <span class="lab">39  01:01.04</span>
+</a>
+</div></section>
+</main>
+<script src="js/archive-intake.js"></script>
+<script src="js/sheet.js"></script>
+</body>
+</html>
