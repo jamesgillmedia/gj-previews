@@ -10,10 +10,15 @@
   function open() { return new Promise(function (ok, no) { var r = indexedDB.open(DB, VER); r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains(ST)) r.result.createObjectStore(ST, { autoIncrement: true }); }; r.onsuccess = function () { ok(r.result); }; r.onerror = function () { no(r.error); }; }); }
   function add(blob, meta) {
     meta = meta || {};
-    var rec = { v: 1, sent: Date.now(), blob: blob, meta: {
-      source: String(meta.source || (G.location ? G.location.hostname + G.location.pathname : 'app')), capturedAt: meta.capturedAt || Date.now(), role: meta.role || '',
+    var m2 = { source: String(meta.source || (G.location ? G.location.hostname + G.location.pathname : 'app')), capturedAt: meta.capturedAt || Date.now(), role: meta.role || '',
       tags: Array.isArray(meta.tags) ? meta.tags.map(String) : (meta.tags ? String(meta.tags).split(',').map(function (x) { return x.trim(); }).filter(Boolean) : []),
-      title: meta.title || '', series: meta.series || '', medium: meta.medium || '', name: meta.name || '', category: meta.category || '', duration: +meta.duration || 0, poster: meta.poster || undefined } };
+      title: meta.title || '', series: meta.series || '', medium: meta.medium || '', name: meta.name || '', category: meta.category || '', duration: +meta.duration || 0 };
+    // bytes + type, not a Blob: WebKit (iPhone) can refuse to store a Blob in IndexedDB; an ArrayBuffer always works. Older records with a blob are still read.
+    return Promise.all([blob.arrayBuffer(), meta.poster && meta.poster.arrayBuffer ? meta.poster.arrayBuffer() : null]).then(function (r) {
+      var rec = { v: 2, sent: Date.now(), ab: r[0], type: blob.type || '', meta: m2 }; if (r[1]) { rec.pab = r[1]; rec.ptype = meta.poster.type || 'image/jpeg'; }
+      return rec; }).then(function (rec) { return put(rec); });
+  }
+  function put(rec) {
     return open().then(function (db) { return new Promise(function (ok, no) { var t = db.transaction(ST, 'readwrite'), q = t.objectStore(ST).add(rec); t.oncomplete = function () { db.close(); ok(q.result); }; t.onerror = t.onabort = function () { no(t.error); }; }); });
   }
   G.__archiveIntakeAdd = add;

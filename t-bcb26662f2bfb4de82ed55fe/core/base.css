@@ -1,0 +1,663 @@
+/* ii (tools-02) · site language only: m4 stage wash, chrome glass, quiet type. Fonts are the site's own files.
+   Tokens: #04070b #121c2e #e8e4dc #c9d3d6 #e8e4dc paper · #f3ecdf moon · #55DAA1 disc only · #FF4457 #FFB0B8 · red page #060304 */
+@font-face { font-family: Poppins; font-weight: 300; font-display: swap; src: url("../fonts/poppins-300.woff2") format("woff2"); }
+@font-face { font-family: "Julius Sans One"; font-display: swap; src: url("../fonts/julius-sans-one.woff2") format("woff2"); }
+@font-face { font-family: Syl; font-weight: 700; font-display: block; src: url("../fonts/noto-canadian-aboriginal-subset.woff2") format("woff2"); unicode-range: U+1400-167F; }
+:root {
+  --ink: #e8e4dc; --dim: #c9d3d6; --meta: #93a1a6; --paper: #e8e4dc;
+  --hair: rgba(200,225,255,.22); --glass: rgba(6,10,18,.62);
+  --mint: #55DAA1; --rose: #FFB0B8; --crimson: #FF4457; --redpage: #060304;
+  --red-ink: #FF4457; --red-hair: rgba(255,68,87,.34); --red-glass: rgba(6,3,4,.66);
+  --sat: env(safe-area-inset-top, 0px);
+  --title-top: calc(112px + var(--sat)); --edge: 8px; --top: calc(8px + var(--sat));
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #04070b; color: var(--ink);
+  font: 300 14px/1.4 Poppins, sans-serif; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; touch-action: none; }
+html.red, html.red body { background: var(--redpage); }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.jul { font-family: "Julius Sans One", Poppins, sans-serif; font-weight: 400; }
+
+/* ---------- stage: wash + vignette ---------- */
+#stage { position: fixed; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, #03050b 0%, #061018 100%); }   /* the constellation page (blend.js): #03050b → #061018 */
+#stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 40%, rgba(40,62,98,.10), rgba(40,62,98,0) 70%); }
+#stage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(4,7,11,.55) 100%); }
+html.red #stage { background: radial-gradient(120% 80% at 50% 42%, rgba(255,68,87,calc(.10 * var(--lamp, .8))) 0%, var(--redpage) 70%); }
+html.red #stage::before { background: none; }
+html.red #stage::after { background: radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(6,3,4,.6) 100%); }
+#sky { position: fixed; inset: 0; z-index: 1; display: block; }
+
+/* the horizon hairline: 1 px, 61 %, 8 % inset, fades in */
+.horizon { position: fixed; left: 8%; right: 8%; top: 61%; height: 1px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); opacity: 0; transition: opacity 1s; }
+.horizon.on { opacity: .7; }
+/* the moon path: sky.css .path — a pale screen-blend wedge falling from the moon (here onto the fog) */
+.mpath { position: fixed; z-index: 2; left: 0; right: 0; top: 61%; bottom: 8%; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  background: linear-gradient(180deg, rgba(243,236,223,.28), rgba(243,236,223,.05) 42%, transparent 82%);
+  clip-path: polygon(74.5% 0, 78.5% 0, 77% 100%, 66% 100%); mix-blend-mode: screen; }
+html.red .mpath { background: linear-gradient(180deg, rgba(255,68,87,.22), rgba(255,68,87,.04) 42%, transparent 68%); }
+/* the quiet line under the Mark (sky.css .poem span): Poppins 200 → 300 here, the file the site ships for the tools */
+#poem { position: fixed; z-index: 5; left: 0; right: 0; text-align: center; pointer-events: none; opacity: 0; transition: opacity .7s ease;
+  font: 300 clamp(13px, 3.2vw, 16px)/1.4 Poppins, sans-serif; letter-spacing: .04em; color: var(--ink); text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+#poem.on { opacity: .8; } html.inroom #poem, html.chap #poem { opacity: 0; }
+html.red #poem { color: var(--red-ink); text-shadow: none; }
+html.red .horizon { background: linear-gradient(90deg, transparent, var(--red-ink), transparent); }
+
+/* photographs, film and video are never tinted (hard rule), including Full red mode / photored */
+img, video,
+#ar-big, #ar-threads,
+.pk-im, #picks-cmp canvas, .ds-o canvas, #ap .ap-l,
+#pl img, #lp-img, #about .ab-bg img, #ob .ob-c { filter: none !important; mix-blend-mode: normal !important; }
+
+/* ---------- chrome: the Mark and the disc. Visible pill 32 px inside a 44 px hit. ---------- */
+#chrome { position: fixed; inset: 0; z-index: 9; pointer-events: none; }
+.hit44 { pointer-events: auto; position: absolute; top: var(--top); height: 44px; min-width: 44px; display: flex; align-items: center; justify-content: center; }
+.hit44 .vis { display: flex; align-items: center; gap: 6px; height: 32px; min-width: 32px; padding: 0 12px; border-radius: 16px;
+  border: 1px solid var(--hair); background: var(--glass); backdrop-filter: none; -webkit-backdrop-filter: none;
+  transition: box-shadow .9s ease, border-color .9s ease; }
+#mark { left: var(--edge); padding: 0 6px; }
+#mark .chev { font-style: normal; font-size: 14px; color: var(--meta); width: 0; overflow: hidden; opacity: 0; transition: width .35s ease, opacity .35s ease; }
+html.inroom #mark .chev { width: 7px; opacity: 1; }
+/* the Mark: chrome.js "‹ <b lang=cr>ᑕᐣᓯ</b>", 700 18px Syl (chrome.css L14). The fringe (cyan + red, offset) is the
+   site's (sky.css .gj: 10,189,240 / 254,1,1), reserved for the Mark and his name. */
+#mark .vis { background: #f3f3ee; border-color: rgba(20,19,18,.22); padding: 0 8px; }
+#mark .glyph { display: block; width: 20px; height: 30px; overflow: hidden; color: transparent; font-size: 0; letter-spacing: 0;
+  background: url(../icons/mark-v4b.svg) center / contain no-repeat; text-shadow: none !important; }
+#mark.lift .vis, #mark.playing .vis { border-color: rgba(20,19,18,.28); box-shadow: none; }
+#mark.lift .glyph, #mark.playing .glyph { text-shadow: none !important; }
+#mark.hold .vis { box-shadow: 0 0 0 5px rgba(200,225,255,.14); }
+/* the wake: the chrome Mark arrives with the published lift — .9 s ease, once, no pulse */
+#mark.wake .vis { opacity: 0; } #mark .vis { transition: opacity .9s ease, box-shadow .9s ease, border-color .9s ease; }
+
+#back { min-width: 44px; pointer-events: none; position: absolute; top: var(--top); left: calc(var(--edge) + 92px); height: 44px; padding: 0 8px;
+  font-size: 12px; letter-spacing: .2em; text-transform: lowercase; color: var(--meta); opacity: 0; transition: opacity .35s ease; }
+html.inroom #back, html.chap #back { opacity: 1; pointer-events: auto; }
+#disc { right: var(--edge); width: 44px; }
+/* the light: a button beside the dot; the screen light sits above the sky and the tools, below the chrome and dials */
+#lightbtn { right: calc(var(--edge) + 44px); width: 44px; }
+#lightbtn .vis { width: 32px; padding: 0; justify-content: center; }
+#lightbtn svg { fill: none; stroke: var(--dim); stroke-width: 1; stroke-linecap: round; opacity: .75; transition: stroke .3s, opacity .3s, filter .3s; }
+#lightbtn.on svg { stroke: #f3ecdf; opacity: 1; filter: drop-shadow(0 0 4px rgba(243,236,223,.7)); }
+html.red #lightbtn svg { stroke: var(--red-ink); } html.red #lightbtn.on svg { stroke: var(--rose); filter: drop-shadow(0 0 4px rgba(255,68,87,.7)); }
+#lightfx { position: fixed; inset: 0; z-index: 6; pointer-events: none; opacity: 0; transition: opacity .5s ease; mix-blend-mode: normal; }
+#lightnote { position: fixed; left: 0; right: 0; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 11px; letter-spacing: .12em; color: var(--meta); opacity: 0; transition: opacity .4s; pointer-events: none; }
+#lightnote.on { opacity: .9; } html.red #lightnote { color: var(--red-ink); }
+#disc .vis { width: 32px; padding: 0; justify-content: center; }
+#disc i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid #FF4457; background: #FF4457; opacity: .9; box-shadow: 0 0 6px rgba(255,68,87,.45); transition: background .3s, box-shadow .3s; }   /* (Gill, 19 Nov) the red-mode dot is red while red mode is off: it says what it turns on; mint only once it is on */
+html.red #disc i { background: var(--mint); border-color: var(--mint); opacity: 1; box-shadow: 0 0 7px 1px rgba(85,218,161,.7); }
+
+html.red .hit44 .vis { border-color: var(--red-hair); background: var(--red-glass); }
+html.red #mark .vis { border-color: rgba(255,68,87,.35); } html.red #mark .glyph { color: transparent; text-shadow: none !important; }
+html.red #mark .chev, html.red #back { color: var(--red-ink); }
+
+/* quiet type */
+#title { position: fixed; z-index: 5; left: 0; right: 0; top: var(--title-top); text-align: center; pointer-events: none;
+  font-size: 18px; letter-spacing: .18em; text-transform: lowercase; color: var(--dim); transition: opacity .45s ease; }
+#title.out { opacity: 0; }
+#sub { position: fixed; z-index: 5; left: 0; right: 0; top: calc(var(--title-top) + 30px); text-align: center;
+  font-size: 12px; letter-spacing: .16em; color: var(--meta); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+#sub.on { opacity: 1; pointer-events: auto; }
+#sub button { padding: 12px 8px; letter-spacing: .16em; }
+#foot { position: fixed; z-index: 5; left: 0; right: 0; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 12px; letter-spacing: .08em;
+  color: var(--meta); opacity: .75; transition: opacity .45s ease; pointer-events: none; }
+html.inroom #foot { opacity: 0; }
+#foot { display: none; }   /* refined (17 Nov): the watch line lives in Tune → Watch, not on the sky */
+.gzone .gz-lab { display: none; }   /* the master dial names the layer; the edge keeps only its hairline and dot */
+html.red #title, html.red #sub, html.red #foot { color: var(--red-ink); }
+
+/* ---------- tools ---------- */
+#rooms { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.room { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s cubic-bezier(.65,0,.35,1), visibility 0s linear .6s; }
+.room.on { opacity: 1; visibility: visible; transition: opacity .6s cubic-bezier(.65,0,.35,1); }
+.room.on .hit { pointer-events: auto; }
+
+/* red mode — the tool */
+.lamp { position: absolute; left: 50%; top: 40%; width: 140vmin; height: 140vmin; margin: -70vmin; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,68,87,.30) 0%, rgba(255,68,87,.10) 38%, rgba(255,68,87,0) 66%); opacity: 0; transition: opacity .8s ease; }
+html.red #r-red .lamp { opacity: var(--lamp, .8); }
+html.red #r-red .lamp.rose { background: radial-gradient(circle, rgba(255,176,184,.24) 0%, rgba(255,176,184,.08) 38%, rgba(255,176,184,0) 66%); }
+#rm-title { position: absolute; left: 0; right: 0; text-align: center; text-transform: lowercase; color: var(--dim);
+  top: var(--title-top); font-size: 18px; letter-spacing: .18em;
+  transition: top .7s cubic-bezier(.65,0,.35,1), font-size .7s cubic-bezier(.65,0,.35,1), letter-spacing .7s, color .5s; }
+#rm-title.under { top: calc(36% + 46px); font-size: 12px; letter-spacing: .2em; color: var(--meta); }
+html.red #rm-title { color: var(--red-ink); }
+#rm-tone { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 30px); text-align: center; font-size: 12px; letter-spacing: .16em;
+  color: var(--meta); transition: opacity .5s; }
+#rm-title.under ~ #rm-tone { opacity: 0; }
+html.red #rm-tone { color: var(--red-ink); }
+#rm-time { position: absolute; left: 0; right: 0; top: 36%; text-align: center; font: 300 30px/1 Poppins, sans-serif; letter-spacing: .08em;
+  font-variant-numeric: tabular-nums; color: var(--ink); opacity: .55; transition: opacity .5s ease, color .5s ease; }
+#rm-time.run { opacity: 1; }
+html.red #rm-time { color: var(--rose); }        /* rose is the running timer and red-mode body */
+#rm-time button { padding: 10px 14px; font: inherit; letter-spacing: inherit; }
+#rm-act { position: absolute; left: 0; right: 0; top: calc(36% + 112px); text-align: center; }
+#rm-act button { padding: 12px 16px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+html.red #rm-act button { color: var(--red-ink); }
+#rm-done { position: absolute; left: 0; right: 0; top: calc(36% + 150px); text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); opacity: 0; transition: opacity .6s; }
+#rm-done.on { opacity: .8; }
+#rm-alert { position: absolute; left: 0; right: 0; top: calc(36% + 150px); text-align: center; }
+#rm-alert button { padding: 12px 16px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); opacity: .7; }
+#rm-alert button::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; border: 1px solid currentColor; margin-right: 8px; vertical-align: 1px; }
+#rm-alert button.sound::before { background: currentColor; }
+#rm-done.on ~ #rm-alert { opacity: 0; }
+html.red #rm-alert button { color: var(--red-ink); }
+/* sky player: the site's sound sky — title in Julius, meta in Poppins, a typographic transport, the waveform as stars */
+#sp-viz { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#sp-modes { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 22px); display: flex; justify-content: center; }
+#sp-modes button { padding: 12px 8px; font-size: 10px; letter-spacing: .18em; color: var(--meta); opacity: .55; }
+#sp-modes button.on { opacity: 1; color: var(--ink); }
+html.red #sp-modes button { color: var(--red-ink); }
+/* the sound room, truer to the site (17 Nov): the board — the song stars with their titles — over the horizon; under it the
+   hint, VOL / FLASH, then the player bar: a round play button, TITLE  ARTIST, the time, the waveform */
+#sp-hint { position: absolute; left: 24px; right: 24px; top: calc(47% + 106px); text-align: center; font-size: 12px; letter-spacing: .14em; color: var(--meta); transition: opacity .4s; }
+#sp-sliders { position: absolute; left: 24px; right: 56px; top: calc(61% + 8px); display: flex; align-items: center; gap: 22px; }
+#sp-sliders label { flex: 1; display: flex; align-items: center; gap: 10px; font: 400 12px "Julius Sans One", Poppins, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+#sp-sliders input { flex: 1; -webkit-appearance: none; appearance: none; height: 44px; background: transparent; }
+#sp-sliders input::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(90deg, rgba(232,228,220,.8) var(--f, 50%), rgba(232,228,220,.2) var(--f, 50%)); }
+#sp-sliders input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #e8e4dc; box-shadow: 0 0 10px rgba(232,228,220,.35); }
+#sp-sliders input::-moz-range-track { height: 1px; background: rgba(232,228,220,.3); } #sp-sliders input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #e8e4dc; }
+#sp-bar { position: absolute; left: 20px; right: 56px; top: calc(61% + 62px); display: flex; align-items: center; gap: 14px; }
+#sp-go { flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(232,228,220,.4); background: rgba(5,6,7,.3); display: flex; align-items: center; justify-content: center; }
+#sp-go i { width: 0; height: 0; border-left: 11px solid #e8e4dc; border-top: 7px solid transparent; border-bottom: 7px solid transparent; margin-left: 3px; }
+#r-player.playing #sp-go i { width: 10px; height: 13px; border: 0; margin: 0; background: linear-gradient(90deg, #e8e4dc 0 3px, transparent 3px 7px, #e8e4dc 7px 10px); }
+#sp-bar .sp-tt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sp-title { display: inline; padding: 0; font-size: 17px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+#sp-by { margin-left: 12px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--meta); }
+#sp-time { position: absolute; left: 86px; right: 56px; top: calc(61% + 118px); font-size: 12px; letter-spacing: .16em; color: var(--meta); font-variant-numeric: tabular-nums; }
+#sp-wave { position: absolute; left: 20px; right: 56px; width: calc(100% - 76px); top: calc(61% + 140px); height: 40px; touch-action: none; }
+.room.on #sp-wave { pointer-events: auto; }
+#sp-act { position: absolute; left: 20px; top: calc(61% + 182px); }
+#sp-act button { padding: 10px 0 10px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+#sp-note { position: absolute; left: 0; right: 0; top: calc(55% + 16px); text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--meta); opacity: 0; transition: opacity .4s; }
+#sp-note.on { opacity: .85; }
+.room.on #sp-title { pointer-events: auto; }
+/* board / inside: the mode and abstraction rows belong to the inside; on the board the canvas takes taps */
+#r-player:not(.inside) #sp-modes, #r-player:not(.inside) #sp-abs { opacity: 0; pointer-events: none; }
+#r-player #sp-modes, #r-player #sp-abs { transition: opacity .5s; }
+#r-player.inside #sp-hint { opacity: 0; }
+.room.on#r-player:not(.inside) #sp-viz { pointer-events: auto; }
+html.red #sp-hint, html.red #sp-sliders label { color: var(--red-ink); }
+html.red #sp-go { border-color: rgba(255,68,87,.5); } html.red #sp-go i { border-left-color: #FF4457; } html.red #r-player.playing #sp-go i { background: linear-gradient(90deg, #FF4457 0 3px, transparent 3px 7px, #FF4457 7px 10px); }
+html.red #sp-sliders input::-webkit-slider-thumb { background: #FF4457; box-shadow: none; }
+html.red #sp-sliders input::-webkit-slider-runnable-track { background: linear-gradient(90deg, rgba(255,68,87,.8) var(--f, 50%), rgba(255,68,87,.25) var(--f, 50%)); }
+/* archive: stills in depth — never filtered, never graded (opacity only) */
+#r-archive { touch-action: none; }
+#ar-threads { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ar-field { position: absolute; inset: 0; transform-origin: 50% 45%; }
+#ar-threads { transform-origin: 50% 45%; }
+.ar-f { position: absolute; left: 0; top: 0; padding: 0; border: 1px solid rgba(150,220,255,.22); background: #070d18; transform-origin: 50% 50%; will-change: transform, opacity; }
+.ar-f img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ar-f::after { content: ''; position: absolute; inset: 0; background: #03050b; opacity: var(--dim, 0); pointer-events: none; }   /* neutral depth scrim: never a colour */
+html.red .ar-f::after { background: #000; }
+.ar-f.pending { background: transparent; border-style: dashed; container-type: size; }
+.ar-f .ar-name { position: absolute; inset: 3px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  font-family: "Julius Sans One", Poppins, sans-serif; font-size: clamp(6px, 12cqh, 10px); line-height: 1.15; letter-spacing: .06em; text-transform: uppercase; color: rgba(232,228,220,.62); pointer-events: none; }
+html.red .ar-f .ar-name { color: var(--red-ink); }
+.ar-f.box img { visibility: hidden; } .ar-f.box { background: transparent; } .ar-f.box::after { opacity: 0; }
+#ar-ctl { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 42px); display: flex; flex-direction: column; align-items: center; z-index: 3000; }
+#ar-ctl > div { display: flex; justify-content: center; }
+#ar-ctl > div + div { margin-top: -10px; }
+#ar-ctl button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 7px; margin: -3px 0; font-size: 10px; letter-spacing: .16em; color: var(--meta); opacity: .55; }
+#ar-ctl button.on { opacity: 1; color: var(--ink); }
+#ar-ctl i { width: 1px; height: 10px; background: var(--hair); margin: 0 8px; }
+html.red #ar-ctl button { color: var(--red-ink); }
+.ar-f.focus { border-color: rgba(232,228,220,.6); box-shadow: 0 0 18px rgba(205,225,255,.18); }
+html.red .ar-f { border-color: rgba(255,68,87,.3); } html.red .ar-f.focus { border-color: var(--red-ink); box-shadow: none; }
+#ar-cap-row { position: absolute; left: 0; right: 0; top: 74%; text-align: center; pointer-events: none; z-index: 3000; text-shadow: 0 0 10px #03050b, 0 0 4px #03050b; }
+#ar-title { font-size: 16px; letter-spacing: .14em; text-transform: lowercase; color: var(--ink); }
+#ar-tags { margin-top: 8px; font-size: 11px; letter-spacing: .14em; color: var(--meta); }
+#ar-axis { margin-top: 6px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--meta); opacity: .7; }
+html.red #ar-title, html.red #ar-tags, html.red #ar-axis { color: var(--red-ink); }
+#ar-open { position: absolute; inset: 0; z-index: 4000; background: rgba(3,5,11,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s linear .4s; touch-action: none; overflow: hidden; }
+#ar-open.on { opacity: 1; visibility: visible; transition: opacity .4s; }
+#ar-big { max-width: 100%; max-height: 72%; object-fit: contain; transition: transform .25s ease; }
+#ar-cap { margin-top: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+html.red #ar-open { background: rgba(6,3,4,.95); } html.red #ar-cap { color: var(--red-ink); }
+/* the alt hub: no poem, the horizon low */
+html.star #poem { display: none; }
+html.star .horizon, html.column .horizon { top: 82%; }
+html.inroom .horizon { top: 61%; }
+html.red #sp-title, html.red #sp-by, html.red #sp-time, html.red #sp-act button, html.red #sp-note { color: var(--red-ink); }
+/* time's up: the lamp pulses three times (shows what just changed), red or not */
+#r-red .lamp.ending { animation: lampend 2.4s ease-in-out 1; }
+@keyframes lampend { 0%, 33%, 66%, 100% { opacity: 0; } 16%, 50%, 83% { opacity: .9; } }
+
+/* loops — recorder and visualizer */
+#lv { position: absolute; inset: 0; }
+.room.on #lv { pointer-events: auto; }
+#lp-state { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 30px); text-align: center; font-size: 12px; letter-spacing: .16em; color: var(--meta); }
+#lp-act { position: absolute; left: 0; right: 0; top: calc(61% + 14px); display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 4px; padding: 0 50px; }
+#lp-opts { position: absolute; left: 0; right: 0; top: calc(61% + 112px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; padding: 0 50px; }
+#lp-opts button { min-height: 40px; padding: 0 8px; font-size: 12px; letter-spacing: .1em; color: var(--meta); opacity: .7; }
+#lp-opts button.on { color: var(--ink); opacity: 1; box-shadow: inset 0 -1px 0 currentColor; }
+#lp-opts button:disabled { opacity: .3; }
+#lp-opts b { font-weight: 300; font-size: 12px; letter-spacing: .1em; color: var(--ink); padding: 0 4px; }
+#lp-opts i { width: 1px; height: 12px; background: var(--hair); margin: 0 8px; }
+html.red #lp-opts button, html.red #lp-opts b { color: var(--red-ink); }
+#lp-act button { min-height: 44px; padding: 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+#lp-act #lp-rec { color: var(--ink); }
+#r-loops.rec #lp-rec { color: var(--crimson); }
+#lp-note { position: absolute; left: 0; right: 0; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--meta); opacity: 0; transition: opacity .4s; }
+#lp-note.on { opacity: .85; }
+#lp-menu { position: absolute; display: none; gap: 2px; padding: 0 6px; border-radius: 22px; border: 1px solid var(--hair); background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#lp-menu.on { display: flex; }
+#lp-menu button { min-height: 44px; padding: 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+html.red #lp-menu { border-color: var(--red-hair); background: var(--red-glass); } html.red #lp-menu button { color: var(--red-ink); }
+html.red #lp-state, html.red #lp-act button, html.red #lp-note { color: var(--red-ink); }
+
+
+/* the timer's ring: a hairline that empties as the time runs (tool-apps pack, red mode) */
+#rm-ring { position: absolute; left: 50%; top: calc(36% + 15px); width: 200px; height: 200px; margin: -100px 0 0 -100px; pointer-events: none; transform: rotate(-90deg); }
+#rm-ring circle { fill: none; stroke-width: 1; }
+#rm-ring .trk { stroke: rgba(200,225,255,.12); }
+#rm-ring .prg { stroke: rgba(232,228,220,.55); stroke-linecap: round; transition: stroke .5s; }
+html.red #rm-ring .trk { stroke: var(--red-hair); } html.red #rm-ring .prg { stroke: var(--rose); }
+@media (min-width: 700px) { #rm-ring { top: calc(34% + 15px); } }
+
+/* Golden Hour */
+#gh-list { position: absolute; left: 16px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); font-size: 11px; line-height: 2; letter-spacing: .14em; text-transform: uppercase; color: var(--meta); }
+#gh-list b { font-weight: 300; color: var(--dim); margin-left: 8px; letter-spacing: .08em; text-transform: none; }
+html.red #gh-list, html.red #gh-list b { color: var(--red-ink); }
+/* the sun, relative to you: a small sky chart under the days */
+#gh-chart { position: absolute; left: 18px; top: calc(var(--title-top) + 236px); width: 104px; pointer-events: none; }
+#gh-sun { display: block; width: 104px; height: 104px; }
+#gh-sun-t { margin-top: 6px; font-size: 10px; line-height: 1.6; letter-spacing: .12em; color: var(--meta); text-align: center; }
+html.red #gh-sun-t { color: var(--red-ink); }
+/* good weather: the forecast in a positive key, over the day's rows */
+/* (17 Nov: more prominent) the couplet is the room's headline, in the open sky under the days */
+#gh-wx { position: absolute; left: 24px; right: 24px; top: calc(var(--title-top) + 116px); text-align: center; color: var(--meta); }
+#gh-wx i { display: block; font-style: normal; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; opacity: .8; }
+#gh-wx span { display: block; margin-top: 10px; font-size: 22px; font-weight: 300; line-height: 1.45; letter-spacing: .02em; text-transform: lowercase; color: var(--ink); opacity: .95; text-shadow: 0 0 18px rgba(3,5,11,.55); }
+#gh-wx.in span { animation: wxin 1.2s ease both; } @keyframes wxin { from { opacity: 0; transform: translateY(4px); } to { opacity: .92; transform: none; } }
+#gh-wx em { display: block; margin-top: 8px; font-style: normal; font-size: 11px; letter-spacing: .14em; opacity: .75; }
+#gh-wx small { display: block; margin-top: 3px; font-size: 9px; letter-spacing: .12em; opacity: .45; }
+html.red #gh-wx, html.red #gh-wx b, html.red #gh-wx span { color: var(--red-ink); }
+#gh-days { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 52px); display: flex; justify-content: center; gap: 4px; }
+#gh-days button { min-height: 44px; padding: 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: lowercase; color: var(--meta); opacity: .75; }
+#gh-days button.on { color: var(--ink); opacity: 1; }
+#gh-days button { position: relative; } #gh-days button::after { content: attr(data-wx); position: absolute; left: 0; right: 0; top: 34px; font-size: 9px; letter-spacing: .12em; opacity: .6; white-space: nowrap; }
+html.red #gh-days button { color: var(--red-ink); } html.red #gh-days button.on { color: var(--rose); }
+#gh-debug { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 10px; letter-spacing: .08em; color: var(--meta); opacity: .7; display: none; }
+html.debug #gh-debug { display: block; }
+
+/* Loupe — the letterbox may change, the bitmap may not */
+#lp-view { position: absolute; left: 0; right: 0; top: 178px; bottom: 150px; overflow: hidden; background: transparent; touch-action: none; }
+#lp-img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; max-width: none; }
+#lp-edge { position: absolute; left: 0; right: 0; top: 178px; bottom: 150px; pointer-events: none; outline: 1px solid rgba(232,238,242,.22);
+  outline-offset: 6px; opacity: 0; transition: opacity .3s ease; }
+#lp-edge.on { opacity: 1; }
+html.red #lp-edge { outline-color: var(--red-hair); }
+#lp-cap { position: absolute; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; align-items: center; gap: 6px; }
+#lp-cap span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); padding: 0 6px; }
+#lp-cap button { width: 44px; height: 44px; font-size: 18px; color: var(--meta); }
+html.red #lp-cap span, html.red #lp-cap button { color: var(--red-ink); }
+
+/* ---------- the ghost dial ---------- */
+.gzone { position: fixed; z-index: 7; right: 0; height: 124px; width: 46px; touch-action: none; }
+.gzone .gz-line { position: absolute; right: 4px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(180deg, transparent, var(--hair) 18%, var(--hair) 82%, transparent); }
+.gzone .gz-dot { position: absolute; right: 2px; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: #e8e4dc; opacity: .5; transition: opacity .3s; }
+.gzone .gz-lab { position: absolute; right: 11px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 400 8px "Julius Sans One", Poppins, sans-serif; letter-spacing: .24em; color: #93a1a6; opacity: .45; white-space: nowrap; pointer-events: none; transition: opacity .3s; }
+body.dialup .gzone .gz-lab, body.dialup .gzone .gz-dot { opacity: 0; }
+html.red .gzone .gz-line { background: linear-gradient(180deg, transparent, var(--red-hair) 18%, var(--red-hair) 82%, transparent); }
+html.red .gzone .gz-dot { background: var(--red-ink); } html.red .gzone .gz-lab { color: var(--red-ink); }
+.gzone svg { position: absolute; right: -3px; top: 30px; fill: none; stroke: rgba(200,225,255,.38); stroke-width: 1; stroke-linecap: round; }
+html.red .gzone::after { background: var(--red-hair); }
+html.red .gzone svg { stroke: var(--red-hair); }
+/* a dial grows from its edge notch and, open, sits 28 px in from the edge so the whole arc is reachable */
+.gdial { position: fixed; z-index: 7; right: -36px; width: 220px; height: 150px; pointer-events: none; opacity: 0; display: none;
+  transform: translateX(0); }
+.gdial.up { display: block; opacity: 1; transform: translateX(-28px); transition: opacity .15s linear, transform .15s ease; }
+.gdial.up.out { opacity: 0; transition: opacity .72s linear; }
+.gdial .band { fill: none; stroke: rgba(6,10,18,.62); stroke-width: 12; stroke-linecap: round; }
+.gdial .arc { fill: none; stroke: rgba(200,225,255,.22); stroke-width: 1; }
+.gdial .arc.on { stroke: rgba(200,225,255,.42); }
+.gdial .tick { stroke: rgba(200,225,255,.32); stroke-width: 1; }
+.gdial .tick.end { stroke: rgba(200,225,255,.5); }
+.gdial .tick.def { stroke: rgba(232,228,220,.75); }
+.gdial .tick.notch { stroke: rgba(232,228,220,.55); }
+.gdial .mark { fill: var(--ink); }
+.gdial .lab { fill: #93a1a6; font: 400 9.5px "Julius Sans One", Poppins, sans-serif; letter-spacing: .2em; text-anchor: end; text-transform: uppercase; }
+.gdial .fill { fill: none; stroke: rgba(232,228,220,.55); stroke-width: 2.2; stroke-linecap: round; }
+.gdial .meter { fill: none; stroke: rgba(232,228,220,.7); stroke-width: 1.5; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(232,228,220,.6)); }
+html.red .gdial .fill { stroke: var(--red-ink); }
+html.red .gdial .meter { stroke: var(--rose); filter: none; }
+.gchip { position: fixed; z-index: 8; right: 84px; height: 26px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--hair); background: var(--glass);
+  font: 300 11px Poppins, sans-serif; letter-spacing: .12em; color: var(--dim); opacity: 0; pointer-events: none; transition: opacity .15s; }
+.gchip.on { opacity: 1; pointer-events: auto; }
+html.red .gchip { border-color: var(--red-hair); background: var(--red-glass); color: var(--red-ink); }
+.gdial .chev { fill: none; stroke: rgba(200,225,255,.5); stroke-width: 1; stroke-linecap: round; }
+html.red .gdial .chev { stroke: var(--red-ink); }
+.gdial .lab.on { fill: #c9d3d6; }
+html.red .gdial .band { stroke: rgba(6,3,4,.66); }
+html.red .gdial .arc, html.red .gdial .tick { stroke: var(--red-hair); }
+html.red .gdial .arc.on, html.red .gdial .tick.end, html.red .gdial .tick.def, html.red .gdial .tick.notch { stroke: var(--red-ink); }
+html.red .gdial .mark { fill: var(--rose); }
+html.red .gdial .lab { fill: var(--red-ink); }
+
+/* ---------- the camera rail: the site's level dots (3D camera control) ---------- */
+#rail { position: fixed; z-index: 7; right: 2px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: 44px; display: none; touch-action: none; }
+#rail.on { display: block; }
+#rail .rl-dot { position: absolute; left: 0; width: 44px; height: 44px; margin-top: -9px; display: flex; align-items: center; justify-content: center; }
+#rail .rl-dot i { display: block; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(200,225,255,.45); transition: background .3s, border-color .3s, transform .3s; }
+#rail .rl-dot.fill i { background: rgba(232,228,220,.85); border-color: rgba(232,228,220,.85); }
+#rail .rl-dot.cur i { transform: scale(1.35); }
+#rail .rl-lab { position: absolute; right: 40px; white-space: nowrap; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--dim);
+  transition: top .35s ease; pointer-events: none; }
+html.red #rail .rl-dot i { border-color: var(--red-hair); }
+html.red #rail .rl-dot.fill i { background: var(--red-ink); border-color: var(--red-ink); }
+html.red #rail .rl-lab { color: var(--red-ink); }
+html.tune #rail { opacity: 0; pointer-events: none; }
+
+/* ---------- the full Tune drawer: a long-press on the Mark ---------- */
+#tune { position: fixed; z-index: 8; top: 0; right: 0; bottom: 0; width: min(360px, 100vw); padding: 74px 22px 28px; overflow-y: auto;
+  background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-left: 1px solid var(--hair);
+  transform: translateX(102%); transition: transform .35s ease; touch-action: pan-y; }
+html.tune #tune { transform: none; }
+#tune h3 { margin: 22px 0 6px; font-size: 12px; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: var(--meta); }
+#tune .row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; font-size: 14px; letter-spacing: .08em; color: var(--dim); border-bottom: 1px solid rgba(200,225,255,.08); }
+#tune .row button { min-height: 44px; padding: 0 4px 0 16px; font-size: 13px; letter-spacing: .08em; color: var(--meta); }
+#tune .row button b { font-weight: 300; color: var(--dim); }
+#tune .note { font-size: 12px; letter-spacing: .08em; color: var(--meta); padding: 10px 0; }
+html.red #tune { background: var(--red-glass); border-left-color: var(--red-hair); }
+html.red #tune h3, html.red #tune .row, html.red #tune .row button, html.red #tune .row button b, html.red #tune .note { color: var(--red-ink); }
+html.red #tune .row { border-bottom-color: rgba(255,68,87,.12); }
+
+/* ---------- iPad: its own composition ---------- */
+@media (min-width: 700px) {
+  :root { --edge: 24px; --top: calc(18px + var(--sat)); --title-top: calc(156px + var(--sat)); }
+  #rm-time { top: 34%; }
+  #rm-title.under { top: calc(34% + 46px); }
+  #rm-act { top: calc(34% + 112px); }
+  #rm-done { top: calc(34% + 150px); }
+  #lp-view, #lp-edge { left: 64px; right: 64px; top: 220px; bottom: 210px; }
+  #lp-cap { bottom: 140px; }
+  .gzone { width: 84px; }
+  #rail { right: 16px; bottom: 96px; }
+  .gdial { right: -20px; }
+  #foot { bottom: 40px; }
+}
+@media (min-width: 700px) and (orientation: landscape) {
+  :root { --title-top: calc(92px + var(--sat)); }
+  #lp-view, #lp-edge { left: 140px; right: 140px; top: 140px; bottom: 120px; }
+  #lp-cap { bottom: 64px; }
+  #rm-time { top: 40%; }
+  #rm-title.under { top: calc(40% + 46px); }
+  #rm-act { top: calc(40% + 74px); }
+}
+
+input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+/* the camera logic dial (modules/camera-dial, byte-for-byte): its place in ii — the top slot on the right edge,
+   above the two ghost dials, so the three never overlap */
+#cam-dial[data-slot="solo"] { top: calc(var(--title-top) + 4px); margin-top: 0; }
+html.inroom #cam-dial[data-slot="solo"] { top: calc(var(--title-top) + 4px); }
+
+/* the timer's lock: a veil that hears nothing but its knob — hold, then slide across */
+#rm-lockb { margin-left: 6px; padding: 12px 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); opacity: .7; }
+#rm-lockb svg, .lk-knob svg { width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+#lockveil { position: fixed; inset: 0; z-index: 9000; display: none; touch-action: none; }
+html.locked #lockveil { display: block; }
+html.locked #master, html.locked .gzone, html.locked #rail, html.locked #mark, html.locked #rm-act, html.locked #rm-alert { opacity: .25; }
+#lockveil .lk-track { position: absolute; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: min(300px, calc(100vw - 64px)); height: 52px; margin-left: calc(min(300px, calc(100vw - 64px)) / -2);
+  border-radius: 26px; border: 1px solid rgba(232,228,220,.22); background: rgba(5,6,7,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+#lockveil .lk-hint { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; padding-left: 40px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,228,220,.6); opacity: calc(1 - var(--lk, 0) * 1.4); pointer-events: none; }
+#lockveil .lk-knob { position: absolute; left: 4px; top: 4px; width: 44px; height: 44px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+  background: rgba(232,228,220,.12); border: 1px solid rgba(232,228,220,.35); color: #e8e4dc; touch-action: none; transition: background .2s, box-shadow .2s; }
+#lockveil .lk-knob svg { margin: 0; width: 16px; height: 16px; }
+#lockveil .lk-knob.armed { background: rgba(232,228,220,.3); box-shadow: 0 0 16px rgba(232,228,220,.35); }
+html.red #lockveil .lk-track { border-color: rgba(255,68,87,.35); background: rgba(12,3,4,.6); }
+html.red #lockveil .lk-hint, html.red #lockveil .lk-knob, html.red #rm-lockb { color: #FF4457; }
+html.red #lockveil .lk-knob { border-color: rgba(255,68,87,.5); background: rgba(255,68,87,.1); }
+html.red #lockveil .lk-knob.armed { background: rgba(255,68,87,.3); box-shadow: 0 0 14px rgba(255,68,87,.35); }
+
+/* the red dot's own dial: grows out of the dot, hides itself after — up / down the tone, left / right the lightness */
+#redpad { position: fixed; z-index: 70; top: calc(var(--sat) + 60px); right: 12px; width: 176px; padding: 12px 8px 30px; border-radius: 18px;
+  background: rgba(12,3,4,.72); border: 1px solid rgba(255,68,87,.3); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transform-origin: calc(100% - 22px) -36px; transform: scale(.08); opacity: 0; pointer-events: none; touch-action: none;
+  transition: transform .5s cubic-bezier(.22,.7,.2,1), opacity .3s linear; }
+#redpad.on { transform: none; opacity: 1; pointer-events: auto; }
+#redpad svg { display: block; width: 160px; height: 160px; }
+#redpad .rp-ring { fill: none; stroke: rgba(255,68,87,.35); stroke-width: 1; }
+#redpad .rp-ax { stroke: rgba(255,68,87,.22); stroke-width: 1; }
+#redpad .rp-stop { fill: rgba(255,68,87,.6); }
+#redpad .rp-dot { fill: #FF4457; transition: cx .12s linear, cy .18s cubic-bezier(.22,.7,.2,1); filter: drop-shadow(0 0 4px rgba(255,68,87,.8)); }
+#redpad .rp-tone { position: absolute; left: 0; right: 0; top: 4px; text-align: center; font: 400 10px "Julius Sans One", Poppins, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #FF4457; }
+#redpad .rp-l { position: absolute; left: 14px; bottom: 10px; font-size: 10px; letter-spacing: .16em; color: rgba(255,68,87,.6); }
+#redpad .rp-v { position: absolute; right: 14px; bottom: 9px; font-style: normal; font-size: 12px; letter-spacing: .06em; color: #FF4457; font-variant-numeric: tabular-nums; }
+/* lightness: red mode dims as a whole — a dark veil over everything (photos are dimmed, never tinted) */
+#redveil { position: fixed; inset: 0; z-index: 6; pointer-events: none; background: #000; opacity: 0; transition: opacity .2s linear; }
+html.red #redveil { opacity: calc((1 - var(--red-light, 1)) * .85); }
+
+/* the visualizer's abstraction row: fold · mirror · trails · warp · stars */
+#sp-abs { position: absolute; left: 0; right: 0; top: calc(var(--title-top) + 58px); display: flex; justify-content: center; flex-wrap: wrap; padding: 0 44px; }
+#sp-abs button { padding: 10px 7px; font-size: 10px; letter-spacing: .16em; color: var(--meta); opacity: .5; }
+#sp-abs button.on { opacity: 1; color: var(--ink); }
+html.red #sp-abs button { color: var(--red-ink); }
+
+/* the lighting-setup estimator, in the timer: what you're lighting, how many lights, how many hands, whether you move */
+#rm-estb { padding: 12px 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); opacity: .7; }
+#rm-est { position: absolute; left: 16px; right: 56px; top: calc(var(--title-top) + 52px); z-index: 20; padding: 14px 14px 12px; border-radius: 14px;
+  background: rgba(5,6,7,.62); border: 1px solid rgba(232,228,220,.16); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ink); }
+#rm-est[hidden] { display: none; }
+#rm-est .est-h { display: block; font: 400 10px "Julius Sans One", Poppins, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--meta); margin-bottom: 6px; }
+#rm-est .est-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; border-top: 1px solid rgba(232,228,220,.07); }
+#rm-est .est-row button { padding: 10px 7px; font-size: 13px; color: var(--meta); }
+#rm-est .est-row button.on { color: var(--ink); box-shadow: inset 0 -1px 0 currentColor; }
+#rm-est .est-n span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--meta); margin: 0 4px 0 6px; }
+#rm-est .est-n span + button { margin-left: 2px; }
+#rm-est .est-n em { font-style: normal; font-size: 15px; min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+#rm-est .est-out { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; border-top: 1px solid rgba(232,228,220,.1); padding-top: 6px; }
+#rm-est .est-out strong { font-weight: 300; font-size: 20px; letter-spacing: .04em; }
+#rm-est #est-set { padding: 10px 4px 10px 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
+#rm-est .est-note { display: block; margin-top: 4px; font-style: normal; font-size: 10px; letter-spacing: .06em; color: var(--meta); opacity: .7; }
+html.red #rm-est { background: rgba(12,3,4,.75); border-color: rgba(255,68,87,.3); }
+html.red #rm-est, html.red #rm-est button, html.red #rm-est span, html.red #rm-est .est-h, html.red #rm-est .est-note, html.red #rm-estb { color: #FF4457; }
+
+/* the sound room board (17 Nov): a crumb like the site's, and swipeable song cards that move with the board */
+#sp-crumb { position: absolute; left: 0; right: 0; top: calc(var(--title-top, 112px) + 34px); text-align: center; font-size: 12px; letter-spacing: .16em; color: var(--meta); }
+#sp-cards { position: absolute; left: 9px; right: 45px; top: 48.5%; height: 92px; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  padding: 0 calc(50% - min(31vw, 150px)); box-sizing: border-box; touch-action: pan-x; -webkit-overflow-scrolling: touch; scrollbar-width: none; transition: opacity .45s; }
+#sp-cards::-webkit-scrollbar { display: none; }
+.sp-card { flex: 0 0 min(62vw, 300px); scroll-snap-align: center; scroll-snap-stop: always; position: relative; text-align: left; padding: 10px 14px 8px; border-radius: 14px;
+  border: 1px solid rgba(232,228,220,.16); background: rgba(8,12,22,.32); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: #e8e4dc; display: flex; flex-direction: column; gap: 3px;
+  transition: border-color .3s, background .3s, transform .35s; transform: scale(.94); }
+.sp-card.on { border-color: rgba(255,182,176,.55); background: rgba(20,14,22,.42); transform: scale(1); }
+.sp-card b { font-weight: 400; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-card small { font-size: 12px; letter-spacing: .08em; color: var(--meta); }
+.sp-card svg { width: 100%; height: 18px; margin-top: 3px; } .sp-card svg path { stroke: rgba(255,182,176,.5); stroke-width: 1; fill: none; }
+.sp-card em { font-style: normal; font-size: 11px; letter-spacing: .1em; color: rgba(255,182,176,.75); min-height: 13px; }
+#r-player.inside #sp-cards, #r-player.inside #sp-hint { opacity: 0; pointer-events: none; }
+html.red .sp-card { color: var(--red-ink); border-color: rgba(255,68,87,.22); } html.red .sp-card.on { border-color: rgba(255,68,87,.6); }
+html.red .sp-card svg path { stroke: rgba(255,68,87,.55); } html.red .sp-card em, html.red .sp-card small, html.red #sp-crumb { color: var(--red-ink); }
+#r-player:not(.inside) #sp-hint { opacity: 0; }   /* on the board the cards carry the hint */
+
+/* boards (Gill, 17 Nov — the film room's board): a hairline frame in the sky, the name and a count line at its head,
+   the work inside it. It grows out of the constellation you tapped, then snaps still so you can scroll it. */
+.board { position: absolute; left: 8px; right: 44px; top: calc(var(--title-top) - 22px); border: 1px solid rgba(232,228,220,.17); background: rgba(5,9,18,.3);
+  pointer-events: none; opacity: 0; transform: scale(.35); transform-origin: var(--ox, 50%) var(--oy, 30%); transition: transform .75s cubic-bezier(.2,.85,.25,1), opacity .45s; }
+.room.on .board { opacity: 1; transform: none; }
+#r-archive .board { bottom: 25%; }
+#r-player .board { height: calc(48.5% + 102px - var(--title-top) + 22px); transition: transform .75s cubic-bezier(.2,.85,.25,1), opacity .45s, border-color .5s; }
+#r-player.inside .board { opacity: 0; transform: scale(1.6); }
+.bd-meta { position: absolute; left: 0; right: 0; top: 47px; text-align: center; font-style: normal; font-size: 12px; letter-spacing: .1em; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; }
+#ar-field { display: none; }
+html.red .board { border-color: rgba(255,68,87,.28); background: rgba(0,0,0,.35); } html.red .bd-meta { color: var(--red-ink); }
+
+/* the Mark, three ways (17 Nov): its teaching title, the places board, the compass fan */
+/* markmodes.js places #mark-tip so it never runs under the moon, the title, or the other chrome */
+#mark-tip { position: fixed; z-index: 70; left: var(--edge, 8px); top: calc(var(--top, 8px) + 52px); max-width: min(280px, calc(100vw - 2 * var(--edge, 8px))); font: 300 11px/1.4 Poppins, sans-serif; letter-spacing: .08em;
+  color: rgba(232,228,220,.78); pointer-events: none; opacity: 0; transform: translateY(-4px); transition: opacity .35s, transform .45s cubic-bezier(.2,.85,.25,1); text-shadow: 0 0 8px #03050b; white-space: pre-wrap; }
+#mark-tip.on { opacity: 1; transform: none; }
+#places { position: fixed; z-index: 69; left: 8px; top: calc(var(--top, 8px) + 50px); width: min(280px, 74vw); padding: 14px 6px 8px; border: 1px solid rgba(232,228,220,.17); background: rgba(5,9,18,.72);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transform: scale(.4); transform-origin: 18px -30px; transition: transform .55s cubic-bezier(.2,.85,.25,1), opacity .3s, visibility 0s linear .55s; }
+html.places #places { opacity: 1; visibility: visible; transform: none; transition: transform .55s cubic-bezier(.2,.85,.25,1), opacity .3s; }
+#places > b { display: block; text-align: center; font-weight: 400; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; }
+#places button { display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 12px; text-align: left; opacity: 0; transform: translateY(-6px);
+  transition: opacity .3s calc(var(--i) * 40ms), transform .4s calc(var(--i) * 40ms); border-top: 1px solid rgba(232,228,220,.07); }
+html.places #places button { opacity: 1; transform: none; }
+#places button span { font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); }
+#places button small { font-size: 11px; letter-spacing: .06em; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#places button.here span::before { content: '· '; } #places button.mm span { color: var(--meta); }
+#fan { position: fixed; inset: 0; z-index: 69; pointer-events: none; opacity: 0; transition: opacity .25s; }
+html.fanning #fan { opacity: 1; }
+#fan span { position: absolute; transform: translate(-4px,-50%) scale(.6); flex-direction: row !important; transition: transform .4s cubic-bezier(.2,.85,.25,1) calc(var(--i) * 25ms); display: flex; flex-direction: column; align-items: center; gap: 5px; }
+html.fanning #fan span { transform: translate(-4px,-50%); }
+#fan span i { width: 7px; height: 7px; border-radius: 50%; background: #e8e4dc; box-shadow: 0 0 10px rgba(232,228,220,.5); opacity: .7; }
+#fan span em { font-style: normal; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,228,220,.75); white-space: nowrap; text-shadow: 0 0 8px #03050b; }
+#fan span.on i { transform: scale(1.8); opacity: 1; } #fan span.on em { color: var(--ink); }
+html.fanning #mark-tip { opacity: 0; }
+html.fanning::after { content: ''; position: fixed; inset: 0; z-index: 68; background: radial-gradient(circle at 30px 40px, rgba(3,5,11,.2), rgba(3,5,11,.72) 60%); pointer-events: none; }
+html.red #mark-tip, html.red #places button span, html.red #places > b, html.red #fan span em { color: var(--red-ink); } html.red #places { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.8); }
+html.red #fan span i { background: #FF4457; box-shadow: 0 0 10px rgba(255,68,87,.6); }
+
+/* the master dimmer: red mode only, the dial's mirror on the left edge.
+   Rest is a 3–4 px hairline + bead (no label, no dark panel). The box itself is the 24 px hit zone.
+   .open swells the slider; it folds back 1.2 s after release. Same motion with Reduce Motion on. */
+#dimmer { position: fixed; z-index: 61; left: 0; top: calc(46.5% - 90px); width: 24px; height: 180px; border: 0; border-radius: 0;
+  background: none; -webkit-backdrop-filter: none; backdrop-filter: none; touch-action: none; opacity: 0; pointer-events: none; transform: none;
+  transition: opacity .4s; }
+html.dimmer #dimmer { opacity: 1; pointer-events: auto; }
+#dimmer .dm-rail { position: absolute; left: 0; width: 24px; top: 10px; bottom: 10px; pointer-events: none; }
+#dimmer .dm-track { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: rgba(255,68,87,.38);
+  box-shadow: 0 0 6px 1px rgba(255,68,87,.5); transition: left .35s cubic-bezier(.2,.85,.25,1), width .35s cubic-bezier(.2,.85,.25,1), box-shadow .35s; }
+#dimmer .dm-fill { position: absolute; left: 0; bottom: 0; width: 3px; border-radius: 2px; background: rgba(255,68,87,.88);
+  box-shadow: 0 0 8px 1px rgba(255,68,87,.55); transition: left .35s cubic-bezier(.2,.85,.25,1), width .35s cubic-bezier(.2,.85,.25,1); }
+#dimmer .dm-knob { position: absolute; left: -2.5px; width: 8px; height: 8px; border-radius: 50%; background: #FF4457;
+  box-shadow: 0 0 8px 2px rgba(255,68,87,.7); transform: translateY(50%);
+  transition: left .35s cubic-bezier(.2,.85,.25,1), width .35s cubic-bezier(.2,.85,.25,1), height .35s cubic-bezier(.2,.85,.25,1), box-shadow .35s; }
+#dimmer b { display: none; }
+#dimmer .dm-v { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font: 300 12px Poppins, sans-serif; color: #FF4457; opacity: 0; pointer-events: none; transition: opacity .3s, left .35s cubic-bezier(.2,.85,.25,1); white-space: nowrap; }
+#dimmer.open .dm-track { left: 6px; width: 4px; box-shadow: 0 0 8px 1px rgba(255,68,87,.55); }
+#dimmer.open .dm-fill { left: 5px; width: 6px; }
+#dimmer.open .dm-knob { left: 2px; width: 12px; height: 12px; box-shadow: 0 0 12px 3px rgba(255,68,87,.75); }
+#dimmer.open .dm-v, #dimmer.live .dm-v { opacity: 1; left: 22px; }
+
+/* photographs stay true colour even in Full red mode (the chrome may go red; the frames never tint) */
+.room.on #ar-threads { pointer-events: auto; touch-action: none; }
+
+/* shrink a clip (17 Nov): a board-style sheet; the clip plays once, silently, into a smaller recording */
+#shrink { position: fixed; z-index: 75; left: 12px; right: 12px; top: calc(var(--top, 8px) + 64px); padding: 18px 16px 14px; border: 1px solid rgba(232,228,220,.18); background: rgba(5,9,18,.86);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1), visibility 0s linear .45s; }
+html.shrinking #shrink { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+#shrink > b { display: block; text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+#shrink .sh-say { text-align: center; margin: 6px 0 14px; font-size: 12px; letter-spacing: .06em; color: var(--meta); }
+#shrink .sh-pick { display: block; text-align: center; padding: 13px; border: 1px dashed rgba(232,228,220,.3); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+#shrink .sh-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 4px; margin: 12px 0 8px; }
+#shrink .sh-opts span { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); margin: 0 4px 0 10px; }
+#shrink .sh-opts button, #shrink .sh-act button, #shrink .sh-act a { padding: 9px 9px; font-size: 13px; letter-spacing: .12em; color: var(--meta); text-decoration: none; }
+#shrink .sh-opts button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+#shrink .sh-v { display: block; width: 100%; max-height: 32vh; object-fit: contain; background: #000; margin-top: 4px; }
+#shrink .sh-bar { display: block; height: 1px; background: rgba(232,228,220,.15); margin-top: 10px; } #shrink .sh-bar i { display: block; height: 100%; width: 0; background: #e8e4dc; transition: width .3s linear; }
+#shrink .sh-out { min-height: 16px; margin: 8px 0 2px; text-align: center; font-size: 12px; letter-spacing: .06em; color: var(--ink); }
+#shrink .sh-act { display: flex; justify-content: center; gap: 6px; } #shrink .sh-act .sh-go, #shrink .sh-act .sh-save { color: var(--ink); text-transform: uppercase; letter-spacing: .22em; }
+#shrink .sh-act [disabled] { opacity: .35; }
+html.sh-busy #shrink .sh-go::after { content: ' …'; }
+html.red #shrink { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.9); } html.red #shrink > b, html.red #shrink .sh-pick, html.red #shrink .sh-out, html.red #shrink .sh-act .sh-go, html.red #shrink .sh-act .sh-save { color: var(--red-ink); }
+
+/* the open frame: stop-motion and review (17 Nov) */
+#ar-big { width: 100%; height: auto; max-height: 62%; }
+#ar-tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 2px; margin-top: 12px; }
+#ar-tools button { padding: 10px 9px; font-size: 13px; letter-spacing: .12em; color: var(--meta); }
+#ar-tools button.on { color: var(--ink); } #ar-tools [data-a="fav"].on { color: #f2c6c0; } #ar-tools [data-a="prev"], #ar-tools [data-a="next"] { font-size: 20px; padding: 4px 12px; }
+#ar-tools .sep { width: 1px; height: 16px; background: rgba(232,228,220,.2); margin: 0 6px; }
+#ar-note { width: min(86vw, 420px); margin-top: 8px; padding: 9px 11px; background: rgba(232,228,220,.05); border: 1px solid rgba(232,228,220,.2); color: var(--ink); font: 300 14px/1.35 Poppins, sans-serif; resize: none; }
+#ar-hint { margin-top: 10px; font-size: 11px; letter-spacing: .1em; color: var(--meta); opacity: .7; }
+html.aropen #rail { z-index: 5000; }
+html.red #ar-tools button, html.red #ar-hint { color: rgba(255,68,87,.6); } html.red #ar-tools button.on, html.red #ar-note { color: #FF4457; border-color: rgba(255,68,87,.35); }
+#ar-ctl [data-f].on { color: var(--ink); opacity: 1; }
+html.aropen #master2 { opacity: 0 !important; pointer-events: none !important; }
+#ar-tools { max-width: calc(100% - 96px); }
+#ar-open { padding: 0 54px 0 14px; box-sizing: border-box; }
+#ar-cap, #ar-hint { text-align: center; line-height: 1.5; }
+#ar-tools { max-width: 100%; }
+
+/* the finger dial: a see-through ring around the finger (17 Nov) */
+#fdial { position: fixed; z-index: 90; width: 200px; height: 200px; margin: -100px 0 0 -100px; pointer-events: none; opacity: 0; transform: scale(.3); transition: opacity .2s, transform .35s cubic-bezier(.2,.85,.25,1); }
+#fdial.on { opacity: 1; transform: none; }
+#fdial svg { width: 100%; height: 100%; transform: rotate(0deg); }
+#fdial .fd-bg { fill: rgba(5,9,18,.28); stroke: none; }
+#fdial .fd-track, #fdial .fd-val { fill: none; stroke-width: 2; stroke-linecap: round; transform: rotate(135deg); transform-origin: 100px 100px; }
+#fdial .fd-track { stroke: rgba(232,228,220,.22); } #fdial .fd-val { stroke: rgba(232,228,220,.9); }
+#fdial .fd-knob { fill: #e8e4dc; filter: drop-shadow(0 0 6px rgba(232,228,220,.6)); }
+#fdial b { position: absolute; left: 0; right: 0; top: -26px; text-align: center; font-weight: 400; font-size: 11px; letter-spacing: .26em; color: rgba(232,228,220,.85); text-shadow: 0 0 8px #03050b; }
+#fdial span { position: absolute; left: 0; right: 0; top: -10px; text-align: center; font: 300 15px Poppins, sans-serif; color: var(--ink); text-shadow: 0 0 8px #03050b; }
+html.red #fdial .fd-val, html.red #fdial .fd-knob { stroke: #FF4457; fill: #FF4457; } html.red #fdial .fd-val { fill: none; } html.red #fdial .fd-track { stroke: rgba(255,68,87,.25); } html.red #fdial b, html.red #fdial span { color: #FF4457; }
+.room.on #gh-chart { pointer-events: auto; cursor: pointer; }
+
+/* loops · the tracks sheet (17 Nov): a board of track strips — type, level, pan, one effect and its amount */
+#lp-tracks { position: absolute; z-index: 3500; left: 8px; right: 44px; top: calc(var(--title-top) - 22px); bottom: 14%; overflow-y: auto; padding: 14px 12px 18px; border: 1px solid rgba(232,228,220,.17);
+  background: rgba(5,9,18,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); opacity: 0; visibility: hidden; transform: scale(.94); transform-origin: 50% 80%; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1), visibility 0s linear .45s; touch-action: pan-y; }
+html.tracks #r-loops.on #lp-tracks { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); pointer-events: auto; }
+#lp-tracks > b { display: block; text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+#lp-tracks .tr-close { position: absolute; right: 12px; top: 14px; font-style: normal; font-size: 12px; letter-spacing: .16em; color: var(--meta); padding: 4px; cursor: pointer; }
+#lp-tracks .tr-none { text-align: center; color: var(--meta); font-size: 13px; }
+#lp-tracks .tr { padding: 10px 0 8px; border-top: 1px solid rgba(232,228,220,.09); }
+#lp-tracks .tr-h { display: flex; align-items: baseline; gap: 8px; }
+#lp-tracks .tr-n { font-size: 11px; color: var(--meta); width: 12px; }
+#lp-tracks .tr-type { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); padding: 4px 0; }
+#lp-tracks .tr-h em { flex: 1; font-style: normal; font-size: 12px; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lp-tracks .tr-h button:not(.tr-type) { font-size: 12px; letter-spacing: .12em; color: var(--meta); padding: 4px 6px; } #lp-tracks .tr-h button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+#lp-tracks .tr-s { display: flex; align-items: center; gap: 10px; height: 30px; touch-action: none; cursor: ew-resize; }
+#lp-tracks .tr-s label, #lp-tracks .tr-s > button { width: 62px; text-align: left; font: 400 11px "Julius Sans One", Poppins, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--meta); padding: 0; }
+#lp-tracks .tr-s > button { color: var(--ink); }
+#lp-tracks .tr-s span { width: 34px; text-align: right; font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+#lp-tracks .tr-bar { position: relative; flex: 1; height: 1px; background: rgba(232,228,220,.2); }
+#lp-tracks .tr-bar i { position: absolute; left: 0; top: 0; height: 1px; background: rgba(232,228,220,.85); width: var(--lv); }
+#lp-tracks .tr-bar i::after { content: ''; position: absolute; right: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #e8e4dc; box-shadow: 0 0 8px rgba(232,228,220,.4); }
+#lp-tracks [data-s="amt"] .tr-bar i { width: var(--am); } #lp-tracks .tr-fx.off .tr-bar { opacity: .25; } #lp-tracks .tr-fx.off .tr-bar i::after { display: none; }
+#lp-tracks .tr-pan i { width: 0 !important; left: var(--pn) !important; } #lp-tracks .tr-pan::before { content: ''; position: absolute; left: 50%; top: -4px; width: 1px; height: 9px; background: rgba(232,228,220,.3); }
+#lp-tracks .tr-pan i::after { right: -6px; }
+html.red #lp-tracks { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.88); } html.red #lp-tracks * { color: var(--red-ink) !important; }
+html.red #lp-tracks .tr-bar { background: rgba(255,68,87,.25); } html.red #lp-tracks .tr-bar i, html.red #lp-tracks .tr-bar i::after { background: #FF4457; }
+
+/* notes (17 Nov): a plain page to write on */
+#notes { position: fixed; z-index: 76; inset: calc(var(--top, 8px) + 54px) 10px calc(14px + env(safe-area-inset-bottom, 0px)) 10px; display: flex; flex-direction: column; padding: 14px 14px 10px;
+  border: 1px solid rgba(232,228,220,.17); background: rgba(5,9,18,.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1), visibility 0s linear .45s; }
+html.noting #notes { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+#notes .nt-top { display: flex; align-items: center; gap: 4px; } #notes .nt-top b { flex: 1; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+#notes .nt-top button { padding: 8px 8px; font-size: 13px; letter-spacing: .12em; color: var(--meta); } #notes .nt-top [data-a="done"] { color: var(--ink); }
+#notes .nt-text { flex: 1; margin-top: 10px; padding: 4px 2px; background: transparent; border: 0; outline: 0; resize: none; color: var(--ink); font: 300 17px/1.55 Poppins, sans-serif; user-select: text; -webkit-user-select: text; touch-action: pan-y; }
+#notes .nt-when { margin: 6px 0 8px; font-size: 11px; letter-spacing: .1em; color: var(--meta); }
+#notes .nt-list { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; touch-action: pan-x; scrollbar-width: none; } #notes .nt-list::-webkit-scrollbar { display: none; }
+#notes .nt-list button { flex: 0 0 auto; max-width: 46vw; padding: 8px 10px; border: 1px solid rgba(232,228,220,.14); font-size: 12px; color: var(--meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#notes .nt-list button.on { color: var(--ink); border-color: rgba(232,228,220,.45); }
+html.red #notes { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.92); } html.red #notes * { color: var(--red-ink) !important; } html.red #notes .nt-list button { border-color: rgba(255,68,87,.25); }
+
+/* the dimmer stays in reach on a locked timer */
+html.locked #dimmer { opacity: 1; pointer-events: auto; transform: none; z-index: 9100; }
+html.locked #redveil { opacity: calc((1 - var(--red-light, 1)) * .85); z-index: 8990; }
+
+/* the readout (17 Nov): the timer's count at the top of the sky — small, see-through, a soft glow and a slight tilt toward
+   you, like a slate's numbers. Tap: + the time and sunset · again: + when it ends and the next light · again: the timer */
+#readout { position: fixed; z-index: 55; left: 50%; top: calc(var(--top, 8px) + 8px); transform: translate(-50%, -6px) perspective(320px) rotateX(14deg); opacity: 0; pointer-events: none;
+  padding: 4px 8px 3px; background: none; border: 0; transition: opacity .45s, transform .55s cubic-bezier(.2,.85,.25,1); }
+html.readout #readout { opacity: .86; transform: translate(-50%, 0) perspective(320px) rotateX(14deg); pointer-events: auto; }
+#readout .ro-main svg { display: block; width: 116px; height: auto; overflow: visible; }
+#readout path, #readout .ro-dot { fill: rgba(232,228,220,.06); transition: fill .08s; }
+#readout path.on, #readout .ro-dot { fill: rgba(232,228,220,.9); filter: drop-shadow(0 0 1.6px rgba(232,228,220,.7)) drop-shadow(0 0 5px rgba(232,228,220,.25)); }
+#readout .ro-sub { display: none; justify-content: space-between; margin-top: 4px; gap: 10px; }
+#readout[data-l="1"] .ro-l1, #readout[data-l="2"] .ro-l1, #readout[data-l="2"] .ro-l2 { display: flex; }
+#readout .ro-sub span { display: flex; align-items: center; gap: 4px; }
+#readout .ro-sub b { font-weight: 400; font-size: 7.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--meta); }
+#readout .ro-sub svg { display: block; width: 34px; height: auto; overflow: visible; }
+#readout.no-light .ro-l2 span + span { visibility: hidden; }
+html.red #readout path, html.red #readout .ro-dot { fill: rgba(255,68,87,.08); }
+html.red #readout path.on, html.red #readout .ro-dot { fill: #FF4457; filter: drop-shadow(0 0 1.6px rgba(255,68,87,.8)) drop-shadow(0 0 6px rgba(255,68,87,.35)); } html.red #readout .ro-sub b { color: var(--red-ink); }
+html.readout #mark-tip { opacity: 0 !important; }
+#r-player.inside #sp-crumb { opacity: 0; }   /* inside a song the modes row takes that line */
+
+/* now playing (17 Nov): a pill under the Mark — drawn mark, space, title; tap plays, slide is a dial through the songs */
+#np { position: fixed; z-index: 64; left: var(--edge, 8px); top: calc(var(--top, 8px) + 52px); height: 32px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px; max-width: calc(100vw - 120px);
+  border: 1px solid rgba(232,228,220,.2); border-radius: 16px; background: rgba(5,6,7,.54); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: -4px 6px 22px rgba(0,0,0,.36), inset 0 1px 0 rgba(232,228,220,.08); color: var(--ink); touch-action: none;
+  opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .35s, transform .45s cubic-bezier(.2,.85,.25,1), max-width .45s cubic-bezier(.2,.85,.25,1), padding .45s; overflow: hidden; }
+html.np-on #np { opacity: 1; pointer-events: auto; transform: none; }
+#np .np-g { flex: 0 0 auto; width: 0; height: 0; border-left: 8px solid rgba(232,228,220,.92); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+#np.playing .np-g { width: 8px; height: 10px; border: 0; margin-left: 0; background: linear-gradient(90deg, rgba(232,228,220,.92) 0 2px, transparent 2px 6px, rgba(232,228,220,.92) 6px 8px); }
+#np .np-t { font: 300 13px Poppins, sans-serif; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: opacity .3s; }
+#np.np-small { max-width: 38px; padding: 0 12px; } #np.np-small .np-t { opacity: 0; }
+#np.dial { border-color: rgba(232,228,220,.45); } #np.dial .np-t::before { content: '‹  '; color: var(--meta); } #np.dial .np-t::after { content: '  ›'; color: var(--meta); }
+html.red #np { border-color: rgba(255,68,87,.34); background: rgba(12,3,4,.68); color: #FF4457; } html.red #np .np-g { border-left-color: #FF4457; }
+html.red #np.playing .np-g { background: linear-gradient(90deg, #FF4457 0 2px, transparent 2px 6px, #FF4457 6px 8px); }
+html.np-on #mark-tip { top: calc(var(--top, 8px) + 92px); }

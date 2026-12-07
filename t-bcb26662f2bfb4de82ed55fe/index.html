@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="en" data-camdial-slot="solo">
+<head>
+<meta charset="utf-8">
+<base href="./">  <!-- ii on the ii core: every path below is from tools-02/, where core/, js/, css/ and media/ sit -->
+<script>
+/* preview folders (EMERGENT 12, 20 Nov): every preview lives on one origin, so they shared one localStorage, one
+   BroadcastChannel and one IndexedDB — reviewing one folder changed another. Inside a preview folder (/t-<24 hex>/) every
+   key, channel and database gets that folder's own prefix. Two tabs of the same folder still share and sync live.
+   Outside a preview folder (the real app, local builds) this does nothing. Runs before any other script. */
+(function (G) {
+  var m = G.location.pathname.match(/\/(t-[0-9a-f]{24})\//); if (!m) return;
+  var P = m[1] + ':', S = G.Storage && G.Storage.prototype; if (!S) return;
+  var g = S.getItem, s = S.setItem, r = S.removeItem, k = S.key, L = Object.getOwnPropertyDescriptor(S, 'length');
+  function own(st) { var o = [], n = L.get.call(st); for (var i = 0; i < n; i++) { var x = k.call(st, i); if (x && x.indexOf(P) === 0) o.push(x.slice(P.length)); } return o; }
+  S.getItem = function (x) { return g.call(this, P + x); };
+  S.setItem = function (x, v) { return s.call(this, P + x, v); };
+  S.removeItem = function (x) { return r.call(this, P + x); };
+  S.key = function (i) { var o = own(this); return i >= 0 && i < o.length ? o[i] : null; };
+  S.clear = function () { var t = this; own(t).forEach(function (x) { r.call(t, P + x); }); };
+  Object.defineProperty(S, 'length', { configurable: true, get: function () { return own(this).length; } });
+  try { var K = Object.getOwnPropertyDescriptor(G.StorageEvent.prototype, 'key');   // another folder's writes never look like ours
+    Object.defineProperty(G.StorageEvent.prototype, 'key', { configurable: true, get: function () { var x = K.get.call(this); return x == null ? x : x.indexOf(P) === 0 ? x.slice(P.length) : '\u0000' + x; } }); } catch (e) {}
+  try { var BC = G.BroadcastChannel; if (BC) { var NB = function (n) { return new BC(n === 'archive-intake' ? n : P + n); }; NB.prototype = BC.prototype; G.BroadcastChannel = NB; } } catch (e) {}
+  try { var I = G.indexedDB, op = I && I.open, dl = I && I.deleteDatabase;
+    if (op) I.open = function (n, v) { var q = n === 'archive-intake' ? n : P + n; return arguments.length > 1 ? op.call(I, q, v) : op.call(I, q); };
+    if (dl) I.deleteDatabase = function (n) { return dl.call(I, P + n); }; } catch (e) {}
+  G.II_STORE_PREFIX = P;
+})(window);
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-title" content="ii archive">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/mark-180.png">
+<link rel="icon" href="icons/mark-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<title>ii archive</title>
+<meta name="ii-version" content="ii">
+<style id="iiboot-css">
+/* the boot (Gill's locked spec, 20 Nov): only the mint dot coming on, alone on pure black; then F1, the local check. No text. */
+html:not(.iib-done), html:not(.iib-done) body { background: #000 !important; }
+#iiboot { position: fixed; inset: 0; z-index: 2147483000; background: #000; opacity: 1; transition: opacity 1s ease; touch-action: none; -webkit-tap-highlight-color: transparent; }
+#iiboot.gone { opacity: 0; pointer-events: none; }
+#iiboot .ob-dot { position: absolute; right: calc(var(--edge, 8px) + 18px); top: calc(var(--top, 8px) + 18px); width: 8px; height: 8px; border-radius: 50%;
+  background: #55DAA1; opacity: 0; box-shadow: 0 0 2px 0 rgba(85,218,161,.3); transition: opacity 2.4s cubic-bezier(.33,0,.2,1) .7s, box-shadow 2.8s cubic-bezier(.33,0,.2,1) .9s; }
+#iiboot.on .ob-dot { opacity: 1; box-shadow: 0 0 7px 1px rgba(85,218,161,.7); }
+#iiboot .ob-f1 { position: absolute; left: 50%; top: 46%; width: 92px; height: 80px; margin: -40px 0 0 -46px; overflow: visible; color: #e8e4dc; }
+html.red #iiboot .ob-f1 { color: #FF4457; }
+#iiboot .ob-f1 circle { fill: currentColor; opacity: 0; transition: opacity .9s ease; }
+#iiboot .ob-f1 circle.lit { opacity: .62; }
+#iiboot.skip { display: none; }
+</style>
+<meta name="ii-boot" content="dot · F1 · save place">
+<link rel="stylesheet" href="core/base.css">
+<link rel="stylesheet" href="modules/camera-dial/camera-dial.css">
+<link rel="stylesheet" href="core/master.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="core/tune.css">
+<link rel="stylesheet" href="core/sheets.css">
+<link rel="stylesheet" href="core/iione.css">
+<link rel="stylesheet" href="css/iichat.css">
+<link rel="stylesheet" href="css/bubble-light.css">
+<link rel="stylesheet" href="css/ii-layers.css">
+<link rel="stylesheet" href="css/ii-feel.css">
+<link rel="stylesheet" href="css/ours-tools.css">
+<link rel="stylesheet" href="css/ours-r61.css">
+<style>
+/* 17 Nov (Gill: "temp a pixel or two bigger"): the temperature under each day in Golden Hour 9 → 11 px, and the
+   low – high line under the weather 11 → 12 px. (Belongs in css/tools.css beside #gh-days / #gh-wx: move it there.) */
+#gh-days button { min-width: 106px; }   /* room for the larger line: the three days no longer run into each other */
+#gh-days button::after { font-size: 11px; letter-spacing: .08em; top: 33px; text-align: center; overflow: hidden; text-overflow: ellipsis; }
+#gh-wx em { font-size: 12px; }
+/* the sunset line on the end of Golden Hour's list of times (js/sunsetrow.js): it takes a tap, to try a sample horizon */
+#gh-set { pointer-events: auto; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+/* Motion Index (js/mindex.js): the same sheet of glass as "shrink a clip", taller, with the index sheet scrolling inside it; the dial's edge stays free */
+#mindex { position: fixed; z-index: 75; left: 12px; right: 52px; top: calc(var(--top, 8px) + 64px); bottom: 16px; padding: 16px 14px 10px; border: 1px solid rgba(232,228,220,.18); background: rgba(5,9,18,.92);
+  display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .3s, visibility 0s linear .3s; }
+html.mindexing #mindex { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+#mindex > b { display: block; text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+#mindex .mi-say { text-align: center; margin: 6px 0 10px; font-size: 12px; letter-spacing: .06em; color: var(--meta); }
+#mindex .mi-pick { display: block; text-align: center; padding: 11px; border: 1px dashed rgba(232,228,220,.3); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+#mindex .mi-opts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 2px; margin: 8px 0 4px; }
+#mindex .mi-opts .mi-brk { flex-basis: 100%; height: 0; }
+#mindex .mi-opts span { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); margin: 0 2px 0 8px; }
+#mindex .mi-opts button, #mindex .mi-act button, #mindex .mi-act a { padding: 8px 7px; font-size: 12px; letter-spacing: .12em; color: var(--meta); text-decoration: none; }
+#mindex .mi-opts button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+#mindex .mi-v { display: block; width: 100%; max-height: 20vh; object-fit: contain; background: #000; }
+#mindex .mi-v:not([src]) { display: none; } #mindex .mi-p { display: block; width: 100%; max-height: 26vh; object-fit: contain; background: #000; } #mindex .mi-p[hidden] { display: none; } #mindex .mi-src { display: flex; justify-content: center; margin: -4px 0 6px; } #mindex .mi-src button { padding: 7px 9px; font-size: 12px; letter-spacing: .14em; color: var(--meta); } #mindex .mi-src button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; } html.red #mindex .mi-src button { color: rgba(255,68,87,.6); } html.red #mindex .mi-src button.on { color: var(--red-ink); }
+#mindex .mi-bar { display: block; height: 1px; background: rgba(232,228,220,.15); margin-top: 8px; } #mindex .mi-bar i { display: block; height: 100%; width: 0; background: #e8e4dc; transition: width .3s linear; }
+#mindex .mi-out { min-height: 16px; margin: 6px 0 2px; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--ink); }
+#mindex .mi-sheet { flex: 1; min-height: 40px; overflow: auto; -webkit-overflow-scrolling: touch; outline: none; }
+#mindex .mi-c { display: block; width: 100%; height: auto; }
+#mindex .mi-act { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 4px; margin-top: 4px; } #mindex .mi-act .mi-go, #mindex .mi-act .mi-s { color: var(--ink); text-transform: uppercase; letter-spacing: .2em; }
+#mindex .mi-act [disabled] { opacity: .35; } html.mi-busy #mindex .mi-go::after { content: ' …'; }
+html.red #mindex { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.92); } html.red #mindex > b, html.red #mindex .mi-pick, html.red #mindex .mi-out, html.red #mindex .mi-act .mi-go, html.red #mindex .mi-act .mi-s { color: var(--red-ink); }
+/* the open frame's tools take a second row (in · out · the review marks), and the rail shows a film's in and out as hairlines (js/archive.js, js/rail.js) */
+#ar-tools .brk { flex-basis: 100%; height: 0; }
+#rail .rl-mark { position: absolute; left: 3px; width: 13px; height: 1px; background: rgba(232,228,220,.9); pointer-events: none; }
+#rail .rl-mark::before { content: attr(data-l); position: absolute; right: 17px; top: -6px; font: 400 8px "Julius Sans One", Poppins, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--meta); white-space: nowrap; }
+html.red #rail .rl-mark { background: var(--red-ink); } html.red #rail .rl-mark::before { color: var(--red-ink); }
+/* White Noise, in the Sound room beside "open the file" (js/noise.js): one word starts it; on, a line says what it is and its timers sit under it */
+#wn { position: absolute; right: 52px; top: calc(61% + 182px); text-align: right; z-index: 5; }
+#wn button { padding: 10px 0 10px 12px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); }
+#wn.on #wn-go, #wn button.on { color: var(--ink); }
+#wn-more { display: none; margin-top: -6px; }
+#wn.on #wn-more { display: block; }
+#wn-more > * { display: block; }
+#wn #wn-say { padding: 6px 0 6px 12px; font-size: 10px; letter-spacing: .1em; text-transform: none; color: var(--dim); margin-left: auto; }
+#wn .wn-t button, #wn .wn-x button { padding: 8px 0 8px 14px; font-size: 10px; }
+html.red #wn button { color: var(--red-ink); }
+/* Beyond's three readings, under the archive's caption (js/archive.js, "Beyond"): which one you are in is always lit.
+   The board's edge takes the room's light with the reading — the sky's own sunset and day colours, the page's dark. */
+#ar-by { position: absolute; left: 8px; right: 44px; top: calc(74% + 72px); display: flex; justify-content: center; align-items: center; z-index: 3000; }
+#ar-by b { font-weight: 400; font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: var(--meta); opacity: .6; margin-right: 4px; }
+#ar-by button { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 9px; margin: -3px 0; font-size: 10px; letter-spacing: .16em; color: var(--meta); opacity: .55; }
+#ar-by button.on { opacity: 1; color: var(--ink); }
+html.red #ar-by b, html.red #ar-by button { color: var(--red-ink); }
+html.aropen #ar-by { display: none; }
+#r-archive .board::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 rgba(3,5,11,0); transition: box-shadow .9s ease; }
+#r-archive[data-tone="warm"] .board::after { box-shadow: inset 0 0 70px rgba(208,136,72,.16); }
+#r-archive[data-tone="cool"] .board::after { box-shadow: inset 0 0 70px rgba(113,133,154,.18); }
+#r-archive[data-tone="grey"] .board::after { box-shadow: inset 0 0 70px rgba(232,228,220,.07); }
+#r-archive[data-tone="dark"] .board::after { box-shadow: inset 0 0 110px rgba(3,5,11,.75); }
+#r-archive[data-tone="light"] .board::after { box-shadow: inset 0 0 80px rgba(125,144,164,.2); }
+html.red #r-archive .board::after { box-shadow: none; }
+/* ---- batch two (18 Nov): the picks board and the decision sheet are the same sheet of glass as Motion Index; the dial's edge stays free ---- */
+.gpanel { position: fixed; z-index: 75; left: 12px; right: 52px; top: calc(var(--top, 8px) + 64px); bottom: 16px; padding: 16px 12px 8px; border: 1px solid rgba(232,228,220,.18); background: rgba(5,9,18,.94); box-sizing: border-box;
+  display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .25s, transform .3s, visibility 0s linear .3s; }
+html.picking #picks, html.deciding #decide { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+html.deciding #picks { opacity: 0; visibility: hidden; }
+.gpanel > b { display: block; text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); }
+.gpanel .gp-say { text-align: center; margin: 6px 0 10px; min-height: 15px; font-size: 11px; letter-spacing: .06em; color: var(--meta); }
+.gpanel .gp-act, .pk-sel, .ds-act { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 2px; }
+.gpanel .gp-act { margin-top: 4px; border-top: 1px solid rgba(232,228,220,.1); }
+.gpanel button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); padding: 9px 7px; }
+.gpanel button.on, .gpanel .gp-act [data-a="close"] { color: var(--ink); }
+.gpanel button[disabled] { opacity: .35; } .gpanel .gp-act button, .gpanel .pk-sel button { padding: 9px 5px; letter-spacing: .1em; }
+.gpanel input { width: 100%; box-sizing: border-box; padding: 8px 2px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.22); border-radius: 0; color: var(--ink); font: 300 14px/1.3 Poppins, sans-serif; outline: none; }
+.pk-grid { flex: 1; min-height: 60px; overflow: auto; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; align-content: start; touch-action: pan-y; }
+.pk { position: relative; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .2s, opacity .2s; }
+.pk-im { display: block; width: 100%; height: auto; outline: 1px solid transparent; outline-offset: 2px; }
+.pk.on .pk-im { outline-color: var(--paper); }
+.pk.drag { opacity: .7; transform: scale(1.06); z-index: 2; }
+.pk-cap { display: block; margin-top: 5px; font-size: 10px; line-height: 1.3; letter-spacing: .06em; color: var(--meta); }
+.pk-cap b { display: block; font-weight: 400; letter-spacing: .16em; color: var(--dim); } .pk.chosen .pk-cap b { color: var(--ink); }
+.pk-cap i, .pk-cap em { display: block; font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pk-cap em { color: var(--dim); } .pk-cap em:empty { display: none; }
+.pk-sel { visibility: hidden; } .pk-sel.on { visibility: visible; } .gpanel .pk-sel [data-a="left"], .gpanel .pk-sel [data-a="right"] { font-size: 18px; padding: 3px 8px; }
+#picks-cmp { position: fixed; inset: 0; z-index: 80; display: none; gap: 10px; padding: 64px 14px 20px; box-sizing: border-box; background: rgba(3,5,11,.97); align-content: center; }
+#picks-cmp.on { display: grid; } #picks-cmp.n4 { grid-template-columns: 1fr 1fr; }
+#picks-cmp figure { margin: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#picks-cmp canvas { display: block; max-width: 100%; max-height: calc((100vh - 130px) / 2 - 22px); width: auto; height: auto; outline: 0; } #picks-cmp.n3 canvas { max-height: calc((100vh - 140px) / 3 - 22px); }
+#picks-cmp figcaption { margin-top: 5px; font-size: 10px; letter-spacing: .14em; color: var(--dim); text-align: center; }
+.ds-qs, .ds-log { flex: 1; min-height: 60px; overflow: auto; -webkit-overflow-scrolling: touch; }
+.ds-q { padding: 10px 0 4px; border-top: 1px solid rgba(232,228,220,.1); display: flex; flex-wrap: wrap; align-items: baseline; } .ds-q:first-child { border-top: 0; }
+.ds-n { width: 20px; font-style: normal; font-size: 12px; color: var(--meta); } .gpanel .ds-line { width: calc(100% - 20px); }
+.ds-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.gpanel .ds-o { padding: 0 0 6px; border: 1px solid rgba(232,228,220,.14); text-align: center; } .gpanel .ds-o.on { border-color: var(--paper); } .gpanel .ds-o.final { box-shadow: 0 0 0 1px var(--paper); }
+.ds-o canvas { display: block; width: 100%; height: auto; } .ds-o .ds-t { display: block; padding: 20px 8px 14px; font-size: 14px; letter-spacing: .04em; text-transform: none; color: var(--ink); }
+.ds-o em { display: block; margin-top: 6px; font-style: normal; font-size: 10px; letter-spacing: .14em; color: var(--meta); } .ds-o.on em { color: var(--ink); }
+.ds-act { width: 100%; } .ds-q.done .ds-act [data-a="final"] { color: var(--ink); } .gpanel .ds-cm { font-size: 13px; }
+.ds-log p { margin: 0; padding: 9px 0; border-top: 1px solid rgba(232,228,220,.1); font-size: 12px; line-height: 1.4; color: var(--dim); } .ds-log b { display: block; font-weight: 400; color: var(--ink); } .ds-log i { display: block; font-style: normal; font-size: 10px; letter-spacing: .08em; color: var(--meta); }
+/* Review Markup (js/markup.js): pins and lines sit on a layer over the open frame — beside the picture, never in it */
+#ar-mark { position: absolute; display: none; pointer-events: none; z-index: 2; } #ar-mark.on { display: block; }
+#ar-mark canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+html.marking #ar-mark { pointer-events: auto; touch-action: none; cursor: crosshair; outline: 1px solid rgba(232,228,220,.35); outline-offset: 3px; }
+.mk-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; padding: 0; border-radius: 50%; border: 1px solid #e8e4dc; background: rgba(5,9,18,.72); color: #e8e4dc; font: 400 11px/20px Poppins, sans-serif; text-align: center; pointer-events: auto; }
+.mk-pin::after { content: ""; position: absolute; inset: -9px; } .mk-pin.on { background: #e8e4dc; color: #05090f; }
+#mk-bar { display: flex; flex-direction: column; align-items: center; width: 100%; } #mk-bar .mk-tags, #mk-bar .mk-do { display: none; }
+html.marking #mk-bar .mk-tags, html.marking #mk-bar .mk-do { display: flex; justify-content: center; }
+#mk-bar button { padding: 10px 9px; font-size: 12px; letter-spacing: .12em; color: var(--meta); } #mk-bar button.on, #mk-bar [data-a="done"] { color: var(--ink); } #mk-bar .mk-tags button.on { text-decoration: underline; text-underline-offset: 5px; }
+#mk-bar .mk-in { width: min(86vw, 420px); max-width: 100%; box-sizing: border-box; padding: 9px 11px; background: rgba(232,228,220,.05); border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 14px/1.35 Poppins, sans-serif; }
+#mk-bar .mk-say { margin: 4px 0 0; min-height: 14px; font-size: 11px; letter-spacing: .06em; color: var(--meta); text-align: center; } #mk-bar .mk-say:empty { display: none; }
+html.marking #ar-tools, html.marking #ar-hint, html.marking #ar-note { display: none; } #ar-tools [data-a="mark"].on { color: var(--ink); }
+/* the Archive Player (js/aplayer.js): one frame at a time, in the sky. The room it was opened from steps back; the rail, the dials and the Mark stay */
+#ap { position: fixed; inset: 0; z-index: 5; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s linear .5s; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html.aplaying #ap { opacity: 1; visibility: visible; transition: opacity .5s; } html.aplaying #rooms { opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s linear .4s; }
+#ap .ap-stage { position: absolute; left: 14px; right: 54px; top: calc(var(--top, 8px) + 96px); bottom: 252px; transition: left .5s, right .5s, top .5s, bottom .5s; }
+#ap .ap-l { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .9s ease; filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+#ap .ap-l.on { opacity: 1; } #ap.cut .ap-l { transition: none; }
+#ap .ap-cap { position: absolute; left: 14px; right: 54px; top: 60%; margin: 0; text-align: center; font-size: 10px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#ap .ap-ui { position: absolute; left: 14px; right: 54px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; }
+#ap .ap-modes, #ap .ap-ctl, #ap .ap-rev { display: flex; justify-content: center; align-items: center; }
+#ap button { padding: 11px 9px; font: 300 12px Poppins, sans-serif; letter-spacing: .14em; color: var(--meta); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#ap button.on, #ap .ap-ctl [data-a="play"], #ap .ap-next { color: var(--ink); } #ap .ap-modes button.on { text-decoration: underline; text-underline-offset: 6px; }
+#ap .ap-ctl [data-a="prev"], #ap .ap-ctl [data-a="next"] { font-size: 22px; padding: 4px 14px; } #ap .ap-rev [data-a="fav"].on { color: #f2c6c0; }
+#ap .ap-rev { visibility: hidden; width: 100%; } #ap[data-mode="review"] .ap-rev { visibility: visible; }
+#ap .ap-note { flex: 1; min-width: 0; padding: 8px 10px; background: rgba(5,9,18,.45); border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 14px/1.3 Poppins, sans-serif; user-select: text; -webkit-user-select: text; }
+#ap .ap-next { letter-spacing: .2em; text-transform: uppercase; } #ap .ap-next[hidden] { display: none; }
+html.ap-present #ap { z-index: 90; background: #000; } html.ap-present #ap .ap-stage { left: 0; right: 0; top: 0; bottom: 0; } html.ap-present #ap .ap-ui, html.ap-present #ap .ap-cap { opacity: 0; pointer-events: none; }
+html.ap-present #chrome, html.ap-present #rail, html.ap-present #master, html.ap-present #master2, html.ap-present #dial-tip, html.ap-present #mark-tip, html.ap-present #readout { opacity: 0 !important; pointer-events: none !important; }
+html.red .gpanel { border-color: rgba(255,68,87,.3); background: rgba(8,2,3,.94); } html.red .gpanel > b, html.red .gpanel button.on, html.red .gpanel .gp-act [data-a="close"], html.red .pk-cap b, html.red .gpanel input, html.red #mk-bar button.on, html.red #mk-bar [data-a="done"], html.red #ap button.on, html.red #ap .ap-ctl [data-a="play"], html.red #ap .ap-next, html.red #ap .ap-cap, html.red #ap .ap-note { color: var(--red-ink); }
+html.red .gpanel button, html.red #mk-bar button, html.red #ap button, html.red .gp-say, html.red .pk-cap, html.red .ds-o em { color: rgba(255,68,87,.6); } html.red .pk.on .pk-im, html.red .gpanel .ds-o.on { outline-color: var(--red-ink); border-color: var(--red-ink); }
+html.red .mk-pin { border-color: var(--red-ink); color: var(--red-ink); } html.red .mk-pin.on { background: var(--red-ink); color: #060304; }
+/* photographs stay true colour even in Full red mode */
+/* ---- batch three (18 Nov): the About, the Demo Room, Objects, Photo Lab ---- */
+/* the tap-through About (js/about.js): a still, one line of words on it; the glitch is in the words, the move is the camera's — the picture is never altered */
+#about { position: fixed; inset: 0; z-index: 85; background: #05090f; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s linear .4s; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+html.abouting #about { opacity: 1; visibility: visible; transition: opacity .4s; }
+#about .ab-bg { position: absolute; inset: 0; } #about .ab-bg img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 46%; transition: transform .8s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+#about .ab-line { position: absolute; left: 22px; right: 22px; top: 58%; margin: 0; text-align: center; font: 400 clamp(20px, 6.4vw, 32px)/1.25 "Julius Sans One", Poppins, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.8), 0 0 3px rgba(0,0,0,.7); opacity: 0; transition: opacity .18s; }
+#about .ab-line.on { opacity: 1; transition: opacity .3s; } #about .ab-line.glitch { animation: abg .45s steps(1) 1; }
+@keyframes abg { 0% { clip-path: inset(0 0 62% 0); transform: translateX(-7px); text-shadow: 3px 0 0 rgba(10,189,240,.85), -3px 0 0 rgba(254,1,1,.75); } 22% { clip-path: inset(38% 0 20% 0); transform: translateX(6px); text-shadow: -2px 0 0 rgba(10,189,240,.85), 2px 0 0 rgba(254,1,1,.75); } 44% { clip-path: inset(70% 0 0 0); transform: translateX(-3px); } 66% { clip-path: inset(10% 0 45% 0); transform: translateX(2px); text-shadow: 1px 0 0 rgba(10,189,240,.85), -1px 0 0 rgba(254,1,1,.75); } 88%, 100% { clip-path: none; transform: none; } }
+#about .ab-n { position: absolute; left: 0; right: 0; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font-size: 10px; letter-spacing: .2em; color: rgba(232,228,220,.7); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
+#about .ab-ui { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; align-items: center; padding: 0 6px; border-radius: 24px; background: rgba(5,9,18,.5); white-space: nowrap; }
+#about button { padding: 12px 10px; font: 300 12px Poppins, sans-serif; letter-spacing: .14em; color: rgba(232,228,220,.86); text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+#about .ab-ui [data-a="back"], #about .ab-ui [data-a="skip"], #about .ab-edit [data-a="prevbg"], #about .ab-edit [data-a="nextbg"] { font-size: 22px; padding: 4px 14px; }
+#about .ab-edit { position: absolute; left: 12px; right: 12px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); padding: 12px 12px 8px; background: rgba(5,9,18,.92); border: 1px solid rgba(232,228,220,.18); } #about .ab-edit[hidden] { display: none; }
+#about textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; background: none; border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 15px/1.5 Poppins, sans-serif; resize: none; user-select: text; -webkit-user-select: text; }
+#about .ab-edit > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; } #about .ab-edit button { text-shadow: none; }
+#about .ab-bgn { max-width: 44%; font-size: 11px; letter-spacing: .08em; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #about .ab-say { margin: 2px 0 0; font-size: 11px; line-height: 1.4; color: var(--meta); text-align: center; }
+html.red #about .ab-line, html.red #about button, html.red #about .ab-n { color: var(--red-ink); }
+/* the Demo Room (js/demos.js): the same sheet of glass; a shelf of songs, then one song — its versions, its waveform, its notes */
+html.demoing #demos { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+.dm-shelf, .dm-list { flex: 1; min-height: 40px; overflow: auto; -webkit-overflow-scrolling: touch; } .dm-shelf[hidden], .dm-song[hidden], .dm-pin[hidden] { display: none; }
+.gpanel .dm-s { display: flex; width: 100%; align-items: baseline; gap: 10px; padding: 13px 2px; text-align: left; border-top: 1px solid rgba(232,228,220,.1); letter-spacing: .04em; }
+.dm-s i { flex: 0 0 24px; font-style: normal; text-align: center; color: var(--paper); } .dm-s b { flex: 1; min-width: 0; font-weight: 300; font-size: 14px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .dm-s em { font-style: normal; font-size: 10px; color: var(--meta); white-space: nowrap; }
+.dm-song { flex: 1; min-height: 0; display: flex; flex-direction: column; } .gpanel .dm-title { text-align: center; }
+.dm-status, .dm-vers, .dm-tr, .dm-tags { display: flex; flex-wrap: wrap; justify-content: center; } .gpanel .dm-status button, .gpanel .dm-vers button, .gpanel .dm-tr button, .gpanel .dm-tags button { padding: 8px 6px; letter-spacing: .1em; }
+.gpanel .dm-status button.on, .gpanel .dm-vers button.on { text-decoration: underline; text-underline-offset: 5px; } .gpanel .dm-vers button.b { color: var(--dim); } .gpanel .dm-tr [data-a="play"] { color: var(--ink); }
+.dm-wave { display: block; width: 100%; height: 72px; margin-top: 4px; touch-action: none; cursor: pointer; } .dm-time { margin: 4px 0 0; text-align: center; font-size: 11px; letter-spacing: .04em; color: var(--dim); font-variant-numeric: tabular-nums; }
+.dm-pin { padding-bottom: 4px; } .dm-p { display: flex; align-items: center; border-top: 1px solid rgba(232,228,220,.1); } .gpanel .dm-p [data-a="go"] { flex: 1; min-width: 0; text-align: left; padding: 7px 4px; } .gpanel .dm-p [data-a="tick"] { font-size: 16px; padding: 6px; color: var(--ink); }
+.dm-p b { display: block; font-weight: 400; font-size: 10px; letter-spacing: .12em; color: var(--ink); } .dm-p span { display: block; font-size: 13px; letter-spacing: .02em; color: var(--dim); } .dm-p span:empty { display: none; } .dm-p.done b, .dm-p.done span { opacity: .45; text-decoration: line-through; }
+#sp-act #sp-demos { margin-left: 6px; }
+/* Objects (js/objects.js), a room of its own: stars in the sky; one comes forward to be turned */
+#ob { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#ob .ob-sky { position: absolute; left: 14px; right: 54px; top: calc(var(--top, 8px) + 96px); bottom: 170px; } #ob .ob-sky[hidden], #ob .ob-one[hidden], #ob .ob-edit[hidden], #ob [hidden] { display: none; }
+#ob .ob-star { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; }
+#ob .ob-star i { font-style: normal; font-size: 18px; color: var(--ink); text-shadow: 0 0 12px rgba(232,228,220,.7); animation: obtw 3.4s ease-in-out infinite; } @keyframes obtw { 50% { opacity: .62; } } #ob.still .ob-star i { animation: none; }
+#ob .ob-star.on i { font-size: 24px; } #ob .ob-star.on span { color: var(--ink); }
+#ob .ob-star span { max-width: 130px; font-size: 10px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); text-align: center; }
+#ob .ob-say { position: absolute; left: 22px; right: 62px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); margin: 0; text-align: center; font-size: 11px; line-height: 1.45; letter-spacing: .04em; color: var(--meta); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+#ob .ob-one { position: absolute; left: 14px; right: 54px; top: calc(var(--top, 8px) + 92px); bottom: calc(118px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; }
+#ob .ob-c { display: block; width: 100%; flex: 1 1 auto; min-height: 120px; max-height: 50vh; touch-action: none; cursor: grab; }
+#ob .ob-t { margin-top: 10px; font-weight: 400; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink); text-align: center; } #ob .ob-meta { margin: 4px 0 0; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--meta); text-align: center; }
+#ob .ob-about { margin: 8px 0 0; max-width: 300px; font-size: 13px; line-height: 1.5; color: var(--dim); text-align: center; overflow: auto; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+#ob .ob-edit { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; } #ob .ob-edit textarea, #ob .ob-edit [data-k="title"] { grid-column: 1 / 3; }
+#ob input, #ob textarea { box-sizing: border-box; width: 100%; padding: 8px 10px; background: rgba(5,9,18,.55); border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 14px/1.35 Poppins, sans-serif; resize: none; user-select: text; -webkit-user-select: text; }
+#ob .ob-act { position: absolute; left: 14px; right: 54px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; }
+#ob button { font: 300 12px Poppins, sans-serif; letter-spacing: .14em; color: var(--meta); } #ob .ob-act button { padding: 11px 9px; } #ob .ob-act [data-a="close"], #ob .ob-act [data-a="add"] { color: var(--ink); }
+html.red #ob button, html.red #ob .ob-star span, html.red #ob .ob-t, html.red #ob .ob-meta, html.red #ob .ob-about, html.red #ob .ob-say, html.red #ob .ob-star i { color: var(--red-ink); text-shadow: none; }
+/* Photo Lab (js/photolab.js): the shelf, a level out from the Loupe. The reflection under each print is the room's; the print is as it is */
+#pl { position: absolute; left: 0; right: 0; top: 124px; bottom: calc(58px + env(safe-area-inset-bottom, 0px)); display: none; flex-direction: column; --pw: min(66vw, 300px); }
+html.shelving #pl { display: flex; } html.shelving #lp-view, html.shelving #lp-edge, html.shelving #lp-cap { visibility: hidden; }
+#r-loupe #lp-cap #lp-shelf { width: auto; padding: 0 10px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+#pl .pl-strip { flex: 0 0 auto; margin: 0 52px 0 12px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 3px 0; } #pl .pl-strip::-webkit-scrollbar { display: none; }
+#pl .pl-strip button { flex: 0 0 auto; padding: 0 0 3px; opacity: .45; border-bottom: 1px solid transparent; } #pl .pl-strip button.on { opacity: 1; border-color: var(--paper); } #pl .pl-strip img { display: block; height: 25px; width: auto; } #pl .pl-s img { display: block; height: 36px; width: auto; }
+#pl .pl-shelf { position: relative; flex: 0 0 auto; height: calc(var(--pw) * .5625 * 1.42 + 26px); overflow: hidden; touch-action: pan-y; cursor: grab; }
+#pl .pl-shelf::after { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--pw) * .5625 + 21px); bottom: 0; background: linear-gradient(rgba(150,160,176,.16), rgba(150,160,176,0) 80%); pointer-events: none; }
+#pl .pl-line { position: absolute; left: 0; right: 0; top: calc(var(--pw) * .5625 + 20px); height: 1px; background: linear-gradient(90deg, transparent, rgba(210,220,230,.45), transparent); pointer-events: none; z-index: 1; }
+#pl .pl-track { position: absolute; left: 0; top: 20px; display: flex; gap: 26px; transition: transform .55s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+#pl .pl-p { flex: 0 0 var(--pw); width: var(--pw); margin: 0; transform: scale(.84); transform-origin: 50% 39.6%; opacity: .62; transition: transform .4s, opacity .4s; } #pl .pl-p.c { transform: none; opacity: 1; }
+#pl .pl-im { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: 50% 100%; } #pl .pl-p.hid { opacity: .3; }
+#pl .pl-rf { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: 50% 100%; margin-top: 1px; transform: scaleY(-1); opacity: .26; -webkit-mask-image: linear-gradient(to top, #000, transparent 46%); mask-image: linear-gradient(to top, #000, transparent 46%); pointer-events: none; }
+#pl .pl-name { margin: 2px 52px 0 12px; text-align: center; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+#pl .pl-tools, #pl .pl-sa { display: flex; justify-content: center; flex-wrap: wrap; margin-right: 40px; } #pl button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); } #pl .pl-tools button, #pl .pl-sa button, #pl .pl-say button { padding: 10px 7px; }
+#pl button.on, #pl .pl-tools [data-a="open"] { color: var(--ink); } #pl .pl-tools [data-a="fav"].on { color: #f2c6c0; } #pl button[disabled] { opacity: .35; } #pl .pl-sa [data-a="sl"], #pl .pl-sa [data-a="sr"] { font-size: 18px; padding: 4px 9px; }
+#pl .pl-say { margin: 0 52px 0 12px; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--meta); }
+#pl .pl-seq { margin: auto 0 0; } #pl .pl-row { display: flex; align-items: center; gap: 6px; min-height: 42px; margin: 0 52px 0 12px; overflow-x: auto; scrollbar-width: none; } #pl .pl-row::-webkit-scrollbar { display: none; }
+#pl .pl-row span { font-size: 11px; letter-spacing: .06em; color: var(--meta); } #pl .pl-s { flex: 0 0 auto; padding: 0; opacity: .7; outline: 1px solid transparent; outline-offset: 2px; } #pl .pl-s.on { opacity: 1; outline-color: var(--paper); }
+html.red #pl button, html.red #pl .pl-name, html.red #pl .pl-say, html.red #pl .pl-row span { color: var(--red-ink); }
+/* photo lab, about, objects: never tinted (hard rule; see base.css) */
+#places { max-height: calc(100vh - var(--top, 8px) - 66px); overflow-y: auto; scrollbar-width: none; }
+/* ---- batch four (18 Nov): the Shot Planner, Knowledge Keeper, the map of the app, Tune by tier ---- */
+html.planning #plan { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+.pn-body { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; } .pn-places { display: flex; flex-wrap: wrap; justify-content: center; } .gpanel .pn-places button.on { text-decoration: underline; text-underline-offset: 5px; }
+.pn-new { display: grid; gap: 2px; padding-bottom: 6px; } .pn-new[hidden] { display: none; } .pn-new span { display: flex; justify-content: center; }
+.pn-date { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 2px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); } .gpanel .pn-date input { width: auto; text-align: center; color-scheme: dark; }
+.pn-arc { display: block; width: 100%; height: 104px; margin: 8px 0 2px; }
+.pn-times p { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; padding: 6px 0; border-top: 1px solid rgba(232,228,220,.08); } .pn-times i { flex: 0 0 auto; font-style: normal; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); } .pn-times b { font-weight: 300; font-size: 13px; letter-spacing: .02em; color: var(--ink); text-align: right; }
+.pn-hours { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0; border-top: 1px solid rgba(232,228,220,.08); font-size: 11px; letter-spacing: .02em; color: var(--dim); } .pn-hours b { font-weight: 400; color: var(--ink); }
+.pn-wx { margin: 0; padding: 8px 0; border-top: 1px solid rgba(232,228,220,.08); font-size: 12px; line-height: 1.4; color: var(--dim); }
+.gpanel textarea { display: block; width: 100%; box-sizing: border-box; padding: 8px 10px; background: rgba(232,228,220,.05); border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 14px/1.4 Poppins, sans-serif; resize: none; }
+.pn-saved i { display: block; margin-top: 12px; font-style: normal; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); } .pn-p { display: flex; align-items: center; border-top: 1px solid rgba(232,228,220,.08); } .gpanel .pn-p [data-a="load"] { flex: 1; min-width: 0; text-align: left; padding: 8px 2px; }
+.pn-p b { display: block; font-weight: 400; font-size: 12px; color: var(--ink); } .pn-p span { display: block; font-size: 12px; letter-spacing: .02em; color: var(--dim); } .pn-p span:empty { display: none; }
+/* PLAN sits under the room's list of times, as its last line (the line at the top of the room takes taps right across) */
+#gh-plan { position: absolute; left: 16px; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); padding: 10px 14px 10px 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); } #gh-plan b { font-weight: 300; margin-left: 8px; letter-spacing: .08em; text-transform: none; color: var(--dim); } html.red #gh-plan, html.red #gh-plan b { color: var(--red-ink); }
+/* Knowledge Keeper (js/welcome.js): his words over the sky, a tap at a time; the map steps back while it speaks */
+#kk { position: fixed; inset: 0; z-index: 86; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 30px 60px; box-sizing: border-box; text-align: center; background: rgba(4,7,11,.42); opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s linear .6s; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+html.welcoming #kk { opacity: 1; visibility: visible; transition: opacity .6s; } html.welcoming #title, html.welcoming #poem, html.welcoming #chrome, html.welcoming #rail, html.welcoming #master, html.welcoming #master2 { opacity: 0 !important; pointer-events: none !important; }
+#kk p { margin: 0; } #kk .kk-kind { min-height: 16px; font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--meta); } #kk .kk-sub { min-height: 20px; margin-top: 12px; max-width: 300px; font-size: 14px; line-height: 1.5; letter-spacing: .03em; color: var(--dim); text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+#kk .kk-line { margin-top: 10px; font: 400 clamp(21px, 6.2vw, 32px)/1.3 "Julius Sans One", Poppins, sans-serif; letter-spacing: .12em; color: var(--ink); text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+#kk .kk-kind, #kk .kk-line, #kk .kk-sub { opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; } #kk.in .kk-kind, #kk.in .kk-line, #kk.in .kk-sub { opacity: 1; transform: none; transition: opacity .6s, transform .8s cubic-bezier(.2,.7,.2,1); }
+#kk.work .kk-line { font-size: clamp(18px, 5.2vw, 26px); text-transform: uppercase; letter-spacing: .2em; }
+#kk .kk-ui { position: absolute; left: 0; right: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; } #kk button { padding: 12px 9px; font: 300 12px Poppins, sans-serif; letter-spacing: .14em; color: var(--meta); } #kk .kk-ui [data-a="skip"] { color: var(--ink); }
+#kk .kk-edit { position: absolute; left: 12px; right: 12px; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); padding: 12px; background: rgba(5,9,18,.94); border: 1px solid rgba(232,228,220,.18); text-align: left; } #kk .kk-edit[hidden] { display: none; }
+#kk label { display: block; margin-bottom: 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--meta); } #kk textarea { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px; background: rgba(232,228,220,.05); border: 1px solid rgba(232,228,220,.2); border-radius: 0; color: var(--ink); font: 300 14px/1.45 Poppins, sans-serif; resize: none; text-transform: none; letter-spacing: .02em; user-select: text; -webkit-user-select: text; }
+html.red #kk .kk-line, html.red #kk button, html.red #kk .kk-sub, html.red #kk .kk-kind { color: var(--red-ink); }
+/* the map of the app (js/navmap.js): features as stars, in clusters by purpose; never archive content */
+#nm { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; padding: calc(var(--top, 8px) + 62px) 0 calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(4,7,11,.975); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; -webkit-tap-highlight-color: transparent; }
+html.mapping #nm { opacity: 1; visibility: visible; transition: opacity .35s; }
+#nm > b { text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); } #nm .nm-say { margin: 6px 20px 0; min-height: 15px; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--meta); }
+#nm .nm-field { position: relative; flex: 1; min-height: 0; margin: 14px 50px 8px 22px; } #nm .nm-field[hidden], #nm .nm-list[hidden] { display: none; }
+#nm .nm-trail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } #nm .nm-trail polyline { stroke: rgba(232,228,220,.3); stroke-width: 1; stroke-dasharray: 2 5; stroke-linecap: round; }
+#nm button { font: 300 12px Poppins, sans-serif; letter-spacing: .14em; color: var(--meta); }
+#nm .nm-n { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 6px; }
+#nm .nm-n i { font-style: normal; font-size: 12px; line-height: 1; color: rgba(232,228,220,.5); transition: color .3s, font-size .3s; } #nm .nm-n span { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: var(--meta); white-space: nowrap; transition: opacity .4s, color .3s; }
+#nm .nm-n.been i { color: rgba(232,228,220,.86); } #nm .nm-n.home i { font-size: 15px; } #nm .nm-n.here i { color: var(--ink); font-size: 21px; text-shadow: 0 0 14px rgba(232,228,220,.95); } #nm .nm-n.here span, #nm .nm-n.lit span { color: var(--ink); } #nm .nm-n.lit span { box-shadow: 0 1px 0 currentColor; }
+#nm .nm-n.wait i { animation: nmp 1.8s ease-in-out infinite; } @keyframes nmp { 50% { transform: scale(1.55); opacity: .55; } }
+#nm .nm-cl { position: absolute; transform: translate(-50%, -50%); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: rgba(232,228,220,.36); pointer-events: none; white-space: nowrap; } #nm .nm-cl.none { color: rgba(232,228,220,.2); }
+#nm.teach .nm-n span { opacity: 0; } #nm.teach .nm-n.lit span, #nm.teach .nm-n.here span { opacity: 1; }
+#nm .nm-list { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; padding: 0 54px 0 24px; } #nm .nm-list h3 { margin: 18px 0 2px; font-weight: 400; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--meta); }
+#nm .nm-list button { display: block; width: 100%; padding: 12px 0; text-align: left; font-size: 14px; letter-spacing: .08em; color: var(--dim); border-bottom: 1px solid rgba(232,228,220,.08); } #nm .nm-list button.here { color: var(--ink); } #nm .nm-list p { margin: 6px 0; font-size: 12px; color: var(--meta); }
+#nm .nm-act { display: flex; justify-content: center; margin-right: 30px; } #nm .nm-act button { padding: 11px 10px; } #nm .nm-act [data-a="close"] { color: var(--ink); } #nm button[disabled] { opacity: .35; }
+html.red #nm .nm-act [data-a="close"], html.red #nm > b, html.red #nm button, html.red #nm .nm-n span, html.red #nm .nm-n i, html.red #nm .nm-cl, html.red #nm .nm-say { color: var(--red-ink); } html.red #nm .nm-trail polyline { stroke: rgba(255,68,87,.4); }
+/* ---- Messages (js/messages.js; Gill, 18 Nov): threads, hold for more — react, reply, edit, undo send, pass it on ---- */
+#msg { position: fixed; inset: 0; z-index: 62; display: flex; flex-direction: column; padding: calc(var(--top, 8px) + 54px) 0 calc(6px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(3,5,9,.99); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; -webkit-tap-highlight-color: transparent; }
+html.messaging #msg { opacity: 1; visibility: visible; transition: opacity .35s; } html.messaging #mark-tip { opacity: 0; }
+#msg .mg-list, #msg .mg-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; } #msg .mg-list[hidden], #msg .mg-thread[hidden], #msg [hidden] { display: none; }
+#msg b.jul { font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); } #msg .mg-list > b { text-align: center; padding-left: .3em; } #msg .mg-say { margin: 6px 24px 8px; text-align: center; font-size: 11px; line-height: 1.4; letter-spacing: .05em; color: var(--meta); }
+#msg button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); padding: 8px 8px; } #msg button.on { color: var(--ink); } #msg button[disabled] { opacity: .35; }
+#msg input, #msg textarea { box-sizing: border-box; padding: 9px 4px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.22); border-radius: 0; color: var(--ink); font: 300 15px/1.35 Poppins, sans-serif; outline: none; resize: none; }
+#msg .mg-find { margin: 0 20px; } #msg .mg-threads { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; margin: 6px 14px 0; } #msg .mg-none, #msg .mg-line { margin: 14px 0; text-align: center; font-size: 11px; letter-spacing: .08em; color: var(--meta); }
+#msg .mg-t { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; width: 100%; padding: 12px 6px; text-align: left; border-bottom: 1px solid rgba(232,228,220,.08); letter-spacing: .04em; } #msg .mg-t b { font-weight: 300; font-size: 15px; color: var(--ink); } #msg .mg-t span { grid-column: 1; font-size: 12px; color: var(--meta); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #msg .mg-t em { grid-row: 1; grid-column: 2; font-style: normal; font-size: 10px; color: var(--meta); }
+#msg .mg-new, #msg .mg-comp { display: flex; align-items: flex-end; gap: 6px; margin: 6px 16px 0; } #msg .mg-new input, #msg .mg-comp textarea { flex: 1; min-width: 0; } #msg .mg-act { display: flex; justify-content: center; }
+#msg .mg-head { display: flex; align-items: baseline; gap: 8px; margin: 0 12px 4px; } #msg .mg-head button { font-size: 22px; padding: 0 12px 2px 6px; color: var(--ink); } #msg .mg-head span { font-size: 11px; color: var(--meta); letter-spacing: .05em; }
+#msg .mg-log { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 9px; padding: 8px 14px 14px; outline: none; }
+#msg .mg-b { position: relative; align-self: flex-start; max-width: 78%; padding: 8px 12px 6px; border: 1px solid rgba(232,228,220,.16); border-radius: 16px 16px 16px 4px; background: rgba(232,228,220,.05); -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; transition: box-shadow .3s; } #msg .mg-b.me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: rgba(232,228,220,.12); border-color: rgba(232,228,220,.22); }
+#msg .mg-b.sel, #msg .mg-b.flash { box-shadow: 0 0 0 1px var(--paper); } #msg .mg-b.pass { border-style: dashed; } #msg .mg-x { display: block; font-size: 15px; line-height: 1.35; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+#msg .mg-b em { display: block; margin-top: 3px; font-style: normal; font-size: 9.5px; letter-spacing: .06em; color: var(--meta); } #msg .mg-b small { display: block; font-size: 10.5px; line-height: 1.4; letter-spacing: .04em; color: var(--meta); } #msg .mg-note { margin-top: 4px; font-style: italic; } #msg .mg-state { margin-top: 4px; color: var(--dim); } #msg .mg-hist { margin-top: 4px; }
+#msg .mg-ed { padding: 0; font-size: 9.5px; letter-spacing: .06em; text-decoration: underline; text-underline-offset: 3px; } #msg .mg-q { display: block; width: 100%; margin: 0 0 5px; padding: 0 0 0 8px; border-left: 1px solid rgba(232,228,220,.4); text-align: left; font-size: 11.5px; letter-spacing: .02em; line-height: 1.35; color: var(--dim); }
+#msg .mg-r { position: absolute; top: -11px; right: 6px; display: flex; gap: 2px; font-style: normal; } #msg .mg-b.me .mg-r { right: auto; left: 6px; } #msg .mg-r u { text-decoration: none; font-size: 15px; padding: 1px 5px; border-radius: 11px; background: #0b111a; border: 1px solid rgba(232,228,220,.2); }
+#msg .mg-more, #msg .mg-pass { margin: 0 10px; padding-top: 4px; border-top: 1px solid rgba(232,228,220,.12); } #msg .mg-qr, #msg .mg-ops, #msg .mg-pass { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; } #msg .mg-qr button { font-size: 21px; padding: 4px 9px; letter-spacing: 0; } #msg .mg-any { width: 46px; text-align: center; padding: 4px; }
+#msg .mg-ops button small { display: block; font-size: 9px; letter-spacing: .05em; color: var(--meta); } #msg .mg-pass span, #msg .mg-as span { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--meta); margin-right: 4px; } #msg .mg-pass em { font-style: normal; font-size: 11px; color: var(--meta); } #msg .mg-pn { flex-basis: 100%; margin: 2px 12px; font-size: 13px; } #msg .mg-pass button.on, #msg .mg-as button.on { text-decoration: underline; text-underline-offset: 5px; }
+#msg .mg-re { display: flex; align-items: center; justify-content: space-between; margin: 4px 18px 0; padding-left: 8px; border-left: 1px solid rgba(232,228,220,.4); font-size: 11.5px; color: var(--dim); } #msg .mg-as { display: flex; align-items: center; justify-content: center; margin-top: 2px; } #msg .mg-as em { font-style: normal; font-size: 10px; letter-spacing: .05em; color: var(--meta); margin-left: 8px; }
+#msg .mg-re[hidden], #msg .mg-pass[hidden], #msg .mg-more[hidden], #msg .mg-thread[hidden], #msg .mg-list[hidden] { display: none; }
+html.red #msg b.jul, html.red #msg button.on, html.red #msg .mg-x, html.red #msg input, html.red #msg textarea, html.red #msg .mg-t b { color: var(--red-ink); } html.red #msg button, html.red #msg .mg-say, html.red #msg .mg-t span, html.red #msg .mg-b em, html.red #msg .mg-b small, html.red #msg .mg-q, html.red #msg .mg-none, html.red #msg .mg-line, html.red #msg .mg-re { color: rgba(255,68,87,.62); } html.red #msg .mg-b { border-color: rgba(255,68,87,.25); background: rgba(255,68,87,.05); } html.red #msg .mg-b.me { background: rgba(255,68,87,.12); } html.red #msg .mg-b.sel { box-shadow: 0 0 0 1px var(--red-ink); }
+/* ---- Mark II, the dot's own dial (js/mark2.js; app map v2; Gill, 18 Nov: "expand out of the dot… only be a dial not a full screen") ---- */
+#mk2 { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 71; pointer-events: none; -webkit-user-select: none; user-select: none; }
+#mk2 .m2-in { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: scale(.04); opacity: 0; visibility: hidden; transition: transform .28s cubic-bezier(.5,0,.8,.4), opacity .28s, visibility 0s .28s; }
+html.mark2 #mk2 .m2-in { transform: none; opacity: 1; visibility: visible; transition: transform .5s cubic-bezier(.2,.85,.25,1), opacity .25s; }
+#mk2 .m2-hit { position: absolute; left: -265px; top: -265px; width: 530px; height: 530px; border-radius: 50%; clip-path: polygon(50% 50%, -100% -272%, -100% 372%); background: radial-gradient(circle, rgba(5,8,16,.9) 0, rgba(5,8,16,.86) 236px, rgba(5,8,16,.6) 264px); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); touch-action: none; }   /* the dial's own body: a quarter plate facing in from the moon, nothing more */
+#mk2.left .m2-hit { clip-path: polygon(50% 50%, 200% -272%, 200% 372%); } #mk2.left .m2-n { transform: translate(11px, -50%); }
+html.mark2 #mk2 .m2-hit { pointer-events: auto; }
+#mk2 .m2-hit, #mk2 .m2-n, #mk2 .m2-p, #mk2 .m2-o, #mk2 .m2-s { transition: opacity .3s; } #mk2.turning .m2-hit { opacity: 0; } #mk2.turning .m2-n, #mk2.turning .m2-p, #mk2.turning .m2-o, #mk2.turning .m2-s { opacity: .18; }   /* a dial steps back from what it is changing (Gill, 18 Nov) */
+#mk2 svg { position: absolute; left: -300px; top: -300px; width: 600px; height: 600px; overflow: visible; pointer-events: none; }
+#mk2 .m2-o, #mk2 .m2-t, #mk2 .m2-s { fill: none; stroke: rgba(232,228,220,.22); stroke-width: 1; } #mk2 .m2-t { stroke-width: 3; stroke-linecap: round; }
+#mk2 .m2-v { fill: none; stroke: rgba(232,228,220,.9); stroke-width: 3; stroke-linecap: round; } #mk2 .m2-k { fill: #e8e4dc; filter: drop-shadow(0 0 5px rgba(232,228,220,.7)); }
+#mk2 .m2-p { fill: rgba(232,228,220,.6); } #mk2 .m2-p.here { fill: #e8e4dc; } #mk2 .m2-p.on { fill: #e8e4dc; r: 7px; filter: drop-shadow(0 0 6px rgba(232,228,220,.8)); }
+#mk2 .m2-n { position: absolute; transform: translate(calc(-100% - 11px), -50%); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,228,220,.7); white-space: nowrap; pointer-events: none; text-shadow: 0 0 8px #03050b, 0 0 3px #03050b; }
+#mk2 .m2-n.here { color: #e8e4dc; } #mk2 .m2-n.on { color: var(--ink); }
+#mk2 .m2-lab { position: absolute; transform: translate(-50%,-50%); display: flex; flex-direction: column; align-items: center; gap: 3px; pointer-events: none; text-shadow: 0 0 8px #03050b; }
+#mk2 .m2-l { font-weight: 400; font-size: 8px; letter-spacing: .24em; text-transform: uppercase; color: rgba(232,228,220,.6); } #mk2 .m2-r { font-style: normal; font-size: 13px; letter-spacing: .06em; color: #e8e4dc; font-variant-numeric: tabular-nums; }
+html.red #mk2 .m2-hit { background: radial-gradient(circle, rgba(22,3,5,.92) 0, rgba(22,3,5,.88) 236px, rgba(22,3,5,.62) 264px); } html.mark2 #mark-tip { opacity: 0; }
+#mk2 .m2-n.m2-b { transform: translate(-50%, 9px); }
+html.red #mk2 .m2-o, html.red #mk2 .m2-t, html.red #mk2 .m2-s { stroke: rgba(255,68,87,.3); } html.red #mk2 .m2-v { stroke: #FF4457; } html.red #mk2 .m2-k { fill: #FF4457; filter: drop-shadow(0 0 5px rgba(255,68,87,.8)); }
+html.red #mk2 .m2-p { fill: rgba(255,68,87,.65); } html.red #mk2 .m2-p.here, html.red #mk2 .m2-p.on { fill: #FF4457; } html.red #mk2 .m2-n, html.red #mk2 .m2-l { color: rgba(255,68,87,.7); text-shadow: 0 0 8px #140204; } html.red #mk2 .m2-n.here, html.red #mk2 .m2-n.on, html.red #mk2 .m2-r { color: #FF4457; }
+/* ---- F3 (js/f3.js): the star lights only while this app is sending; the log says when, what, where ---- */
+#f3 { position: fixed; z-index: 63; width: 18px; height: 18px; margin: -11px 0 0 -16px; opacity: 0; transform: scale(.4); transition: opacity .18s, transform .18s; pointer-events: none; } #f3 svg { display: block; width: 100%; height: 100%; }
+#f3 .f3-d, #f3 .f3-tip { fill: #f4f1ea; } #f3 stop { stop-color: #f4f1ea; } #f3.on { opacity: 1; transform: none; } html.red #f3 .f3-d, html.red #f3 .f3-tip { fill: #FF4457; } html.red #f3 stop { stop-color: #FF4457; }   /* the F3 icon: a dotted arc from the water line to a bright star */
+#f3log { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; gap: 8px; padding: calc(var(--top, 8px) + 64px) 22px calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(3,5,11,.93); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; color: #e8e4dc; }
+html.f3ing #f3log { opacity: 1; visibility: visible; transition: opacity .3s; } html.f3ing #mark-tip { opacity: 0; }
+#f3log > b { font-weight: 400; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; } #f3log .f3-n { font-size: 9px; letter-spacing: .2em; text-transform: uppercase; opacity: .55; }
+#f3log .f3-list { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; } #f3log .f3-none { margin: 28px 0; font: 300 16px/1.4 Poppins, sans-serif; opacity: .8; }
+#f3log .f3-e { display: grid; grid-template-columns: 74px 1fr; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid rgba(232,228,220,.1); font: 300 13px/1.35 Poppins, sans-serif; } #f3log .f3-e i { grid-row: span 3; font-style: normal; font-size: 11px; opacity: .6; font-variant-numeric: tabular-nums; } #f3log .f3-e span { overflow-wrap: anywhere; } #f3log .f3-e b { font-weight: 400; overflow-wrap: anywhere; } #f3log .f3-e em { font-style: normal; font-size: 11px; opacity: .6; }
+#f3log button { align-self: flex-start; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(232,228,220,.25); border-radius: 22px; background: none; color: inherit; font: 300 13px Poppins, sans-serif; } #f3log .f3-block b { font-weight: 400; margin-left: 8px; } #f3log .f3-x { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+#f3log .f3-foot { font: 300 11px/1.45 Poppins, sans-serif; opacity: .55; } html.red #f3log { background: rgba(20,2,4,.94); color: #FF4457; } html.red #f3log button, html.red #f3log .f3-e { border-color: rgba(255,68,87,.25); }
+/* ---- a dial steps back from what it is changing (Gill, 18 Nov 20:30): while the camera dial is held and turning, its plate clears ---- */
+#master-panel, #cam-panel { transition: background-color .25s, box-shadow .25s; } #master-panel.cd-held, #cam-panel.cd-held { background-color: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; box-shadow: none !important; }
+/* ---- make and edit constellations (js/conedit.js): handles over the sky's own drawing, and a small sheet ---- */
+#coned { position: fixed; inset: 0; z-index: 69; pointer-events: none; touch-action: none; } html.coneditng #coned { pointer-events: auto; } #coned canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+#coned .ce-sheet { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: none; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid rgba(232,228,220,.18); border-radius: 18px; background: rgba(5,8,16,.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #e8e4dc; }
+html.coneditng #coned .ce-sheet { display: flex; } html.coneditng #mark-tip { bottom: 200px; }
+#coned .ce-row { display: flex; align-items: center; gap: 10px; } #coned .ce-name { flex: 1; min-width: 0; padding: 8px 2px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.28); border-radius: 0; color: inherit; font: 300 16px Poppins, sans-serif; outline: none; }
+#coned button { min-height: 40px; padding: 6px 12px; border: 1px solid rgba(232,228,220,.22); border-radius: 20px; background: none; color: inherit; font: 300 12px Poppins, sans-serif; } #coned .ce-done { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+#coned .ce-opens { display: none; } #coned .custom .ce-opens { display: flex; } #coned .ce-opens span { font-size: 9px; letter-spacing: .22em; text-transform: uppercase; opacity: .6; } #coned select { flex: 1; min-height: 38px; padding: 4px 8px; border: 1px solid rgba(232,228,220,.22); border-radius: 12px; background: rgba(5,8,16,.6); color: inherit; font: 300 14px Poppins, sans-serif; }
+#coned .ce-join.on { background: rgba(232,228,220,.16); border-color: rgba(232,228,220,.5); } html.red #coned .ce-join.on { background: rgba(255,68,87,.16); } #coned .ce-del { display: none; } #coned .custom .ce-del { display: inline-block; } #coned .custom .ce-reset { display: none; } #coned .ce-hint { font: 300 11px/1.4 Poppins, sans-serif; opacity: .55; }
+html.red #coned .ce-sheet { background: rgba(22,3,5,.9); color: #FF4457; border-color: rgba(255,68,87,.3); } html.red #coned button, html.red #coned select { border-color: rgba(255,68,87,.3); color: #FF4457; }
+/* ---- the Moon dial (js/moon.js; briefs/MOON-DIAL.md): a floating moon, a ring of shortcuts, a dot at rest ---- */
+#moon { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 66; transition: left .5s cubic-bezier(.2,.85,.25,1), top .5s cubic-bezier(.2,.85,.25,1); -webkit-user-select: none; user-select: none; } #moon[hidden], #moon.gone { display: none; } #moon.drag { transition: none; }
+#moon .mn-m { position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; padding: 0; border: 0; background: none; touch-action: none; cursor: grab; } #moon .mn-m { transform: scale(var(--mn-s, 1)); transform-origin: 50% 50%; } #moon.locked .mn-m { cursor: pointer; }   /* ii 3 · its settings: size (44 → 66 → 88 pt), how much the dot shows at rest */
+#moon .mn-m i { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 34% 30%, rgba(200,196,188,.55) 0 9%, transparent 10%), radial-gradient(circle at 64% 58%, rgba(196,192,184,.5) 0 13%, transparent 14%), radial-gradient(circle at 42% 72%, rgba(204,200,192,.45) 0 7%, transparent 8%), radial-gradient(circle at 38% 34%, #f2efe8, #d9d5cc 70%, #bdb9b0); box-shadow: 0 0 14px rgba(232,228,220,.45), 0 0 2px rgba(232,228,220,.8); transition: width .45s, height .45s, margin .45s, opacity .45s, box-shadow .45s; }
+#moon .mn-m i::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; background: #05080f; transform: translateX(110%); transition: transform .65s ease-in-out; }
+#moon.wane .mn-m i::after { transform: translateX(34%); }   /* waning to a crescent on its way out */
+#moon.dot .mn-m i { width: 8px; height: 8px; margin: -4px 0 0 -4px; opacity: var(--mn-rest, .7); box-shadow: 0 0 6px rgba(232,228,220,.4); } #moon.dot .mn-m i::after { display: none; }
+#moon.dot:not(.left) .mn-m i { margin-left: 12px; } #moon.dot.left .mn-m i { margin-left: -20px; }   /* the dot rests at the very edge */
+#moon.insky .mn-m i { width: 46px; height: 46px; margin: -23px 0 0 -23px; } #moon.insky.dot .mn-m i { opacity: 0; } #moon.insky.dot:not(.left) .mn-m i { margin-left: -23px; }   /* at home in the sky: at rest the sky's own crescent shows; awake, this full moon takes its place */
+#moon.found .mn-m i { box-shadow: 0 0 30px rgba(232,228,220,.8), 0 0 2px #fff; }
+html.red #moon .mn-m i { background: radial-gradient(circle at 34% 30%, rgba(90,14,24,.6) 0 9%, transparent 10%), radial-gradient(circle at 64% 58%, rgba(86,12,22,.55) 0 13%, transparent 14%), radial-gradient(circle at 38% 34%, #b02a3a, #8a1e2c 70%, #5e121c); box-shadow: 0 0 14px rgba(255,68,87,.35); } html.red #moon .mn-m i::after { background: #140204; }
+#moon .mn-ring { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* the same actions as a plain list, for VoiceOver and Switch Control; the orbit is what is seen */
+#moon.free.dot .mn-m i { margin-left: -4px !important; } #moon.lift .mn-m i { width: 46px; height: 46px; margin: -23px 0 0 -23px; box-shadow: 0 0 26px rgba(232,228,220,.6); } #moon.lift .mn-m i::after { transform: translateX(110%); } #moon.lift .mn-m i { opacity: 1 !important; }
+#moon.open .mn-m i { opacity: 0; transition: opacity .2s; }   /* while the orbit is out, the moon is at its middle */
+#moonhold { position: fixed; z-index: 2; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; touch-action: none; } #moonhold[hidden] { display: none; }
+/* ---- the Moon dial opened out (js/moonorbit.js): rings of choices, a figure through what is on, sliders ---- */
+#mo { position: fixed; inset: 0; z-index: 70; pointer-events: none; } #mo canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+#mo .mo-hit { position: absolute; border-radius: 50%; pointer-events: none; touch-action: none; } html.mooning #mo .mo-hit { pointer-events: auto; } html.mooning #mark-tip { opacity: 0; }
+/* ---- Ask (js/ask.js; a spoke in the Mark's fan): search the app ---- */
+#ask { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; padding: calc(var(--top, 8px) + 64px) 22px calc(10px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(3,5,11,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; }
+html.asking #ask { opacity: 1; visibility: visible; transition: opacity .3s; } html.asking #mark-tip { opacity: 0; }
+#ask > b { font-weight: 400; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: rgba(232,228,220,.6); }
+#ask input { margin-top: 10px; box-sizing: border-box; width: 100%; padding: 10px 2px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.28); border-radius: 0; color: #e8e4dc; font: 300 18px/1.3 Poppins, sans-serif; outline: none; -webkit-appearance: none; appearance: none; }
+#ask .ak-list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 8px; -webkit-overflow-scrolling: touch; }
+#ask .ak-list button { display: flex; width: 100%; min-height: 46px; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.08); color: #e8e4dc; font: 300 15px/1.3 Poppins, sans-serif; text-align: left; }
+#ask .ak-list i { font-style: normal; font-size: 9px; letter-spacing: .22em; text-transform: uppercase; color: rgba(232,228,220,.45); white-space: nowrap; }
+#ask .ak-foot { padding-top: 8px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: rgba(232,228,220,.4); }
+.row.ak-here { box-shadow: inset 2px 0 0 #e8e4dc; } html.red .row.ak-here { box-shadow: inset 2px 0 0 #FF4457; }
+html.red #ask { background: rgba(20,2,4,.92); } html.red #ask > b, html.red #ask .ak-list i, html.red #ask .ak-foot { color: rgba(255,68,87,.6); } html.red #ask input, html.red #ask .ak-list button { color: #FF4457; border-color: rgba(255,68,87,.2); }
+/* ---- Friends (js/friends.js; Gill, 18 Nov): a circle an activity, a person a star ---- */
+#fr { position: fixed; inset: 0; z-index: 62; display: flex; flex-direction: column; padding: calc(var(--top, 8px) + 56px) 0 calc(8px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(3,5,9,.985); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; overflow-y: auto; -webkit-tap-highlight-color: transparent; }
+html.befriending #fr { opacity: 1; visibility: visible; transition: opacity .35s; } html.befriending #mark-tip { opacity: 0; } #fr [hidden] { display: none !important; }
+#fr > b { text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); padding-left: .3em; } #fr .fr-say { margin: 6px 22px 0; min-height: 16px; text-align: center; font-size: 11px; line-height: 1.4; letter-spacing: .05em; color: var(--meta); }
+#fr .fr-nudge { margin: 6px 18px 0; text-align: center; font-size: 12px; letter-spacing: .04em; color: var(--ink); } #fr button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); padding: 8px 8px; } #fr button.on { color: var(--ink); }
+#fr .fr-acts { flex: none; display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 6px 0 0; padding: 0 12px; scrollbar-width: none; } #fr .fr-acts::-webkit-scrollbar { display: none; } #fr .fr-acts button { white-space: nowrap; padding: 8px 9px; } #fr .fr-acts button.on { text-decoration: underline; text-underline-offset: 5px; } #fr .fr-acts em, #fr .fr-groups em { font-style: normal; font-size: 10px; margin-left: 5px; color: var(--dim); }
+#fr .fr-field { position: relative; flex: 1 0 320px; min-height: 320px; max-height: 430px; margin: 4px 18px 0; } #fr .fr-hub, #fr .fr-p { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; } #fr .fr-hub { left: 50%; top: 50%; pointer-events: none; } #fr .fr-hub i { font-style: normal; font-size: 22px; color: #fff; text-shadow: 0 0 16px rgba(232,228,220,.9); } #fr .fr-hub span { font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: var(--dim); white-space: nowrap; }
+#fr .fr-p { padding: 6px 5px; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; transition: left .6s ease, top .6s ease; } #fr .fr-p i { font-style: normal; font-size: 13px; line-height: 1; color: #fff; opacity: var(--b, .3); text-shadow: 0 0 calc(var(--b, .3) * 14px) rgba(232,228,220, var(--b, .3)); transition: opacity .5s, font-size .3s; } #fr .fr-p span { font-size: 10px; letter-spacing: .08em; color: var(--meta); white-space: nowrap; }
+#fr .fr-p.today i { font-size: 18px; opacity: 1; } #fr .fr-p.today span, #fr .fr-p.sel span { color: var(--ink); } #fr .fr-p.sel span { box-shadow: 0 1px 0 currentColor; }
+#fr .fr-more, #fr .fr-act, #fr .fr-groups, #fr .fr-new, #fr .fr-card div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; } #fr .fr-more { margin: 0 12px; border-top: 1px solid rgba(232,228,220,.1); } #fr .fr-more span { font-size: 12px; letter-spacing: .1em; color: var(--ink); margin-right: 4px; } #fr .fr-groups span { font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--meta); margin-right: 4px; }
+#fr input, #fr textarea { box-sizing: border-box; padding: 8px 4px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.22); border-radius: 0; color: var(--ink); font: 300 14px/1.35 Poppins, sans-serif; outline: none; resize: none; } #fr .fr-new { margin: 2px 22px 0; gap: 0 8px; } #fr .fr-new input { flex: 1 1 130px; min-width: 0; text-align: center; }
+#fr .fr-card { margin: 4px 22px 0; text-align: center; } #fr .fr-card textarea { width: 100%; border: 1px solid rgba(232,228,220,.2); padding: 9px 11px; } #fr .fr-card em { display: block; font-style: normal; font-size: 10px; letter-spacing: .05em; color: var(--meta); }
+html.red #fr > b, html.red #fr button.on, html.red #fr .fr-nudge, html.red #fr .fr-more span, html.red #fr .fr-p.today span, html.red #fr .fr-p.sel span, html.red #fr input, html.red #fr textarea { color: var(--red-ink); } html.red #fr button, html.red #fr .fr-say, html.red #fr .fr-p span, html.red #fr .fr-hub span, html.red #fr .fr-groups span, html.red #fr .fr-card em { color: rgba(255,68,87,.6); } html.red #fr .fr-p i, html.red #fr .fr-hub i { color: var(--red-ink); text-shadow: 0 0 12px rgba(255,68,87,.6); }
+/* ---- Balance (js/balance.js; Gill, 18 Nov): one small constellation, the week at a glance ---- */
+#bal { position: fixed; inset: 0; z-index: 62; display: flex; flex-direction: column; padding: calc(var(--top, 8px) + 56px) 0 calc(8px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(3,5,9,.985); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; overflow-y: auto; -webkit-tap-highlight-color: transparent; }
+html.balancing #bal { opacity: 1; visibility: visible; transition: opacity .35s; } html.balancing #mark-tip { opacity: 0; }
+#bal > b { text-align: center; font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); padding-left: .3em; } #bal .bl-say { margin: 6px 22px 0; min-height: 30px; text-align: center; font-size: 11px; line-height: 1.4; letter-spacing: .05em; color: var(--meta); }
+#bal .bl-nudge { margin: 4px 22px 0; text-align: center; font-size: 12px; letter-spacing: .05em; color: var(--ink); } #bal .bl-nudge[hidden], #bal .bl-more[hidden], #bal .bl-new[hidden] { display: none; }
+#bal button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); padding: 8px 8px; } #bal button.on { color: var(--ink); }
+#bal .bl-field { position: relative; flex: 1 0 390px; min-height: 390px; max-height: 470px; margin: 10px 14px 0; }
+#bal .bl-gl { position: absolute; transform: translate(-50%, -50%); font-size: 9px; letter-spacing: .26em; text-transform: uppercase; color: rgba(232,228,220,.3); white-space: nowrap; pointer-events: none; transition: color .4s; } #bal .bl-gl.fed { color: rgba(232,228,220,.72); }
+#bal .bl-ring { position: absolute; left: 50%; top: 89%; width: 62%; height: 15%; transform: translate(-50%, -50%); border: 1px solid rgba(232,228,220,.13); border-radius: 50%; pointer-events: none; }
+#bal .bl-s { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 5px; letter-spacing: .08em; touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
+#bal .bl-s i { font-style: normal; font-size: 14px; line-height: 1; color: #fff; opacity: var(--b, .2); text-shadow: 0 0 calc(var(--b, .2) * 14px) rgba(232,228,220, var(--b, .2)); transition: opacity .5s, text-shadow .5s, font-size .3s; } #bal .bl-s.rest i { font-size: 12px; text-shadow: 0 0 calc(var(--b, .2) * 20px) rgba(232,228,220, calc(var(--b, .2) * .8)); }
+#bal .bl-s span { font-size: 9px; letter-spacing: .1em; color: var(--meta); white-space: nowrap; opacity: calc(.45 + var(--b, .2) * .55); } #bal .bl-s.today i { font-size: 19px; } #bal .bl-s.today span, #bal .bl-s.sel span { color: var(--ink); } #bal .bl-s.sel span { box-shadow: 0 1px 0 currentColor; }
+#bal .bl-s.pin i { outline: 1px solid rgba(232,228,220,.42); outline-offset: 4px; border-radius: 50%; }
+#bal .bl-more, #bal .bl-act, #bal .bl-g { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; } #bal .bl-more { margin: 0 12px; border-top: 1px solid rgba(232,228,220,.1); } #bal .bl-more span { font-size: 12px; letter-spacing: .1em; color: var(--ink); margin-right: 4px; }
+#bal .bl-week { flex: none; display: grid; grid-template-columns: auto repeat(7, 18px); gap: 5px 4px; justify-content: center; align-items: center; margin: 8px 0 4px; } #bal .bl-week span { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--meta); text-align: right; padding-right: 8px; } #bal .bl-week em { font-style: normal; font-size: 9px; letter-spacing: .05em; color: rgba(232,228,220,.38); text-align: center; } #bal .bl-week em.now { color: var(--ink); }
+#bal .bl-week i { justify-self: center; width: 5px; height: 5px; border-radius: 50%; background: rgba(232,228,220,.13); } #bal .bl-week i.on { background: #e8e4dc; box-shadow: 0 0 6px rgba(232,228,220,.7); }
+#bal .bl-new { margin: 2px 26px 0; } #bal .bl-new input { width: 100%; box-sizing: border-box; padding: 8px 2px; background: none; border: 0; border-bottom: 1px solid rgba(232,228,220,.22); border-radius: 0; color: var(--ink); font: 300 14px/1.3 Poppins, sans-serif; outline: none; text-align: center; } #bal .bl-g button.on { text-decoration: underline; text-underline-offset: 5px; }
+html.red #bal > b, html.red #bal button.on, html.red #bal .bl-nudge, html.red #bal .bl-more span, html.red #bal .bl-s.today span, html.red #bal .bl-s.sel span, html.red #bal .bl-new input, html.red #bal .bl-week em.now { color: var(--red-ink); } html.red #bal button, html.red #bal .bl-say, html.red #bal .bl-s span, html.red #bal .bl-week span { color: rgba(255,68,87,.6); } html.red #bal .bl-gl { color: rgba(255,68,87,.34); } html.red #bal .bl-gl.fed { color: rgba(255,68,87,.8); }
+html.red #bal .bl-s i { color: var(--red-ink); text-shadow: 0 0 calc(var(--b, .2) * 14px) rgba(255,68,87, var(--b, .2)); } html.red #bal .bl-week i { background: rgba(255,68,87,.16); } html.red #bal .bl-week i.on { background: var(--red-ink); box-shadow: 0 0 6px rgba(255,68,87,.7); } html.red #bal .bl-ring, html.red #bal .bl-s.pin i { border-color: rgba(255,68,87,.2); outline-color: rgba(255,68,87,.5); }
+/* ---- the ii constellation in 3D (js/iitune.js; Gill, 18 Nov): a square stage, the ten, the looks ---- */
+#iit { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; padding: calc(var(--top, 8px) + 56px) 0 calc(8px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; background: rgba(2,3,6,.985); opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s; overflow-y: auto; -webkit-tap-highlight-color: transparent; }
+html.iituning #iit { opacity: 1; visibility: visible; transition: opacity .35s; }
+#iit > b { font-weight: 400; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; color: var(--ink); padding-left: .3em; } #iit .ii-say { margin: 5px 44px 9px 20px; min-height: 15px; text-align: center; font-size: 11px; letter-spacing: .06em; color: var(--meta); }
+#iit .ii-wrap { flex: none; position: relative; margin-right: 30px; } #iit .ii-sink { position: absolute; left: -31px; top: 50%; width: 26px; height: 96px; margin-top: -48px; padding: 0; border: 1px solid rgba(232,228,220,.2); border-right: 0; border-radius: 13px 0 0 13px; background: rgba(5,6,7,.54); touch-action: none; } #iit .ii-sink i { display: block; font: 400 8px "Julius Sans One", Poppins, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgba(232,228,220,.8); writing-mode: vertical-rl; transform: rotate(180deg); margin: 0 auto; }
+#iit .ii-stage { flex: none; border-radius: 22.4%; overflow: hidden; touch-action: none; cursor: grab; box-shadow: 0 0 0 1px rgba(232,228,220,.07); } #iit canvas { display: block; width: 100%; height: 100%; }
+#iit button { font: 300 12px Poppins, sans-serif; letter-spacing: .12em; color: var(--meta); padding: 8px 8px; } #iit button.on { color: var(--ink); } #iit button[disabled] { opacity: .3; }
+#iit .ii-light, #iit .ii-act, #iit .ii-looks { flex: none; display: flex; justify-content: center; align-items: center; margin-right: 30px; } #iit .ii-light { margin-top: 4px; } #iit .ii-light button.on, #iit .ii-dials button.on, #iit .ii-looks button.on { text-decoration: underline; text-underline-offset: 5px; }
+#iit .ii-dials { flex: none; display: flex; flex-wrap: wrap; justify-content: center; margin: 0 42px 0 10px; max-width: 520px; } #iit .ii-dials button { padding: 7px 6px; letter-spacing: .08em; white-space: nowrap; } #iit .ii-dials em { font-style: normal; margin-left: 5px; font-size: 11px; letter-spacing: .03em; color: var(--dim); }
+#iit .ii-looks span { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--meta); margin-right: 6px; } #iit .ii-looks button { min-width: 34px; }
+#iit .ii-out { position: fixed; z-index: 2; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 12px 10px 4px; border: 1px solid rgba(232,228,220,.18); background: #05090f; } #iit .ii-out[hidden] { display: none; } #iit.saved .ii-dials, #iit.saved .ii-looks, #iit.saved > .ii-act { visibility: hidden; } #iit .ii-out p { margin: 0 0 10px; text-align: center; font-size: 11px; line-height: 1.5; letter-spacing: .05em; color: var(--meta); }
+#iit .ii-pics { display: flex; justify-content: center; gap: 10px; } #iit .ii-pics figure { margin: 0; flex: 1; max-width: 132px; text-align: center; } #iit .ii-pics img { display: block; width: 100%; aspect-ratio: 1; border-radius: 22.4%; -webkit-touch-callout: default; user-select: auto; } #iit .ii-pics figcaption { margin-top: 5px; font-size: 10px; letter-spacing: .14em; color: var(--meta); } #iit .ii-out .ii-act { margin-right: 0; }
+#iit .ii-red { position: fixed; top: var(--top, 8px); right: var(--edge, 8px); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; } #iit .ii-red i { display: block; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--dim); opacity: .55; } html.red #iit .ii-red i { background: var(--mint); border-color: var(--mint); opacity: 1; box-shadow: 0 0 7px 1px rgba(85,218,161,.7); } html.iituning #dimmer, html.iituning #mark-tip { opacity: 0; pointer-events: none; }
+#iidial { position: fixed; z-index: 90; width: 36px; height: 122px; border: 1px solid rgba(232,228,220,.38); border-right: 0; border-radius: 16px 0 0 16px; background: rgba(5,6,7,.54); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: -4px 6px 22px rgba(0,0,0,.46), inset 0 1px 0 rgba(232,228,220,.08); pointer-events: none; opacity: 0; transform: scale(.6); transition: opacity .15s linear, transform .15s ease; }
+#iidial.on { opacity: 1; transform: none; } #iidial.flip { transform: scaleX(-1) scale(.6); } #iidial.flip.on { transform: scaleX(-1); } #iidial.flip span, #iidial.flip .fd-lab { transform-box: fill-box; }
+/* ii 3 · the depth dial steps back from what it is changing: once the finger moves its glass clears, and the tuner's other controls fade while you sink */
+#iidial { transition: opacity .15s linear, transform .15s ease, background-color .25s, box-shadow .25s; } #iidial.turning { background-color: rgba(5,6,7,.1); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+#iit .ii-dials, #iit .ii-light, #iit .ii-looks, #iit .ii-act { transition: opacity .25s linear; } html.iisinking #iit .ii-dials, html.iisinking #iit .ii-light, html.iisinking #iit .ii-looks, html.iisinking #iit .ii-act { opacity: .22; }
+#iidial svg { position: absolute; right: 2px; top: 1px; width: 32px; height: 120px; overflow: visible; } #iidial .fd-arc { fill: none; stroke: rgba(232,228,220,.85); stroke-width: 1.1; } #iidial .fd-tick { stroke: rgba(232,228,220,.65); stroke-width: 1; } #iidial .fd-dot { fill: #e8e4dc; } #iidial .fd-lab { font: 400 9px "Julius Sans One", Poppins, sans-serif; letter-spacing: .2em; fill: rgba(232,228,220,.88); }
+#iidial span { position: absolute; left: 44px; top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 5px 9px; border-radius: 10px; background: rgba(5,6,7,.6); font: 300 11px Poppins, sans-serif; letter-spacing: .06em; color: #e8e4dc; } #iidial.flip span { transform: translateY(-50%) scaleX(-1); left: 44px; }
+html.red #iidial { border-color: rgba(255,68,87,.4); } html.red #iidial .fd-arc, html.red #iidial .fd-tick { stroke: rgba(255,68,87,.8); } html.red #iidial .fd-dot { fill: #FF4457; } html.red #iidial .fd-lab { fill: #FF4457; } html.red #iidial span { color: #FF4457; } html.red #iit .ii-sink { border-color: rgba(255,68,87,.3); } html.red #iit .ii-sink i { color: #FF4457; }
+html.iienv #iit { background: linear-gradient(180deg, rgba(2,3,6,0) 0, rgba(2,3,6,0) 47%, rgba(2,3,6,.9) 57%); } html.iienv #iit .ii-stage { border-radius: 0; box-shadow: none; } html.iienv #iit > b, html.iienv #iit .ii-say { text-shadow: 0 0 10px #03050b, 0 0 4px #03050b; }
+html.red #iit > b, html.red #iit button.on, html.red #iit .ii-dials em { color: var(--red-ink); } html.red #iit button, html.red #iit .ii-say, html.red #iit .ii-looks span, html.red #iit .ii-out p, html.red #iit .ii-pics figcaption { color: rgba(255,68,87,.6); } html.red #iit .ii-out { border-color: rgba(255,68,87,.3); background: #080203; }
+/* ---- batch five (18 Nov): Compare, beside Motion Index (js/sweep.js) — two or more sheets side by side, a row a moment ---- */
+html.sweeping #sweep { opacity: 1; visibility: visible; transform: none; transition: opacity .3s, transform .45s cubic-bezier(.2,.85,.25,1); }
+.sw-src { display: flex; justify-content: center; gap: 8px; } .sw-src[hidden], .sw-rows[hidden], .sw-one[hidden], .sw-list[hidden] { display: none; }
+.sw-src span { display: block; padding: 9px 10px; border: 1px dashed rgba(232,228,220,.3); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); cursor: pointer; }
+.sw-rows { flex: 1; min-height: 40px; margin-top: 8px; overflow: auto; -webkit-overflow-scrolling: touch; } .sw-r { padding: 8px 0 10px; border-top: 1px solid rgba(232,228,220,.1); cursor: pointer; }
+.sw-r p { display: flex; align-items: baseline; gap: 8px; margin: 0 0 5px; font-size: 11px; } .sw-r b { font-weight: 400; letter-spacing: .1em; color: var(--ink); } .sw-r i { flex: 1; font-style: normal; letter-spacing: .04em; color: var(--meta); } .sw-r em { font-style: normal; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.sw-f { display: grid; gap: 4px; } .sw-f canvas { display: block; width: 100%; height: auto; }
+.sw-one { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; }
+.sw-stage { position: relative; margin: 0 auto; overflow: hidden; touch-action: none; cursor: ew-resize; } .sw-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.sw-stage.split { display: flex; cursor: default; } .sw-stage.split canvas { position: static; width: 50%; height: 100%; }
+.sw-h { position: absolute; top: 0; bottom: 0; width: 1px; margin-left: -.5px; background: #e8e4dc; box-shadow: 0 0 0 1px rgba(5,9,15,.45); pointer-events: none; } .sw-stage.split .sw-h { left: 50% !important; opacity: .5; }
+.sw-la, .sw-lb { position: absolute; top: 6px; padding: 2px 5px; font-style: normal; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #e8e4dc; background: rgba(5,9,18,.62); pointer-events: none; } .sw-la { left: 6px; } .sw-lb { right: 6px; top: auto; bottom: 6px; }
+.sw-cap { margin: 6px 0 0; text-align: center; font-size: 11px; line-height: 1.45; letter-spacing: .04em; color: var(--dim); }
+.sw-ab, .sw-marks, .sw-nav { display: flex; justify-content: center; flex-wrap: wrap; } .gpanel .sw-marks button { color: var(--dim); } .gpanel .sw-marks button.on { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; } .gpanel .sw-nav [data-a="prev"], .gpanel .sw-nav [data-a="next"] { font-size: 18px; padding: 3px 12px; }
+.sw-list { flex: 1; min-height: 40px; margin: 8px 0 0; overflow: auto; white-space: pre-wrap; font: 300 12px/1.65 Poppins, sans-serif; letter-spacing: .03em; color: var(--dim); }
+#mindex .mi-act .mi-cmp { padding: 8px 7px; font-size: 12px; letter-spacing: .12em; color: var(--ink); } #mindex:not([data-done="1"]) .mi-cmp { display: none; }
+html.red .sw-src span, html.red .sw-r b, html.red .sw-r em, html.red .gpanel .sw-marks button.on, html.red #mindex .mi-act .mi-cmp { color: var(--red-ink); } html.red .sw-h { background: var(--red-ink); }
+</style>
+</head>
+<body>
+<div id="iiboot" role="img" aria-label="ii is starting · tap to resume"><i class="ob-dot"></i><svg class="ob-f1" viewBox="-46 -40 92 80" aria-hidden="true"></svg></div>
+<script>(function(){var b=document.getElementById('iiboot'),q=location.search;try{if((navigator.webdriver&&!/[?&]boot\b/.test(q))||/[?&]boot=0\b/.test(q)){b.className='skip';document.documentElement.classList.add('iib-done');return;}}catch(e){}
+window.II_BOOT_T0=performance.now();requestAnimationFrame(function(){requestAnimationFrame(function(){b.classList.add('on');});});})();</script>
+<div id="stage"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="mpath" aria-hidden="true"></div>
+<div class="horizon" aria-hidden="true"></div>
+<div id="poem" aria-hidden="true">Artistry a starfield I chase</div>
+
+<div id="title" class="jul" aria-live="polite">ii</div>
+<div id="sub"></div>
+<div id="foot" hidden></div>
+
+<div id="rooms">
+  <section class="room" id="r-red" aria-label="timer">
+    <div class="lamp"></div>
+    <svg id="rm-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="trk" cx="100" cy="100" r="86"/><circle class="prg" cx="100" cy="100" r="86"/></svg>
+    <div id="rm-title" class="jul">production timer</div>
+    <div id="rm-tone"></div>
+    <div id="rm-time" class="hit"><button id="rm-tap" aria-label="start or pause the red mode timer">25:00</button></div>
+    <div id="rm-lead" class="hit"><button id="rm-estline" aria-label="lighting setup: set the timer from it"><b>lighting setup</b> <span></span></button><button id="rm-estb" aria-label="change the lighting setup">change</button></div>
+    <div id="rm-pre" class="hit" role="group" aria-label="presets"><button data-m="5">5</button><button data-m="10">10</button><button data-m="15">15</button><button data-m="25">25</button><button data-m="45">45</button><button data-m="60">60</button><i>min</i></div>
+    <div id="rm-act" class="hit"><button id="rm-go">start</button><button id="rm-plus">+30 s</button></div>
+    <div id="rm-est" class="hit" hidden>
+      <b class="est-h">lighting setup</b>
+      <div class="est-row" data-k="kind"></div>
+      <div class="est-row est-n"><span>lights</span><button data-n="lights" data-d="-1">−</button><em data-v="lights">3</em><button data-n="lights" data-d="1">+</button><span>crew</span><button data-n="crew" data-d="-1">−</button><em data-v="crew">2</em><button data-n="crew" data-d="1">+</button></div>
+      <div class="est-row" data-k="move"></div>
+      <div class="est-out"><strong>about 25 min</strong><button id="est-set">set the timer</button></div>
+      <i class="est-note">a rough planning guess — your crew, your gear, your day</i>
+    </div>
+    <div id="rm-alert" class="hit"><button id="rm-al" aria-label="at the end: alarm sound or silent">alarm</button><button id="rm-lockb" aria-label="lock the screen" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.2"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>lock</button><button id="rm-redb" aria-label="red mode" aria-pressed="false">red mode</button></div>
+    <div id="rm-done">red mode is off</div>
+  </section>
+  <section class="room" id="r-golden" aria-label="golden hour">
+    <div id="gh-days" class="hit"></div>
+    <div id="gh-chart" aria-label="the sun, relative to you"><canvas id="gh-sun"></canvas><div id="gh-sun-t"></div></div>
+    <div id="gh-wx"></div>
+    <div id="gh-list"></div>
+    <div id="gh-debug"></div>
+  </section>
+  <section class="room" id="r-loops" aria-label="loops">
+    <canvas id="lv" aria-hidden="true"></canvas>
+    <div id="lp-state"></div>
+    <div id="lp-opts" class="hit"></div>
+    <div id="lp-act" class="hit">
+      <button id="lp-rec">record</button><button id="lp-add">add a sound</button><button id="lp-tone">demo tone</button><button id="lp-play">play</button><button id="lp-undo">undo</button><button id="lp-save">save loop</button><button id="lp-clear">clear</button>
+    </div>
+    <div id="lp-menu" class="hit"></div>
+    <input id="lp-file" type="file" accept="audio/*,video/*" hidden>
+    <input id="lp-cap" type="file" accept="video/*" capture="user" hidden>
+    <div id="lp-note"></div>
+  </section>
+  <section class="room" id="r-player" aria-label="sky player">
+    <div class="board" aria-hidden="true"></div>
+    <canvas id="sp-viz" aria-hidden="true"></canvas>
+    <div id="sp-crumb">sky · sound · board</div>
+    <div id="sp-cards" aria-label="songs"></div>
+    <div id="sp-hint">tap a star to hear it · tap again to open</div>
+    <div id="sp-sliders" class="hit"><label>vol<input id="sp-vol" type="range" min="0" max="100" value="85"></label><label>flash<input id="sp-flash" type="range" min="0" max="100" value="45"></label></div>
+    <div id="sp-bar" class="hit"><button id="sp-go" aria-label="play"><i></i></button><div class="sp-tt"><button id="sp-title" class="jul">to go</button><span id="sp-by"></span></div></div>
+    <div id="sp-modes" class="hit"><button data-v="sphere">sphere</button><button data-v="rings">rings</button><button data-v="tunnel">tunnel</button><button data-v="wave">wave</button><button data-v="ridges">ridges</button><button data-v="water">water</button></div>
+    <div id="sp-abs" class="hit"></div>
+    <canvas id="sp-wave" aria-hidden="true"></canvas>
+    <div id="sp-time" aria-live="off">0:00 / 1:20</div>
+    <div id="sp-act" class="hit"><button id="sp-open">open the file</button></div>
+    <input id="sp-file" type="file" accept="audio/*">
+    <div id="sp-note"></div>
+  </section>
+  <section class="room" id="r-archive" aria-label="archive">
+    <div class="board" aria-hidden="true"><i class="bd-meta" id="ar-meta"></i></div>
+    <canvas id="ar-threads" aria-hidden="true"></canvas>
+    <div id="ar-field" class="hit"></div>
+    <div id="ar-ctl" class="hit"><div><button data-o="0">by film</button><button data-g="0">light</button><button data-g="1">colour</button><button data-g="2">motion</button><button data-o="1">continuous</button></div><div><button data-m="0">boxes</button><button data-m="1">dim</button><button data-m="2">hide</button><button data-f="fav">♥ only</button></div></div>
+    <div id="ar-cap-row"><div id="ar-title" class="jul"></div><div id="ar-tags"></div><div id="ar-axis"></div></div>
+    <div id="ar-by" class="hit" role="group" aria-label="beyond: how the room is read"><b class="jul">beyond</b><button data-b="red" aria-pressed="false">red</button><button data-b="colour" aria-pressed="false">colour</button><button data-b="light" aria-pressed="false">light</button></div>
+    <div id="ar-open" class="hit"><canvas id="ar-big" width="240" height="135" aria-label="the frame"></canvas><div id="ar-cap"></div><div id="ar-tools"><button data-a="prev" aria-label="previous frame">‹</button><button data-a="play">play</button><button data-a="next" aria-label="next frame">›</button><button data-a="loop" class="on">loop</button><button data-a="fps">2 fps</button><i class="brk"></i><button data-a="beat" aria-label="lock the steps to the looper's beat">beat</button><button data-a="in" aria-label="in point: the loop starts here">in</button><button data-a="out" aria-label="out point: the loop ends here">out</button><i class="sep"></i><button data-a="fav" aria-label="favourite">♡</button><button data-a="pass" aria-label="not this one">✕</button><button data-a="note">note</button></div><textarea id="ar-note" rows="2" placeholder="a note on this frame" hidden></textarea><div id="ar-hint">drag across to scrub · the rail runs the film · tap the Mark to close</div></div>
+  </section>
+  <section class="room" id="r-icons" aria-label="icon board">
+    <div class="board" aria-hidden="true"><i class="bd-meta" id="ib-meta"></i></div>
+    <canvas id="ib-threads" aria-hidden="true"></canvas>
+    <div id="ib-field" class="hit"></div>
+    <div id="ib-ctl" class="hit"><div><button data-o="0">by icon</button><button data-g="0">light</button><button data-g="1">role</button><button data-g="2">form</button><button data-o="1">continuous</button></div><div><button data-m="0">boxes</button><button data-m="1">dim</button><button data-m="2">hide</button><button data-f="fav">♥ only</button></div></div>
+    <div id="ib-cap-row"><div id="ib-title" class="jul"></div><div id="ib-tags"></div><div id="ib-axis"></div></div>
+    <div id="ib-by" class="hit" role="group" aria-label="the light: red mode"><b class="jul">light</b><button data-b="red" aria-pressed="false">red</button></div>
+    <div id="ib-open" class="hit"><canvas id="ib-big" width="240" height="240" aria-label="the icon"></canvas><div id="ib-cap"></div><div id="ib-tools"><button data-a="prev" aria-label="previous light">‹</button><button data-a="play">play</button><button data-a="next" aria-label="next light">›</button><button data-a="loop" class="on">loop</button><button data-a="fps">2 fps</button><i class="brk"></i><button data-a="beat" aria-label="lock the steps to the looper's beat">beat</button><button data-a="in" aria-label="in point: the loop starts here">in</button><button data-a="out" aria-label="out point: the loop ends here">out</button><i class="sep"></i><button data-a="fav" aria-label="favourite">♡</button><button data-a="pass" aria-label="not this one">✕</button><button data-a="note">note</button></div><textarea id="ib-note" rows="2" placeholder="a note on this icon" hidden></textarea><div id="ib-hint">drag across: night · red · rose · full red mode · the rail runs them · tap the Mark to close</div></div>
+  </section>
+  <section class="room" id="r-feed" aria-label="feed">
+    <div class="board" aria-hidden="true"><i class="bd-meta" id="fd-meta"></i></div>
+    <div id="fd-stream" class="hit" aria-label="your own frames, loops and notes, one at a time"></div>
+  </section>
+  <section class="room" id="r-loupe" aria-label="loupe">
+    <div id="lp-view" class="hit"><img id="lp-img" alt="" draggable="false"></div>
+    <div id="lp-edge"></div>
+    <div id="lp-cap" class="hit"><button id="lp-prev" aria-label="previous still">&#8249;</button><span id="lp-name"></span><button id="lp-next" aria-label="next still">&#8250;</button></div>
+  </section>
+</div>
+
+<div id="chrome">
+  <!-- the Mark (markmodes.js): tap = out · double-tap = home · hold = the places · hold, then drag = the compass -->
+  <button class="hit44" id="mark" aria-label="the Mark — tap to go back, hold for places"><span class="vis"><i class="chev">&#8249;</i><b lang="cr" class="glyph" id="glyph">ᑕᐣᓯ</b></span></button>
+  <!-- the way back: the app's own word -->
+  <button class="jul" id="back">ii</button>
+  <button class="hit44" id="disc" aria-label="red mode — tap to switch, hold for its dial"><span class="vis"><i></i></span></button>
+</div>
+
+<div id="rail" aria-label="camera"></div>
+
+<aside id="tune" aria-label="tune">
+  <h3 class="jul">Red mode</h3>
+  <div class="row">Red mode<button data-t="red"><b>off</b></button></div>
+  <div class="row">Open in red mode<button data-t="openred"><b>on</b></button></div>
+  <div class="row">Day mode<button data-t="daymode"><b>off</b></button></div>
+  <h3 class="jul">Safelight</h3>
+  <div class="row">Tone<button data-t="tone"><b>crimson</b></button></div>
+  <div class="row">Lightness<button data-t="redlight"><b>100%</b></button></div>
+  <div class="row">Full red mode<button data-t="fullsafe"><b>off</b></button></div>
+  <h3 class="jul">Review</h3>
+  <div class="row">Walk this build (sweep on the phone)<button data-t="iiwalk"><b>open</b></button></div>
+  <div class="row">Contact Sheet (a row a moment, a column a build)<button data-t="iics"><b>open</b></button></div>
+  <div class="row">Design Log (a build, written down)<button data-t="iilog"><b>open</b></button></div>
+  <h3 class="jul">The dial</h3>
+  <h3 class="jul">Moon dial</h3>
+  <div class="note">Separate, and moves freely. Drag it anywhere; against an edge it rests as a dot. A tap opens its own shortcuts: home · back · the map · ask · notes · red mode.</div>
+  <div class="row">Crescent · flip<button data-t="mnflip"><b>off</b></button></div>
+  <div class="row">Crescent · mirror<button data-t="mnmirror"><b>off</b></button></div>
+  <div class="row">environment mark on its rest face<button data-t="mnspark"><b>on</b></button></div>
+  <div class="note">Lean: hold the thin ring round the Moon dial and lean the phone (or slide the held finger) to turn a ring. Let go, it stays. While the right-edge dial is held, lean waits. The crescent is left as it was.</div>
+  <div class="row">Lean<button data-t="lean"><b>on</b></button></div>
+  <div class="row">Lean turns<button data-t="leanring"><b>atmosphere</b></button></div>
+  <div class="row">Motion sensor for lean<button data-t="leanallow"><b>allow</b></button></div>
+  <div class="note">The Focus ring: a thin ring round the Moon dial that racks the sky's depth — near stars, constellations, far dust.</div>
+  <div class="row">Focus ring<button data-t="focusring"><b>on</b></button></div>
+  <div class="row">Sky depth<button data-t="focusdepth"><b>mid</b></button></div>
+  <h3 class="jul">The Mark</h3>
+  <h3 class="jul">Sky</h3>
+  <div class="row">Ambience<button data-t="ambience"><b>mid</b></button></div>
+  <div class="row">Star density<button data-t="density"><b>100%</b></button></div>
+  <div class="row">Fog<button data-t="fog"><b>off</b></button></div>
+  <div class="row">Moon<button data-t="moon"><b>crescent</b></button></div>
+  <div class="row">Reflections<button data-t="reflect"><b>on</b></button></div>
+  <div class="row">Ripples<button data-t="ripples"><b>on</b></button></div>
+  <h3 class="jul">Environment</h3>
+  <div class="row">The environment dial<button data-t="envdial"><b>open</b></button></div>
+  <div class="row">Wind<button data-t="envwindlive"><b>live</b></button></div>
+  <div class="row">Wind by hand<button data-t="envwind"><b>breezy</b></button></div>
+  <div class="row">Grain (the sky only)<button data-t="envgrain"><b>off</b></button></div>
+  <div class="row">Star size<button data-t="envsize"><b>mid</b></button></div>
+  <div class="row">Star glow<button data-t="envglow"><b>mid</b></button></div>
+  <div class="row">Constellation lines<button data-t="envline"><b>mid</b></button></div>
+  <div class="row">Ripple amount<button data-t="envrip"><b>mid</b></button></div>
+  <div class="row">Water swell<button data-t="envswell"><b>calm</b></button></div>
+  <div class="row">Particles<button data-t="envmotes"><b>off</b></button></div>
+  <div class="row">Touch bloom<button data-t="envbloom"><b>on</b></button></div>
+  <div class="row">Vignette (the sky only)<button data-t="envvig"><b>off</b></button></div>
+  <div class="note tn-looks-note">Looks · drawn on the environment dial<div id="tn-looks" class="env-looks"></div></div>
+  <h3 class="jul">Beyond</h3>
+  <div class="row">Reading<button data-t="byread"><b>off</b></button></div>
+  <div class="note" id="tn-rev">ii archive · shell 0.1 · on this device only</div>
+<div id="iia-stubs" hidden aria-hidden="true"><span id="tn-pins"></span><span id="tn-time"></span><div class="row">x<button data-t="alert"><b></b></button></div><div class="row">x<button data-t="aplayer"><b></b></button></div><div class="row">x<button data-t="balance"><b></b></button></div><div class="row">x<button data-t="beyond"><b></b></button></div><div class="row">x<button data-t="brauto"><b></b></button></div><div class="row">x<button data-t="brforget"><b></b></button></div><div class="row">x<button data-t="brhaptic"><b></b></button></div><div class="row">x<button data-t="browser"><b></b></button></div><div class="row">x<button data-t="brunclear"><b></b></button></div><div class="row">x<button data-t="brview"><b></b></button></div><div class="row">x<button data-t="camera"><b></b></button></div><div class="row">x<button data-t="cammark"><b></b></button></div><div class="row">x<button data-t="chatteal"><b></b></button></div><div class="row">x<button data-t="circle"><b></b></button></div><div class="row">x<button data-t="city"><b></b></button></div><div class="row">x<button data-t="clock"><b></b></button></div><div class="row">x<button data-t="decide"><b></b></button></div><div class="row">x<button data-t="demos"><b></b></button></div><div class="row">x<button data-t="depthdial"><b></b></button></div><div class="row">x<button data-t="depthon"><b></b></button></div><div class="row">x<button data-t="dialbank"><b></b></button></div><div class="row">x<button data-t="dock-archive"><b></b></button></div><div class="row">x<button data-t="dock-ask"><b></b></button></div><div class="row">x<button data-t="dock-browser"><b></b></button></div><div class="row">x<button data-t="dock-camera"><b></b></button></div><div class="row">x<button data-t="dock-chat"><b></b></button></div><div class="row">x<button data-t="dock-circle"><b></b></button></div><div class="row">x<button data-t="dock-map"><b></b></button></div><div class="row">x<button data-t="dock-notes"><b></b></button></div><div class="row">x<button data-t="dock-timer"><b></b></button></div><div class="row">x<button data-t="dock-weather"><b></b></button></div><div class="row">x<button data-t="dockon"><b></b></button></div><div class="row">x<button data-t="essentials"><b></b></button></div><div class="row">x<button data-t="feed"><b></b></button></div><div class="row">x<button data-t="feedon"><b></b></button></div><div class="row">x<button data-t="fingerdial"><b></b></button></div><div class="row">x<button data-t="friends"><b></b></button></div><div class="row">x<button data-t="ghdials"><b></b></button></div><div class="row">x<button data-t="goodweather"><b></b></button></div><div class="row">x<button data-t="iconboard"><b></b></button></div><div class="row">x<button data-t="iconflip"><b></b></button></div><div class="row">x<button data-t="iconmirror"><b></b></button></div><div class="row">x<button data-t="iiadd"><b></b></button></div><div class="row">x<button data-t="iimake"><b></b></button></div><div class="row">x<button data-t="iimi"><b></b></button></div><div class="row">x<button data-t="iirelay"><b></b></button></div><div class="row">x<button data-t="iiscan"><b></b></button></div><div class="row">x<button data-t="iithink"><b></b></button></div><div class="row">x<button data-t="looplen"><b></b></button></div><div class="row">x<button data-t="loved"><b></b></button></div><div class="row">x<button data-t="lovedex"><b></b></button></div><div class="row">x<button data-t="messages"><b></b></button></div><div class="row">x<button data-t="midensity"><b></b></button></div><div class="row">x<button data-t="milayout"><b></b></button></div><div class="row">x<button data-t="mindex"><b></b></button></div><div class="row">x<button data-t="mndelay"><b></b></button></div><div class="row">x<button data-t="mnhap"><b></b></button></div><div class="row">x<button data-t="mnlock"><b></b></button></div><div class="row">x<button data-t="mnrest"><b></b></button></div><div class="row">x<button data-t="mnsize"><b></b></button></div><div class="row">x<button data-t="moondial"><b></b></button></div><div class="row">x<button data-t="moonlist"><b></b></button></div><div class="row">x<button data-t="msgskin"><b></b></button></div><div class="row">x<button data-t="mystatus"><b></b></button></div><div class="row">x<button data-t="mzdis"><b></b></button></div><div class="row">x<button data-t="mzenter"><b></b></button></div><div class="row">x<button data-t="mzread"><b></b></button></div><div class="row">x<button data-t="mzskin"><b></b></button></div><div class="row">x<button data-t="mztone"><b></b></button></div><div class="row">x<button data-t="mztyping"><b></b></button></div><div class="row">x<button data-t="navmap"><b></b></button></div><div class="row">x<button data-t="newcon"><b></b></button></div><div class="row">x<button data-t="notes"><b></b></button></div><div class="row">x<button data-t="now"><b></b></button></div><div class="row">x<button data-t="ntbreak"><b></b></button></div><div class="row">x<button data-t="ntbreath"><b></b></button></div><div class="row">x<button data-t="ntcount"><b></b></button></div><div class="row">x<button data-t="ntedge"><b></b></button></div><div class="row">x<button data-t="ntexfar"><b></b></button></div><div class="row">x<button data-t="ntexmid"><b></b></button></div><div class="row">x<button data-t="ntexnear"><b></b></button></div><div class="row">x<button data-t="nthide"><b></b></button></div><div class="row">x<button data-t="nthold"><b></b></button></div><div class="row">x<button data-t="ntlist"><b></b></button></div><div class="row">x<button data-t="ntwait"><b></b></button></div><div class="row">x<button data-t="ntwho"><b></b></button></div><div class="row">x<button data-t="objects"><b></b></button></div><div class="row">x<button data-t="palfam"><b></b></button></div><div class="row">x<button data-t="palfar"><b></b></button></div><div class="row">x<button data-t="palhere"><b></b></button></div><div class="row">x<button data-t="pallight"><b></b></button></div><div class="row">x<button data-t="palmid"><b></b></button></div><div class="row">x<button data-t="palnear"><b></b></button></div><div class="row">x<button data-t="palpad"><b></b></button></div><div class="row">x<button data-t="palwarm"><b></b></button></div><div class="row">x<button data-t="photolab"><b></b></button></div><div class="row">x<button data-t="picks"><b></b></button></div><div class="row">x<button data-t="planner"><b></b></button></div><div class="row">x<button data-t="shrink"><b></b></button></div><div class="row">x<button data-t="statusauto"><b></b></button></div><div class="row">x<button data-t="stop"><b></b></button></div><div class="row">x<button data-t="sunup"><b></b></button></div><div class="row">x<button data-t="sweep"><b></b></button></div><div class="row">x<button data-t="tilt"><b></b></button></div><div class="row">x<button data-t="vdensity"><b></b></button></div><div class="row">x<button data-t="vmode"><b></b></button></div><div class="row">x<button data-t="vsize"><b></b></button></div><div class="row">x<button data-t="vspin"><b></b></button></div><div class="row">x<button data-t="vthreads"><b></b></button></div><div class="row">x<button data-t="welcome"><b></b></button></div><div class="row">x<button data-t="wxlive"><b></b></button></div></div>
+</aside>
+
+<script>
+/* Gill's camera (his site's camera dial, 16 Nov): spring look · ease cubic · depth mid · move glide · lens 60° · drift slow;
+   release settle (his rule: release never locks — it stops, or glides on when close).
+   Seeded once, as ii's starting camera; the camera dial changes it from there. */
+try { if (!localStorage.getItem('gj.cam')) localStorage.setItem('gj.cam', JSON.stringify({ drift: 'slow', lens: '60', move: 'glide', depth: 'mid', release: 'settle', ease: 'cubic', spring: 'look' })); } catch (e) {}
+</script>
+<script>window.GJ_APP = { id: 'ii-archive', standalone: true, version: 'ii archive · shell 0.2', title: 'ii archive', rooms: ['archive'], home: 'archive', lazy: ['aplayer', 'picks', 'markup', 'decide', 'about'] };   // ii archive: the Archive room alone, on the ii core, with the library on this device</script>
+<script src="modules/camera-dial/camera-dial.js"></script>
+<script src="core/iiprivate.js"></script>
+<script src="modules/feedPicker/stub.js"></script>
+<script src="modules/messageTransport/stub.js"></script>
+<script src="modules/messageCrypto/stub.js"></script>
+<script src="modules/chatLock/stub.js"></script>
+<script src="modules/translateOnDevice/stub.js"></script>
+<script src="modules/placeMatch/stub.js"></script>
+<script src="modules/motionIndex/stub.js"></script>
+<script src="modules/scanner/stub.js"></script>
+<script src="modules/scanToMake/stub.js"></script>
+<script src="modules/essentials/stub.js"></script>
+<script src="modules/redCameraProcess/stub.js"></script>
+<script src="modules/privateRelay/stub.js"></script>
+<script src="modules/motionToText/stub.js"></script>
+<script src="core/settings.js"></script>
+<script src="core/compare.js"></script>
+<script src="core/f3.js"></script>
+<script src="core/core.js"></script>
+<script src="core/registry.js"></script>
+<script src="core/lazy.js"></script>
+<script src="core/sun.js"></script>
+<script src="js/samples.js"></script>
+<script src="core/mark.js"></script>
+<script src="core/sky.js"></script>
+<script src="core/dialkit.js"></script>
+<script src="core/dialprefs.js"></script>
+<script src="core/ii3d.js"></script>
+<script src="core/iiview.js"></script>
+<script src="core/dial.js"></script>
+<script src="js/rail.js"></script>
+<script src="apps/good-weather/js/weather.js"></script>
+<script src="core/skyrings.js"></script>
+<script src="js/rooms.js"></script>
+<script src="js/feed.js"></script>
+<script src="apps/good-weather/js/golden.js"></script>
+<script src="js/player-data.js"></script>
+<script src="js/fingerdial.js"></script>
+<script src="core/redmode.js"></script>
+<script src="core/app.js"></script>
+<script src="core/tilt.js"></script>
+<script src="core/master.js"></script>
+<script src="js/lock.js"></script>
+<script src="core/redpad.js"></script>
+<script src="js/estimate.js"></script>
+<script src="core/markmodes.js"></script>
+<script src="js/dimmer.js"></script>
+<script src="js/out.js"></script>
+<script src="core/keep.js"></script>
+<script src="js/navmap.js"></script>
+<script src="core/home.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/readout.js"></script>
+<script src="apps/good-weather/js/sunsetrow.js"></script>
+<script src="js/noise.js"></script>
+<script src="js/nowplaying.js"></script>
+<script src="js/ask-endpoint.js"></script>
+<script src="js/ask-seal.js"></script>
+<script src="js/ask-out.js"></script>
+<script src="js/ii-chat-ui.js"></script>
+<script src="js/circle.js"></script>
+<script src="js/ask.js"></script>
+<script src="js/ii-layers.js"></script>
+<script src="core/gestures.js"></script>
+<script src="js/moonorbit.js"></script>
+<script src="js/moon.js"></script>
+<script src="js/moonlist.js"></script>
+<script src="js/moonfree.js"></script>
+<script src="js/conedit.js"></script>
+<script src="core/tiers.js"></script>
+<script src="core/tunekit.js"></script>
+<script src="core/tunehub.js"></script>
+<script src="core/sheetkit.js"></script>
+<script src="core/iione.js"></script>
+<script src="js/envdial.js"></script>
+<script src="js/lighttide.js"></script>
+<script src="apps/good-weather/js/goodweather.js"></script>
+<script src="js/iimotion.js"></script>
+<script src="js/iimake.js"></script>
+<script src="js/iirelay.js"></script>
+<script src="js/iisweep.js"></script>
+<script src="js/lovedones.js"></script>
+<script src="js/iilean.js"></script>
+<script src="js/designlog.js"></script>
+<script src="js/depth.js"></script>
+<script src="js/browser.js"></script>
+<script src="js/dockicons.js"></script>
+<script src="js/truemoji.js"></script>
+<script src="js/status.js"></script>
+<script src="js/notify.js"></script>
+<link rel="stylesheet" href="css/ii-real.css">
+<script src="js/ii-real.js"></script>
+<script src="js/ii-boot.js"></script>
+<link rel="stylesheet" href="apps/ii-archive/library.css">
+<script src="apps/ii-archive/library.js?v=2"></script>
+<script src="apps/ii-archive/shell.js?v=2"></script>
+</body>
+</html>

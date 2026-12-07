@@ -1,0 +1,52 @@
+/* ii archive · library: the empty shell, the progress line. The Archive itself is ii's own and is not restyled here. */
+#iia-empty { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 3500; display: flex; align-items: center; justify-content: center; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; background: rgba(5,2,3,.9); }
+#iia-empty.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .8s ease .2s; }
+#iia-empty .ie-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 28px; max-width: 340px; }
+#iia-empty b { font-size: 15px; letter-spacing: .3em; text-transform: uppercase; font-weight: 400; color: var(--iia-ink); }
+#iia-empty p { margin: 10px 0 0; font-size: 11px; letter-spacing: .12em; color: var(--iia-ink); opacity: .85; }
+#iia-empty .ie-line { margin-bottom: 22px; }
+#iia-empty button { min-height: 44px; padding: 0 18px; margin: 2px 0; font: 400 11px/1 Poppins, sans-serif; letter-spacing: .22em; text-transform: lowercase; color: var(--iia-ink); background: none; border: 1px solid var(--iia-hair); border-radius: 0; min-width: 210px; -webkit-tap-highlight-color: transparent; }
+#iia-empty button:active { background: rgba(232,228,220,.1); }
+#iia-empty .ie-hint { margin: 14px 0 10px; opacity: .8; }
+#iia-empty .ie-sub { border: 0; min-width: 0; font-size: 10px; letter-spacing: .14em; opacity: .75; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--iia-hair); }
+#iia-empty .ie-note { margin-top: 20px; font-size: 9.5px; letter-spacing: .14em; opacity: .7; }
+html.iia-empty #ar-ctl, html.iia-empty #ar-by, html.iia-empty #ar-cap-row { opacity: .0; pointer-events: none; }
+html.iia-drop::after { content: "drop to add to your archive · stays on this device"; position: fixed; inset: 10px; z-index: 4000; display: flex; align-items: center; justify-content: center; border: 1px solid var(--iia-ink); color: var(--iia-ink); font: 400 12px Poppins, sans-serif; letter-spacing: .2em; background: rgba(5,2,3,.8); pointer-events: none; }
+#iia-prog { position: fixed; left: 24px; right: 24px; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); z-index: 4200; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+#iia-prog.on { opacity: 1; }
+#iia-prog span { font: 400 10px Poppins, sans-serif; letter-spacing: .16em; color: var(--iia-ink); text-shadow: 0 0 8px rgba(0,0,0,.9); }
+#iia-prog i { display: block; width: 100%; max-width: 260px; height: 1px; background: var(--iia-ink); transform-origin: left; transform: scaleX(0); transition: transform .3s ease; }
+html.red #iia-prog i { box-shadow: 0 0 6px rgba(255,68,87,.6); }
+
+/* the shell 0.2 layer: Add, naming, capture disc, glow (all red ink on the ii black; nothing white; photos are never touched) */
+.iia-in { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+:root { --iia-glow: .6; --iia-ink: rgb(232,228,220); --iia-hair: rgba(232,228,220,.34); }
+html.red { --iia-ink: var(--red-ink, #FF4457); --iia-hair: var(--red-hair, rgba(255,68,87,.4)); }
+html.red #iia-empty b, html.red #iia-empty .ie-add, html.red #iia-prog span, html.red #iia-name b { text-shadow: 0 0 calc(10px * var(--iia-glow)) rgba(255,68,87,calc(.7 * var(--iia-glow))); }
+html.red #iia-empty .ie-add, html.red #iia-name .nm-go { box-shadow: 0 0 calc(16px * var(--iia-glow)) rgba(255,68,87,calc(.35 * var(--iia-glow))); }
+#iia-empty .ie-add { min-width: 168px; min-height: 52px; font-size: 13px; letter-spacing: .34em; margin: 4px 0 2px; border-color: var(--iia-ink); }
+#iia-empty .ie-hint { margin: 12px 0 6px; }
+#iia-empty .ie-line { margin-bottom: 26px; }
+#iia-name { position: fixed; inset: 0; z-index: 3600; display: flex; align-items: flex-end; justify-content: center; background: rgba(5,2,3,.78); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s ease, visibility 0s linear .35s; }
+#iia-name.on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
+#iia-name .nm-card { width: 100%; max-width: 440px; box-sizing: border-box; padding: 20px 22px calc(env(safe-area-inset-bottom, 0px) + 18px); background: #060304; border-top: 1px solid var(--iia-hair); max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#iia-name b { display: block; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; font-weight: 400; color: var(--iia-ink); }
+#iia-name .nm-line { margin: 8px 0 10px; font-size: 10px; letter-spacing: .12em; color: var(--iia-ink); opacity: .75; word-break: break-all; }
+#iia-name label { display: block; margin-top: 10px; font: 400 9.5px Poppins, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--iia-ink); opacity: .85; }
+#iia-name input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 0 7px; font: 300 16px Poppins, sans-serif; letter-spacing: .04em; color: var(--iia-ink); background: none; border: 0; border-bottom: 1px solid var(--iia-hair); border-radius: 0; outline: none; -webkit-appearance: none; }
+#iia-name input::placeholder { color: var(--iia-ink); opacity: .4; font-size: 13px; }
+#iia-name button { display: block; width: 100%; min-height: 46px; margin-top: 10px; font: 400 11px Poppins, sans-serif; letter-spacing: .26em; text-transform: lowercase; color: var(--iia-ink); background: none; border: 1px solid var(--iia-hair); border-radius: 0; -webkit-tap-highlight-color: transparent; }
+#iia-name .nm-go { border-color: var(--iia-ink); margin-top: 16px; }
+#iia-name .nm-skip { border: 0; min-height: 40px; opacity: .7; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--iia-hair); letter-spacing: .16em; }
+#iia-cap { position: fixed; z-index: 3300; left: 16px; bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; opacity: .45; background: radial-gradient(circle at 36% 30%, #ffd98e 0%, #f2a73a 58%, #c97a16 100%); box-shadow: 0 0 calc(12px * var(--iia-glow)) rgba(255,170,60,calc(.5 * var(--iia-glow))); transition: opacity .35s ease, transform .15s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+#iia-cap::before { content: ""; position: absolute; inset: -10px; }
+#iia-cap:active, #iia-cap.down { opacity: 1; transform: scale(.94); }
+#iia-cap.off { opacity: 0; pointer-events: none; }
+.row input[type=range] { width: 42%; max-width: 200px; height: 28px; background: none; -webkit-appearance: none; appearance: none; touch-action: pan-x; }
+.row input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--iia-hair); }
+.row input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--iia-ink); }
+html.red .row input[type=range]::-webkit-slider-thumb { box-shadow: 0 0 calc(8px * var(--iia-glow)) rgba(255,68,87,calc(.6 * var(--iia-glow))); }
+.row input[type=range]::-moz-range-track { height: 1px; background: var(--iia-hair); }
+.row input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--iia-ink); }
+html.red #tune input::placeholder { color: var(--iia-ink); opacity: .55; }
+html.red #tune input { color: var(--iia-ink); }

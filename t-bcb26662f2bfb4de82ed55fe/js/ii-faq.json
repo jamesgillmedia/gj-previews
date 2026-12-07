@@ -1,0 +1,330 @@
+{
+  "name": "Test chat",
+  "voice": "Short, casual, warm answers in Gill's conversational voice. Poet mode uses a separate draft voice based on his public writing. No personal facts. No invented biography.",
+  "fallback": "I am not sure on that one.",
+  "entries": [
+    {
+      "id": "hello",
+      "q": [
+        "hi",
+        "hello",
+        "hey",
+        "how are you",
+        "what's this",
+        "whats this",
+        "test",
+        "help"
+      ],
+      "a": "Hey. This is a test chat on your phone only. Ask me about sealing, undo, the warp star, red mode, the Circle, or emoji.",
+      "poet": "This chat stays on the phone. A small light, just to try the room.",
+      "short": "Hey. This chat stays on your phone.",
+      "shortPoet": "Hey. Just us, here on the phone."
+    },
+    {
+      "id": "sealing",
+      "q": [
+        "seal",
+        "sealed",
+        "sealing",
+        "encrypt",
+        "encryption",
+        "cipher",
+        "key",
+        "pairing",
+        "qr",
+        "code"
+      ],
+      "a": "Yeah so your messages are sealed on the phone before they leave. The relay only ever sees scramble. Open contact info for the pairing code, it's shown once. Give that to Artist Agent and you're paired. Tap a bubble if you want to see the ciphertext the relay sees.",
+      "poet": "The words close themselves before they leave. What travels is only scramble. The pairing is shown once, then given.",
+      "short": "Your messages are sealed on the phone before they leave.",
+      "shortPoet": "The words are wrapped here, before they go."
+    },
+    {
+      "id": "undo",
+      "q": [
+        "undo",
+        "unsend",
+        "dots",
+        "undo-dots",
+        "undo dots",
+        "take back"
+      ],
+      "a": "You can take a send back for a little while. Hold the bubble and choose undo. After that window it stays.",
+      "poet": "For a short while the send can be taken back. After that, it stays.",
+      "short": "You can take a send back for a little while.",
+      "shortPoet": "You can draw a send back, if you catch it soon."
+    },
+    {
+      "id": "warp",
+      "q": [
+        "warp",
+        "star",
+        "sent",
+        "service bar",
+        "status bar",
+        "confirmation"
+      ],
+      "a": "When the message actually leaves, a little star warps across the top bar, by F1 and F3, and fades. That's the sent. It stays in the bar, never over the chat.",
+      "poet": "When it leaves, a small star crosses the top bar and fades. That is the sent.",
+      "short": "When a message leaves, a tiny star moves across the top bar.",
+      "shortPoet": "A small star slips along the top when a word goes."
+    },
+    {
+      "id": "f13",
+      "q": [
+        "f1",
+        "f3",
+        "hop",
+        "mesh",
+        "direct",
+        "animation",
+        "leaving"
+      ],
+      "a": "F1 is on this phone. F3 is the way out. A send travels that little arc in the top bar. Mesh is a mode with hops along the same path. You can switch it in contact info.",
+      "poet": "F1 is here, on this phone. F3 is the way out. The path is a thin arc in the bar.",
+      "short": "This phone is F1. The way out is F3.",
+      "shortPoet": "F1 is here. F3 is the way out."
+    },
+    {
+      "id": "red",
+      "q": [
+        "red",
+        "red mode",
+        "safelight",
+        "filter",
+        "rose",
+        "light mode"
+      ],
+      "a": "Red mode is a safelight over the room. The chat colours turn to reds by how bright they were. Light mode keeps the real hues. Photos stay as they are, except in Full red.",
+      "poet": "Red mode is a safelight. Colour becomes brightness, then red. The photograph stays itself, except in Full red.",
+      "short": "Red mode is a safelight. Chat colours turn red. Photos stay as they are, unless you choose full safelight.",
+      "shortPoet": "A red light over the room. The chat follows. Pictures stay true, unless you ask for the full lamp."
+    },
+    {
+      "id": "circle",
+      "q": [
+        "circle",
+        "constellation",
+        "map",
+        "stars",
+        "connections",
+        "trust",
+        "people"
+      ],
+      "a": "The Circle is your people as a little constellation. You're the cream-gold dot, you are here. Artist Agent is the first star, already lit. Tap a star and that thread opens. People you add later sit nearer or farther by how close they feel.",
+      "poet": "The Circle is people as stars. You are the warm gold, you are here. A first star is already lit.",
+      "short": "The Circle is your people, as stars. You are the gold one in the middle.",
+      "shortPoet": "Your people, as a little sky. You sit in the gold at the centre."
+    },
+    {
+      "id": "tilt",
+      "q": [
+        "tilt",
+        "parallax",
+        "motion",
+        "sensors",
+        "move"
+      ],
+      "a": "If your phone already lets ii feel tilt, the Circle sways a little with it. Near stars move more than far ones. It's gentle. On a computer it just follows the pointer a bit, or sits still.",
+      "poet": "The Circle leans with the phone, quietly. Near stars travel farther than the far ones.",
+      "short": "If ii can feel the phone tilt, the Circle sways with you.",
+      "shortPoet": "The Circle can lean with the phone, when tilt is on."
+    },
+    {
+      "id": "emoji",
+      "q": [
+        "emoji",
+        "emoji pack",
+        "high five",
+        "high-five",
+        "shaka",
+        "hang loose",
+        "skin",
+        "tapback",
+        "react"
+      ],
+      "a": "The quick row and the tapback bar have a high five and a shaka, 🙏🏽 and 🤙🏽. Hand emoji default to medium skin. Hold a bubble to react.",
+      "poet": "A high five, a shaka. Hands in a medium tone. Hold a bubble to leave a mark.",
+      "short": "The quick row has a high five and a shaka.",
+      "shortPoet": "A high five and a shaka sit in the quick row."
+    },
+    {
+      "id": "delivered",
+      "q": [
+        "delivered",
+        "sending",
+        "arrived",
+        "status",
+        "read"
+      ],
+      "a": "You'll see Delivered under your last send once it has left. Only that last one, like you're used to.",
+      "poet": "Delivered sits under the last send, once it has gone.",
+      "short": "Delivered appears under your last send once it has left.",
+      "shortPoet": "You will see Delivered under the last one that got out."
+    },
+    {
+      "id": "local",
+      "q": [
+        "local",
+        "on this phone",
+        "offline",
+        "network",
+        "internet",
+        "private"
+      ],
+      "a": "This test chat never leaves the phone. No network. It's just here so you can try the room. Artist Agent is the one that goes out through the sealed relay.",
+      "poet": "This line never leaves the phone. No network. Artist Agent is the one that goes out, sealed.",
+      "short": "This chat never leaves the phone.",
+      "shortPoet": "Nothing here goes out. It stays with you."
+    },
+    {
+      "id": "avatar",
+      "q": [
+        "avatar",
+        "picture",
+        "profile",
+        "star",
+        "icon",
+        "artist agent"
+      ],
+      "a": "Artist Agent's face is that little mark in the glass, with a soft halo. Same one in the list, the header, the Circle, and contact info.",
+      "poet": "A small mark in the glass, a soft halo. The same one wherever Artist Agent sits.",
+      "short": "Artist Agent's face is that little mark in the glass.",
+      "shortPoet": "That small mark in the glass is Artist Agent."
+    },
+    {
+      "id": "reply",
+      "q": [
+        "reply",
+        "inbox",
+        "two way",
+        "two-way",
+        "answers",
+        "come back"
+      ],
+      "a": "Artist Agent's replies land here, sealed, into this thread. This test chat is only local, so those replies won't show up in here.",
+      "poet": "Artist Agent's words come back sealed, into that thread. This line is only here, on the device.",
+      "short": "Artist Agent's replies land in this thread, sealed.",
+      "shortPoet": "Replies come back here, already wrapped."
+    },
+    {
+      "id": "edit",
+      "q": [
+        "edit",
+        "faq",
+        "change",
+        "update"
+      ],
+      "a": "The answers in this test chat live in an editable file, ii-faq.json. You can change the wording there whenever you want.",
+      "poet": "These answers live in a file you can change. The poet ones are drafts.",
+      "short": "You can change these answers any time.",
+      "shortPoet": "These lines are yours to change."
+    },
+    {
+      "id": "taphold",
+      "q": [
+        "tap",
+        "hold",
+        "call",
+        "phone",
+        "tel",
+        "action"
+      ],
+      "a": "On a star, a tap opens the phone, the real one, to call them. A hold opens that Messages thread. You and Artist Agent may not have a number yet.",
+      "poet": "A tap reaches for the phone. A hold opens the thread.",
+      "short": "Tap a star to call. Hold it to open Messages.",
+      "shortPoet": "A tap calls. A hold opens the chat."
+    },
+    {
+      "id": "layers",
+      "q": [
+        "layer",
+        "layers",
+        "near",
+        "mid",
+        "far",
+        "depth",
+        "tilt layers"
+      ],
+      "a": "Tilting the phone walks you through near, mid and far, and gives a little parallax. Near stars move more. The Near Mid Far buttons do the same if you don't tilt.",
+      "poet": "Tilt, or the buttons, walk near to mid to far. Then a further ring: the ii line, apart.",
+      "short": "Tilt the phone to walk near, mid, and far.",
+      "shortPoet": "A lean of the phone walks you nearer or farther."
+    },
+    {
+      "id": "heyo",
+      "q": [
+        "hey ii",
+        "hey",
+        "voice",
+        "call jack",
+        "speech",
+        "mic",
+        "microphone"
+      ],
+      "a": "You can say hey ii, call someone, and it starts the call if they're in your Circle. The mic only listens when you turn it on. Recordings stay on your phone.",
+      "poet": "Say hey ii, call a name, and the phone opens, if they're in the Circle. The mic waits until you turn it on.",
+      "short": "Say hey ii, call someone, and it will start the call if they are in your Circle.",
+      "shortPoet": "Say hey ii, and a name, and it can start the call."
+    },
+    {
+      "id": "tiltswitches",
+      "q": [
+        "tilt off",
+        "tilt on",
+        "settings",
+        "toggle",
+        "sky tilt"
+      ],
+      "a": "Tilt is per room, and there's a master off in Settings. The sky is off unless you turn it on, and then it's only a hint. The Circle is on by default, and you can switch it off.",
+      "poet": "Each room can take tilt, or not. A master off sits in Settings. The sky stays still unless you ask. The Circle leans unless you turn it away.",
+      "short": "Tilt is per room, and you can turn it all off in Settings.",
+      "shortPoet": "Each room can tilt, or you can switch it all off."
+    },
+    {
+      "id": "assistant",
+      "q": [
+        "assistant",
+        "on-device",
+        "local assistant",
+        "ii chat",
+        "what is this"
+      ],
+      "a": "ii chat is the on-device assistant. It stays on this phone and answers from the FAQ and Ask. It can bring in a real setting or tool. Speaking with creator is the only step that leaves the device.",
+      "poet": "This assistant stays on the phone. It answers from what ii already knows. Only a word for the creator would leave.",
+      "short": "ii chat is your assistant on this phone. It answers here. Only a word for the creator would leave.",
+      "shortPoet": "This assistant lives on the phone. Only a note for the creator would go out."
+    },
+    {
+      "id": "bug",
+      "q": [
+        "report a bug",
+        "debug",
+        "bug",
+        "broken",
+        "debug request"
+      ],
+      "a": "You can report a bug from here. I will make a small bundle: room, mode, settings, build, recent errors, and your description. No chats, contacts, or keys. You review it, then a one-time pass can send it to creator.",
+      "poet": "If something breaks, we can gather a small record of the room and the mode, for you to read, then pass once to creator.",
+      "short": "You can report a bug from here. You will see the small bundle first.",
+      "shortPoet": "If something breaks, we can gather a small note for you to read first."
+    },
+    {
+      "id": "pass",
+      "q": [
+        "pass",
+        "outbound",
+        "permission",
+        "privacy",
+        "revoke"
+      ],
+      "a": "ii chat stays local until you grant a one-time pass to creator. It covers only the message or bundle you already saw. It lasts 10 minutes or until it is sent. You can revoke it. Settings, Privacy keeps a log. In this preview the send is a stub.",
+      "poet": "Nothing leaves until you grant a short pass, for creator only, for what you have already seen. You can take it back.",
+      "short": "Nothing leaves until you grant a short pass to the creator. You can take it back.",
+      "shortPoet": "A short pass is the only way out, and only to the creator. You can revoke it."
+    }
+  ],
+  "poetNote": "Poet answers are drafts for Gill to edit. They follow the rhythm of his public 'I am' lines and site poem without copying whole lines.",
+  "fallbackPoet": "I do not have a line for that yet.",
+  "voiceNote": "Eve voice: shorts are one or two spoken sentences. Lists are the list only. Detail lives behind more."
+}

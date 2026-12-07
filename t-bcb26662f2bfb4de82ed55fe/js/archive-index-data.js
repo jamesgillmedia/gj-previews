@@ -1,0 +1,2 @@
+/* ii archive · shell: before a library is added there is one placeholder film. library.js feeds the Archive with the real library. */
+window.GJ_INDEX = {"note":"placeholder · no library yet","count":1,"vocab":{"light":["placeholder"],"colour":["placeholder"],"motion":["still"]},"films":[{"slug":"placeholder","title":"empty archive","meta":"placeholder · add your photos","w":120,"h":90,"a1":{"cols":1,"cw":120,"ch":90},"a2":{"cols":1,"cw":120,"ch":90},"frames":[[1,"","a","a","a"]]}]};
