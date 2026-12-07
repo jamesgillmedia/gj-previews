@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>intake demo · test only</title>
+<style>body{margin:0;background:#050203;color:#FF4457;font:300 12px/1.5 system-ui,sans-serif;letter-spacing:.1em;padding:28px 22px}button{font:inherit;letter-spacing:.2em;color:#FF4457;background:none;border:1px solid #FF4457;border-radius:22px;min-height:44px;padding:0 22px;margin:8px 8px 8px 0}code{color:#e8e4dc;font-size:11px}p{max-width:34em}</style></head>
+<body><h2 style="font-weight:300;letter-spacing:.3em">INTAKE DEMO · TEST ONLY</h2>
+<p>A stand-in for a prototype app. Each button makes a small labelled test image and calls <code>sendToArchive(blob, meta)</code>. It lands in the archive on this origin, sized and named from what is passed. Nothing leaves this device.</p>
+<button id="a">send one layer</button><button id="b">send layer + combined</button><button id="c">send a 2 s clip</button>
+<p id="o"></p>
+<script src="archive-intake.js"></script>
+<script>
+function make(label, hue){ var c=document.createElement('canvas'); c.width=900; c.height=600; var g=c.getContext('2d'); g.fillStyle='hsl('+hue+',40%,25%)'; g.fillRect(0,0,900,600); g.fillStyle='#fff'; g.font='48px sans-serif'; g.fillText('DEMO CAPTURE · '+label,30,320); return new Promise(function(ok){ c.toBlob(ok,'image/jpeg',.85); }); }
+function say(t){ document.getElementById('o').textContent=t; }
+document.getElementById('a').onclick=function(){ make('layer 1',20).then(function(b){ return sendToArchive(b,{source:'demo sender',role:'layer',tags:['demo','layer 1'],title:'Demo Capture',medium:'Digital'}); }).then(function(r){ say('sent · '+JSON.stringify(r)); }); };
+document.getElementById('b').onclick=function(){ Promise.all([make('layer A',200),make('layer B',300),make('combined',100)]).then(function(bs){ var roles=['layer','layer','combined'];
+  return bs.reduce(function(p,b,i){ return p.then(function(){ return sendToArchive(b,{source:'demo sender',role:roles[i],tags:['demo'],title:'Demo Capture',series:'Blend Test'}); }); }, Promise.resolve()); }).then(function(){ say('sent 3 · two layers and the combined'); }); };
+
+document.getElementById('c').onclick=function(){
+  var c=document.createElement('canvas'); c.width=640; c.height=360; var g=c.getContext('2d'), t0=performance.now(), mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].filter(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m);})[0]||'';
+  function draw(){ var t=(performance.now()-t0)/1000; g.fillStyle='hsl('+(t*90%360)+',45%,22%)'; g.fillRect(0,0,640,360); g.fillStyle='#fff'; g.font='34px sans-serif'; g.fillText('DEMO CLIP · '+t.toFixed(1)+' s',30,190); g.beginPath(); g.arc(320+Math.cos(t*4)*200,260,18,0,6.3); g.fill(); }
+  draw(); var poster=null; c.toBlob(function(b){poster=b;},'image/jpeg',.85);
+  var rec=new MediaRecorder(c.captureStream(30), mime?{mimeType:mime}:{}), ch=[]; rec.ondataavailable=function(e){ if(e.data.size) ch.push(e.data); };
+  var iv=setInterval(draw,33);
+  rec.onstop=function(){ clearInterval(iv); var blob=new Blob(ch,{type:rec.mimeType||'video/webm'}); sendToArchive(blob,{source:'demo sender',role:'clip',medium:'clip',title:'Demo Clip',series:'Blend Test',category:'Blender Captures',duration:2,poster:poster,tags:['demo']}).then(function(r){ say('sent a clip ('+blob.type+', '+blob.size+' bytes) · '+JSON.stringify(r)); }); };
+  rec.start(); setTimeout(function(){ rec.stop(); },2000); say('recording 2 s…');
+};
+</script></body></html>
