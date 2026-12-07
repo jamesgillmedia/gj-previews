@@ -1,0 +1,13 @@
+/* Spaces · the sixth chapter (front door). Spaces pieces only. */
+/* a short chapter must still fill the view, or the dock label desyncs */
+#spaces.lv1,#spaces.lv2{min-height:calc(100dvh - var(--dock, 72px) - var(--sb, 0px) - 12px)}
+/* a Spaces piece keeps its stills as a swipeable row under the frame */
+.imm.is-spaces .imm-f,.imm.is-spaces.scoped .imm-f{display:flex!important;flex-wrap:nowrap;gap:6px;margin:8px 0 4px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-height:52px}
+.imm.is-spaces .imm-f:empty{display:none!important}
+.imm.is-spaces .imm-f img{flex:0 0 100px;width:100px;height:42px;object-fit:cover;border-radius:2px;cursor:pointer}
+/* six rows: on a short phone screen the lifted mark can land on the dock; the dock's zoom buttons must always win */
+@media (max-width:734px){.sky .pole .gj-mark{z-index:28}}
+.imm .frame > img.fs-framepeek{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:3}
+/* star list (L1): the title keeps its place; a long credit line ends in … instead of pushing the title out */
+#spaces.lv1 .it .cap b{flex:0 0 auto;max-width:62%;text-overflow:ellipsis}
+#spaces.lv1 .it .cap small{min-width:0;overflow:hidden;text-overflow:ellipsis}

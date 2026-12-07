@@ -1,0 +1,49 @@
+/* MOTION: the original Reduce Motion guards (gilljames main 2ff5dfb). Used only when the phone asks for reduced motion; Tune › Look › motion › full switches this sheet off. */
+/* from site-v3/css/v3.css */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* from site-v3/css/v3.css */
+@media (prefers-reduced-motion:reduce){.sl{transition:none}}
+/* from site-v3/css/v3.css */
+@media (prefers-reduced-motion:reduce){.bd-flash{display:none}}
+/* from site-v3/css/v3.css */
+@media (prefers-reduced-motion:reduce){.frame.fit.sized{transition:none}}
+/* from site-v3/css/v3.css */
+@media (prefers-reduced-motion:reduce){.frame.ld::before{animation:none;border-color:#55DAA1}}
+/* from site-v3/css/sound.css */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* from site-v3-3d/css/v33d.css */
+@media (prefers-reduced-motion:reduce){
+  #film-slides,#film-slides *{transition:none!important}
+}
+/* from site-v3-3d/css/v33d.css */
+@media (prefers-reduced-motion:reduce){
+  .ff-hold .ff-poster{transition:none}
+}
+/* from site-v3-3d/css/v33d.css */
+@media (max-width:734px) and (prefers-reduced-motion:reduce){
+  .sky .pole .gj-mark,html.mm-open .sky .pole .gj-mark{transform:translateY(-112px)}
+}
+/* from site-v3-3d/css/v33d.css */
+@media (prefers-reduced-motion:reduce){
+  #film.lv2 .vis img,#film.lv2 .vis video,
+  .sc-strip .th,.sc-strip .th.on,
+  #film-slides .fs-stage img,#film-slides .fs-thumbs img,#film-slides .fs-thumbs button,
+  .ff-hold .ff-poster,.imm .frame > .fs-holdstill{
+    transition:none !important;
+    animation:none !important;
+  }
+}
+/* from site-v3-3d/css/v33d.css */
+@media (prefers-reduced-motion:reduce){.fd-peek.on{animation:none;opacity:.28}}
+/* from site-v3-3d/css/drawer.css */
+@media (prefers-reduced-motion:reduce){
+ #markmenu .mm-3d,#markmenu.mm-in .mm-3d,#markmenu .mm-3d>nav,#markmenu .mm-plate>*,#markmenu.mm-in .mm-3d>nav,#markmenu.mm-in .mm-plate>*{transform:none!important;transition:opacity .2s linear!important}
+ #markmenu.mm-folding{transition:opacity .2s linear}
+ #crumb .sig,html.mm-open #crumb .sig{transform:none;transition:text-shadow .2s linear}}
+/* from site-v3-3d/css/drawer.css */
+@media (prefers-reduced-motion:reduce){
+ .gj-mark,html.mm-open .gj-mark{transform:none;transition:text-shadow .2s linear}}
+/* from site-v3-3d/css/drawer.css */
+@media (prefers-reduced-motion:reduce){#ghostdial,#ghostdial.out{transition:none}}
+/* from site-v3-3d/css/drawer.css */
+@media (prefers-reduced-motion:reduce){#gj-glitch{animation:none}}
