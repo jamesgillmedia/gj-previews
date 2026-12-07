@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Gill James">
+<meta name="theme-color" content="#8E8E8C">
+<title>Ice Cream Scooper · casting pack · joio</title>
+<style>
+@font-face{font-family:"Julius Sans One";src:url("fonts/JuliusSansOne-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Light.ttf") format("truetype");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Aboriginal";src:url("fonts/NotoSansCanadianAboriginal-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+:root{
+  --paper:#8E8E8C;
+  --ink:#141312;
+  --red:#C13B32;
+  --rose:#c98a95;
+  --line:rgba(20,19,18,.42);
+  --gap:16px;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Poppins,Helvetica,Arial,sans-serif;
+  font-weight:300;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+html{background:var(--paper)}
+body{min-height:100%;position:relative}
+.grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(20,19,18,.28) .55px,transparent .65px);
+  background-size:var(--gap) var(--gap);
+}
+.flecks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fleck{position:absolute;border-radius:50%;background:var(--rose);opacity:.85}
+.glow{
+  position:absolute;left:-70px;bottom:-20px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(193,59,50,.42),rgba(193,59,50,.14) 45%,transparent 70%);
+  z-index:2;pointer-events:none;
+}
+.rdot{
+  position:absolute;left:22px;bottom:18px;width:9px;height:9px;border-radius:50%;
+  background:var(--red);z-index:5;pointer-events:none;
+}
+.wrap{position:relative;z-index:3;max-width:40rem;margin:0 auto;padding:1.15rem 1.15rem 5.2rem}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.35rem}
+.caption{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.55rem;line-height:1;padding-top:.15rem;
+}
+.caption .dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:block;flex:0 0 auto}
+.marks{display:flex;align-items:center;gap:.7rem}
+.tansi{font-family:"Noto Aboriginal",Euphemia,sans-serif;font-size:1.15rem;letter-spacing:.04em;line-height:1;font-weight:400}
+.moon{width:28px;height:28px;display:block}
+h1{font-weight:300;font-size:2.05rem;letter-spacing:.02em;line-height:1.12;margin:0 0 .35rem}
+h1 small{
+  display:block;font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;margin-top:.5rem;font-weight:400
+}
+.lede{font-size:1.05rem;line-height:1.45;margin:0 0 1.15rem}
+.toc{list-style:none;margin:0 0 1.6rem;padding:0;border-top:.5px solid var(--line)}
+.toc a{
+  display:block;color:var(--ink);text-decoration:none;
+  font-size:1.05rem;line-height:1.4;padding:.7rem 0;
+  border-bottom:.5px solid var(--line);
+}
+.toc a span{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:9px;letter-spacing:.22em;margin-right:.7rem
+}
+.pdf-link{
+  display:inline-block;margin:0 0 1.8rem;
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink);text-decoration:none;
+  border-bottom:1.5px solid var(--red);padding-bottom:.15rem;
+}
+.heroes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 10px}
+.heroes figure,.shot{margin:0}
+.heroes .ph{aspect-ratio:3/4;overflow:hidden;background:#7a7a78}
+.heroes img,.shot img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#7a7a78}
+.wide{margin:0 0 1.5rem}
+.wide .ph{aspect-ratio:8/5;overflow:hidden;background:#7a7a78}
+figcaption{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:8px;letter-spacing:.16em;text-transform:uppercase;
+  margin-top:.35rem;line-height:1.4
+}
+h2{
+  font-weight:300;font-size:1.65rem;letter-spacing:.02em;line-height:1.15;
+  text-transform:lowercase;margin:2.1rem 0 .85rem;
+  padding-top:1.1rem;border-top:.5px solid var(--line)
+}
+h2 .no{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:10px;letter-spacing:.22em;display:block;margin-bottom:.35rem;text-transform:uppercase;font-weight:400
+}
+p,li{font-size:1.02rem;line-height:1.5}
+p{margin:0 0 .85rem}
+a{color:var(--ink)}
+.note,.draft-flag,.caveat{
+  border-top:2px solid var(--ink);border-bottom:.5px solid var(--line);
+  padding:.85rem 0;margin:0 0 1.1rem;
+}
+.draft-flag{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;line-height:1.5;
+  border-top:2px solid var(--red);
+}
+.draft-flag b{font-weight:400;color:var(--red)}
+.letter{
+  margin:0 0 1.2rem;padding:0;
+}
+.letter p{margin:0 0 .7rem;max-width:36rem}
+.letter .sign{margin-top:1.1rem}
+.letter .ps{margin-top:1.15rem}
+.metals{display:flex;flex-direction:column;gap:0;margin:0 0 1.2rem}
+.metal{border-top:.5px solid var(--line);padding:.95rem 0}
+.metal:last-child{border-bottom:.5px solid var(--line)}
+.metal h3{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:400;
+  margin:0 0 .45rem
+}
+.metal p{font-size:.95rem;margin:0 0 .5rem}
+.metal p:last-child{margin:0}
+.metal .k{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:8px;letter-spacing:.16em;text-transform:uppercase;display:block;margin:0 0 .15rem
+}
+.shops{list-style:none;margin:0 0 1.2rem;padding:0}
+.shops li{border-top:.5px solid var(--line);padding:.85rem 0}
+.shops li:last-child{border-bottom:.5px solid var(--line)}
+.shops a{text-decoration:none;border-bottom:1px solid var(--line)}
+.shops .name{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:.25rem
+}
+.shops .where{font-size:.95rem;line-height:1.45;margin:0 0 .35rem}
+.badge{
+  display:inline-block;
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:8px;letter-spacing:.16em;text-transform:uppercase;
+  border:.6pt solid var(--ink);padding:.12rem .35rem;line-height:1.3;margin-top:.15rem
+}
+.steps{list-style:none;margin:0 0 1.2rem;padding:0;counter-reset:s}
+.steps li{
+  counter-increment:s;position:relative;
+  padding:.9rem 0 .9rem 2.4rem;
+  border-top:.5px solid var(--line)
+}
+.steps li:last-child{border-bottom:.5px solid var(--line)}
+.steps li:before{
+  content:counter(s,decimal-leading-zero);
+  position:absolute;left:0;top:1.05rem;
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:11px;letter-spacing:.18em
+}
+.steps strong{font-weight:400}
+.rose{margin:2rem 0 1rem;padding:1rem 0;border-top:2px solid var(--ink)}
+.foot{
+  display:flex;justify-content:flex-end;align-items:center;
+  margin-top:2rem;padding-top:1rem;padding-bottom:.2rem;padding-right:0
+}
+.foot .mark{font-family:"Noto Aboriginal",Euphemia,sans-serif;font-size:1.1rem}
+.foot .date{
+  font-family:"Julius Sans One",Helvetica,sans-serif;
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase
+}
+@media (max-width:420px){
+  .wrap{padding:1rem 1rem 5.4rem}
+  h1{font-size:1.85rem}
+  .heroes{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="grid" aria-hidden="true"></div>
+<div class="flecks" aria-hidden="true">
+<div class="fleck" style="left:4.25%;top:78.80%;width:5.2px;height:5.8px;transform:rotate(-20deg)"></div>
+<div class="fleck" style="left:3.61%;top:62.60%;width:5.3px;height:5.2px;transform:rotate(7deg)"></div>
+<div class="fleck" style="left:20.13%;top:63.50%;width:5.0px;height:5.4px;transform:rotate(4deg)"></div>
+<div class="fleck" style="left:25.36%;top:42.73%;width:4.0px;height:2.9px;transform:rotate(18deg)"></div>
+<div class="fleck" style="left:43.13%;top:45.11%;width:3.4px;height:3.9px;transform:rotate(15deg)"></div>
+<div class="fleck" style="left:92.23%;top:75.87%;width:4.5px;height:4.1px;transform:rotate(-0deg)"></div>
+<div class="fleck" style="left:44.95%;top:72.03%;width:5.5px;height:5.9px;transform:rotate(-25deg)"></div>
+<div class="fleck" style="left:3.59%;top:40.19%;width:6.0px;height:5.9px;transform:rotate(16deg)"></div>
+<div class="fleck" style="left:28.52%;top:50.20%;width:5.2px;height:3.8px;transform:rotate(2deg)"></div>
+<div class="fleck" style="left:2.35%;top:10.90%;width:4.9px;height:5.4px;transform:rotate(1deg)"></div>
+<div class="fleck" style="left:42.44%;top:56.69%;width:3.4px;height:2.6px;transform:rotate(-13deg)"></div>
+<div class="fleck" style="left:40.90%;top:94.57%;width:3.3px;height:2.5px;transform:rotate(-3deg)"></div>
+<div class="fleck" style="left:7.16%;top:72.43%;width:5.3px;height:5.7px;transform:rotate(-9deg)"></div>
+<div class="fleck" style="left:6.48%;top:33.44%;width:4.6px;height:3.8px;transform:rotate(16deg)"></div>
+<div class="fleck" style="left:73.25%;top:73.50%;width:5.3px;height:6.0px;transform:rotate(-20deg)"></div>
+<div class="fleck" style="left:49.86%;top:11.23%;width:3.9px;height:3.2px;transform:rotate(26deg)"></div>
+</div>
+<div class="glow" aria-hidden="true"></div>
+<div class="rdot" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <div class="caption">Gill James <span class="dot"></span> Joio</div>
+    <div class="marks">
+      <span class="tansi">ᑕᐣᓯ</span>
+      <img class="moon" src="img/j-moon-mark.png" alt="">
+    </div>
+  </header>
+
+  <h1>Ice Cream Scooper<small>joio · 2023 · casting pack</small></h1>
+  <p class="lede">A cream ceramic bowl on a charred, carved wood handle. This pack is for exploring a metal version — bronze, aluminum or stainless — from the finished master.</p>
+  <p class="lede">Research is from 14 November 2026. No one has been contacted, and nothing has been sent.</p>
+
+  <a class="pdf-link" href="ice-cream-scooper-casting-pack.pdf">Open the PDF</a>
+
+  <div class="heroes">
+    <figure>
+      <div class="ph"><img src="img/scoop-hand.jpg" alt="Ice Cream Scooper held in the hand, front view"></div>
+      <figcaption>In hand, front</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="img/scoop-three-quarter.jpg" alt="Ice Cream Scooper held in the hand, three-quarter view"></div>
+      <figcaption>Three-quarter</figcaption>
+    </figure>
+    <figure>
+      <div class="ph"><img src="img/scoop-side.jpg" alt="Ice Cream Scooper, bowl in profile"></div>
+      <figcaption>Bowl profile</figcaption>
+    </figure>
+  </div>
+  <figure class="wide shot">
+    <div class="ph"><img src="img/scoop-paddles.jpg" alt="Ice Cream Scooper among carved paddles"></div>
+    <figcaption>Among paddles</figcaption>
+  </figure>
+
+  <nav>
+    <ol class="toc">
+      <li><a href="#letter"><span>01</span>Draft letter</a></li>
+      <li><a href="#metals"><span>02</span>The three metals</a></li>
+      <li><a href="#foundries"><span>03</span>Foundries</a></li>
+      <li><a href="#next"><span>04</span>Next steps</a></li>
+    </ol>
+  </nav>
+
+  <section id="letter">
+    <h2><span class="no">01</span>Draft letter</h2>
+    <p class="draft-flag"><b>Draft. Not sent.</b> Addressed to a BC foundry, for Gill to send himself when he is ready.</p>
+    <div class="letter">
+      <p>Good morning</p>
+      <p>Let me briefly introduce myself, I'm Gill, a Cree-Métis mixed media artist focusing on music, lighting design, spatial design, cinematography, woodworking and visual art. A selection of my work is at gilljames.com.</p>
+      <p>I'm writing because I'd like to explore a metal version of a finished piece. It's an ice cream scoop, a cream ceramic bowl on a charred, carved wood handle. I'm looking at bronze, aluminum or stainless, and I'd love to hear whether this is something you would take on.</p>
+      <p>The finished scoop would be the master. I think the path is to scan or mould it, then make a wax or resin pattern for a pour. I don't have a preferred alloy yet.</p>
+      <p>Let me know if you would be interested in talking about it?</p>
+      <p>I look forward to hearing from you!</p>
+      <p class="sign">Best,<br><br>Gill</p>
+      <p class="ps">Ps. If you'd like please check out a selection of my work below<br>gilljames.com</p>
+    </div>
+  </section>
+
+  <section id="metals">
+    <h2><span class="no">02</span>The three metals</h2>
+    <p>From the 14 November research brief. Aluminum and bronze can be poured. Stainless is usually machined or stamped.</p>
+    <p>The recommended first path for a prototype that keeps the carved character is to scan the finished master, then print a wax or resin pattern, and have a BC art foundry pour silicon bronze or aluminum. Stainless is the safest food-contact choice, but it is usually machined or stamped, not poured at an art foundry.</p>
+    <div class="metals">
+      <article class="metal">
+        <h3>Stainless steel (prefer 316 / 316L)</h3>
+        <p><span class="k">How it is usually made</span> Everyday scoops are stamped, drawn, or CNC-machined. For a one-off organic form, CNC from the 3D scan is the usual path. Investment casting of 316 is realistic for a one-off or a small batch if an industrial caster will accept a 3D-printed pattern. It is not the default at a typical BC art foundry.</p>
+        <p><span class="k">Food safety</span> Bare, polished or electropolished, passivated 316 is the safest bowl of the three metals. Dishwasher use is generally fine on uncoated stainless. Do not presume every coating (PVD, ceramic, enamel) is food-safe or dishwasher-safe.</p>
+      </article>
+      <article class="metal">
+        <h3>Aluminum (cast)</h3>
+        <p><span class="k">How it is usually made</span> It can be poured at the same BC art foundries that pour bronze. Lost-wax / ceramic-shell from a printed pattern or a silicone mould of the master is the better match for this object. Sand casting is cheaper to tool but will hold less of the carved texture.</p>
+        <p><span class="k">Food safety</span> Health Canada treats anodized and bare aluminum cookware as everyday materials, with cautions: wash by hand, avoid scratching, do not cook or store acidic or salty foods in worn or pitted aluminum for long periods, and note that some imported aluminum cookware has been found to transfer lead. Ice cream contact is brief and cold, which is closer to existing aluminum scoops than to cookware, but the scoop should still be made from a documented food-related alloy, not scrap. Bare aluminum will oxidize in the dishwasher.</p>
+      </article>
+      <article class="metal">
+        <h3>Bronze (prefer silicon bronze / Everdur)</h3>
+        <p><span class="k">How it is usually made</span> This is the metal that will most faithfully carry the carved master. BC art foundries already pour it. Lost-wax is the best default.</p>
+        <p><span class="k">Food safety — the main caveat</span> Bronze is a copper alloy. Health Canada says uncoated copper should not be used to cook or store food, because large amounts of copper can be poisonous, and copper is reactive. Specify a documented, low-lead silicon bronze. Keep the bowl bare and well polished (no patina, no wax, no lacquer on the food-contact surface). Confine patina to the handle. Get an alloy certificate and, before any sale as a utensil, a migration test. Until then, treat a bronze proof as an art object that can be tested in the studio, not as a product.</p>
+      </article>
+    </div>
+    <p>Do not sell a bronze or aluminum scoop as a utensil until the alloy is certified and the bowl is left bare or given a documented food-contact finish.</p>
+  </section>
+
+  <section id="foundries">
+    <h2><span class="no">03</span>Foundries</h2>
+    <p>BC shops from the November brief, each marked not yet contacted. No foundry was contacted and no quote was obtained.</p>
+    <ul class="shops">
+      <li>
+        <a class="name" href="https://www.sharifartfoundry.com/">Sharif Art Foundry</a>
+        <p class="where">Maple Ridge, BC. Artist-run (Kambiz Sharif). Lost-wax / ceramic-shell; bronze, aluminum, and other metals. Closest full art foundry to Vancouver for a poured prototype. No public rate card.</p>
+        <span class="badge">Not yet contacted</span>
+      </li>
+      <li>
+        <a class="name" href="https://burtonbronzefoundry.com/">Burton Bronze Foundry</a>
+        <p class="where">Salt Spring Island, BC. Artist-run (Jacob Burton). Everdur silicon bronze, also aluminum investment casting; limited editions; they already take carved wood originals. No public rate card.</p>
+        <span class="badge">Not yet contacted</span>
+      </li>
+      <li>
+        <a class="name" href="https://www.obronze.com/">Ornamental Bronze Limited</a>
+        <p class="where">Richmond, BC (since 1928). Bronze, brass, and aluminum; sand-mould memorial and industrial work; custom and one-offs. Published 6-to-8-week production time for most products.</p>
+        <span class="badge">Not yet contacted</span>
+      </li>
+      <li>
+        <a class="name" href="http://www.achinbackfoundry.com/">Achinback Foundry</a>
+        <p class="where">Victoria, BC. Custom aluminum, brass, and bronze for industry and artists.</p>
+        <span class="badge">Not yet contacted</span>
+      </li>
+      <li>
+        <a class="name" href="http://www.hotbronzefoundry.com/">The Bronze Foundry</a>
+        <p class="where">Vancouver Island (Jock Hildebrand). Lost-wax sculpture.</p>
+        <span class="badge">Not yet contacted</span>
+      </li>
+    </ul>
+    <p>For stainless, the brief’s path is separate and also not yet contacted: Niagara Investment Castings in St. Catharines, ON, for a one-off or small-batch investment cast from a 3D-printed pattern (typical lead 4–6 weeks; confirm 316, wall thickness, and whether they will take a single utensil); or a Metro Vancouver machine shop for CNC from the scan, with no single shop recommended because none was asked to quote. Artcast in Halton Hills, ON, can be a backup for bronze or aluminum and lists stainless lost-wax via a third party.</p>
+    <p>Scan first, when Gill is ready: 3DRE in Surrey, or 604 Scans in Vancouver. Neither has been contacted.</p>
+    <div class="caveat">
+      <p><span class="k" style="font-family:'Julius Sans One',Helvetica,sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;display:block;margin-bottom:.4rem">On price</span> Published numbers in the brief are labelled. “Several thousand dollars” and lot minimums are planning envelopes, not prices for this scoop. Sharif and Burton have no public rate card. A Quebec art foundry, Fonderie d’Art d’Inverness, says a small bronze from an existing model, for a limited edition, “can represent several thousand Canadian dollars.” A scoop is simpler than figurative sculpture, so a quote could come in lower — or not. Use “a few thousand CAD for a finished first bronze or aluminum, including mould / first wax” as a budget to test, not as a price. Foundry Works lists prototype castings from CAD $12,500; that is an industrial package floor, not a handheld art object, and is not a useful cost anchor. A 2026 industrial reference range for a simple CNC prototype is USD $50–$300 or more; a sculptural scoop with 5-axis work and a hand polish will likely sit above the simple-part end of that range. Those figures are not a quote for this object. Do not set a retail number before a real foundry or shop quote exists.</p>
+    </div>
+  </section>
+
+  <section id="next">
+    <h2><span class="no">04</span>Next steps</h2>
+    <ol class="steps">
+      <li><strong>Pick a metal.</strong> Bronze or aluminum for a first poured prototype that keeps the carved character. Stainless if the scoop will be sold as a utensil.</li>
+      <li><strong>Send outreach.</strong> Gill sends the letter himself, when he is ready. Nobody else should contact a shop.</li>
+      <li><strong>Get a scan or pattern made.</strong> Scan or mould the finished master, then make a wax or resin pattern. A cheap fit-check print comes before any metal is poured.</li>
+      <li><strong>Cast and finish.</strong> Pour or machine the first piece, then finish it. Keep a bronze or aluminum bowl bare, or give it a documented food-contact finish, before any sale as a utensil.</li>
+    </ol>
+  </section>
+
+  <aside class="rose">
+    <h2 style="border-top:0;padding-top:0;margin-top:0"><span class="no">A note</span>Rosebuds</h2>
+    <p>Rosebuds (2024) is a separate finished photo piece. It is not part of this casting project.</p>
+  </aside>
+
+  <footer class="foot">
+    <span class="date">14 November 2026 · research<br>7 December 2026 · pack</span>
+  </footer>
+</main>
+</body>
+</html>
