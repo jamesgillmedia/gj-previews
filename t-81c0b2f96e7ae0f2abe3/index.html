@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="googlebot" content="noindex, nofollow">
+<meta name="theme-color" content="#8E8E8C"><link rel="icon" href="assets/mark.png">
+<title>J moon · sketches</title>
+<style>@font-face{font-family:Poppins;font-weight:300;src:url(assets/fonts/poppins-Light.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:400;src:url(assets/fonts/poppins-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/poppins-Medium.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Syl;font-weight:400;src:url(assets/fonts/noto-canab-sig.woff2) format("woff2");unicode-range:U+1400-167F}
+:root{--paper:#8E8E8C;--ink:#1F1E1C;--rule:rgba(43,42,40,.55);--red:#C41212;--moon:#2A2118;--paper2:#d9d8d2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:transparent;color:var(--ink);font:400 15px/1.65 Poppins,Syl,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.paper,.flecks,.glow{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.paper{background-color:var(--paper);background-image:radial-gradient(circle,rgba(60,60,58,.2) 1px,transparent 1.3px);background-size:14px 14px}
+
+.glow{background:radial-gradient(circle at 0% 100%,rgba(198,48,40,.3) 0,rgba(198,48,40,.1) 26%,rgba(198,48,40,0) 48%)}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 56px}
+.cap{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0 18px;border-bottom:1px solid var(--rule)}
+.sig{display:flex;align-items:center;gap:12px}
+.mark{display:block;width:44px;height:21px;background:url(assets/mark.png) center/contain no-repeat}
+.moon{display:block;width:17px;height:19px;background:url(assets/moon.png) center/contain no-repeat;filter:drop-shadow(0 0 5px rgba(42,33,24,.35))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{padding:26px 0 8px}
+h1{font-weight:300;font-size:40px;line-height:1.05;letter-spacing:-.01em;margin:0 0 8px}
+.sub{margin-bottom:10px}
+.caveat{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
+section{padding-top:28px}
+h2{font-weight:400;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+.versions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 12px}
+.versions button{min-height:44px;padding:8px 6px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 11px/1.2 Poppins,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.versions button[aria-pressed="true"]{background:var(--ink);color:var(--paper2)}
+.note{font-size:14px;line-height:1.55;min-height:4.4em}
+.specs{font-size:12px;margin-top:8px;letter-spacing:.02em}
+.player{display:flex;align-items:center;gap:14px;background:var(--ink);color:#d9d8d2;padding:12px 14px;margin-top:14px}
+.pb{flex:none;width:44px;height:44px;border:1px solid #d9d8d2;border-radius:50%;background:none;color:#d9d8d2;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pb i{display:block;width:0;height:0;border-left:13px solid #d9d8d2;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.pb.on i{width:13px;height:15px;border:0;margin:0;background:linear-gradient(90deg,#d9d8d2 0 38%,transparent 38% 62%,#d9d8d2 62%)}
+.track{flex:1;min-width:0}
+.tl{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;margin-bottom:2px;font-weight:400;text-transform:uppercase}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#d9d8d2 var(--p,0%),rgba(217,216,210,.3) var(--p,0%))}
+input[type=range]::-moz-range-track{height:2px;background:rgba(217,216,210,.3)}
+input[type=range]::-moz-range-progress{height:2px;background:#d9d8d2}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);border:0;margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:0}
+.hint{font-size:12px;margin-top:10px}
+.dls{list-style:none;margin-top:8px}
+.dls li{border-bottom:1px solid rgba(43,42,40,.28)}
+.dls a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;text-decoration:none;min-height:44px}
+.dls a span:last-child{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 12px 4px rgba(198,48,40,.4)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+.nojs .rv{opacity:1;transform:none}
+@media(min-width:560px){h1{font-size:52px}}
+
+figure{margin:14px 0 6px}figure img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
+figcaption{margin-top:6px}
+.rec{display:inline-block;border:1px solid var(--red);color:var(--red);padding:2px 9px;border-radius:999px;margin-left:8px}
+dl{margin:8px 0 0}dt{margin-top:14px}dd{margin:2px 0 0;font-size:14px;line-height:1.55}
+.lk{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;min-height:44px;border-bottom:1px solid rgba(43,42,40,.28);text-decoration:none}
+.lk span:last-child{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px}
+</style></head>
+<body>
+<div class="paper" aria-hidden="true"></div><div class="flecks" aria-hidden="true"></div><div class="glow" aria-hidden="true"></div>
+<div class="wrap">
+<header class="top"><div class="sig"><span class="mark" aria-hidden="true"></span><span class="sr">ᑕᐣᓯ</span><span class="moon" aria-hidden="true"></span></div><span class="cap">Sketches · J moon</span></header>
+<div class="hero"><p class="cap">gilljames.com · Lost Coffee</p><h1>The J moon</h1>
+<p class="sub">Where it already is, where it was missing, and where it goes. Every picture below is a screenshot of a real build with the real moon file laid in. Nothing is redrawn.</p></div>
+
+<section><h2>What it is</h2>
+<figure><img src="img/shape.png" alt="Left: the plain crescent the front door draws today. Right: the J moon, whose lower horn curls out like the hook of a J." width="860" height="460"><figcaption class="cap">Left, the plain crescent on the front door today. Right, the J moon.</figcaption></figure>
+<p class="note">The J moon is the crescent from the ISO app's moon button: the lower horn runs long and hooks like the tail of a J. The same file is already in the Silence pack, the depth listen and the ii packs (assets/moon.png). This pass uses that file as it is. The drawn crescents on the front door are a different, symmetric shape, so they are the ones that were wrong.</p></section>
+
+<section><h2>Where it stands</h2><dl>
+<dt class="cap">Already the J moon</dt><dd>ISO app · Silence media pack · Depth listen · Pack copy draft · ii studio pack · oziizo pack</dd>
+<dt class="cap">Wrong shape (plain crescent)</dt><dd>Front door: the HOME link, the moon beside the name, and the moon in the water.</dd>
+<dt class="cap">Missing</dt><dd>Front door: Sound room (the Lost Coffee and Mothers Moniker player) and the list page. Lost Coffee: album art picks and album art options.</dd>
+<dt class="cap">Not touched, your call</dt><dd>ii integration sheet (its footer has a typeset letter J where the moon goes) and the archive plan.</dd></dl></section>
+
+<section><h2>1 · Front door</h2>
+<p class="note" style="min-height:0">Same size, same place, same cyan and red split. Only the shape changes, on the HOME link, beside the name, and in the water reflection. One option, so no A, B, C.<span class="rec">Recommended</span></p>
+<figure><img src="img/cmp-home-393.png" alt="Front door top, iPhone 15 width, today and with the J moon" width="770" height="1024"><figcaption class="cap">iPhone 15 · 393 wide</figcaption></figure>
+<figure><img src="img/cmp-home-375.png" alt="Front door top, iPhone SE width, today and with the J moon" width="750" height="984"><figcaption class="cap">iPhone SE · 375 wide</figcaption></figure></section>
+
+<section><h2>2 · Sound room</h2>
+<p class="note" style="min-height:0"><strong>A</strong> sits the J moon next to the ᑕᐣᓯ in the top bar, the same pairing as the packs. <strong>B</strong> makes it the playhead, which changes the player you like. <strong>C</strong> puts it after the song name and crowds the line.<span class="rec">Recommend A</span></p>
+<figure><img src="img/cmp-sound.png" alt="Sound room options A, B and C" width="1052" height="1180"><figcaption class="cap">Top bar and player, iPhone 15</figcaption></figure></section>
+
+<section><h2>3 · List page</h2>
+<p class="note" style="min-height:0">One small J moon at the right end of the back row, in the page ink.<span class="rec">Recommended</span></p>
+<figure><img src="img/cmp-list.png" alt="List page today and with the J moon" width="1052" height="700"><figcaption class="cap">iPhone 15</figcaption></figure></section>
+
+<section><h2>4 · Silence album art pages</h2>
+<p class="note" style="min-height:0"><strong>A</strong> sits after the label in the top row, as the packs do. <strong>B</strong> sits by the title and is the largest. <strong>C</strong> rests on the rule under the header and crowds the toggle. The moon takes the page's own text colour, so in the red look it is amber, never white.<span class="rec">Recommend A</span></p>
+<figure><img src="img/cmp-art-393-main.png" alt="Album art header, main look, 393 wide" width="786" height="1100"><figcaption class="cap">Main look · 393 wide</figcaption></figure>
+<figure><img src="img/cmp-art-393-red.png" alt="Album art header, 1-bit red look, 393 wide" width="786" height="1100"><figcaption class="cap">1-bit red look · 393 wide</figcaption></figure>
+<figure><img src="img/cmp-art-375-main.png" alt="Album art header, main look, 375 wide" width="750" height="1100"><figcaption class="cap">Main look · 375 wide (A still fits)</figcaption></figure>
+<figure><img src="img/cmp-art-375-red.png" alt="Album art header, 1-bit red look, 375 wide" width="750" height="1100"><figcaption class="cap">1-bit red look · 375 wide</figcaption></figure></section>
+
+<section><h2>Built from the recommendations</h2>
+<a class="lk" href="../t-953ad5d2b14f567a7c22/"><span>Front door with the J moon</span><span>Open</span></a>
+<a class="lk" href="../t-953ad5d2b14f567a7c22/site-v3-3d/sound/"><span>Sound room</span><span>Open</span></a>
+<a class="lk" href="../t-953ad5d2b14f567a7c22/site-v3-3d/list/"><span>List page</span><span>Open</span></a>
+<a class="lk" href="../t-033ae0d90bcdf4f2f611/"><span>Gill's picks (album art) with the J moon</span><span>Open</span></a>
+<a class="lk" href="../t-8705531f00020bb50b9e/"><span>Album art options with the J moon</span><span>Open</span></a>
+<p class="hint" style="margin-top:10px">Private, unlisted previews. The live site, /latest and /cks are untouched.</p></section>
+
+<footer><span class="cap"><span lang="cr" style="letter-spacing:0;font-size:1.25em">ᑕᐣᓯ</span> · J moon</span><span class="dot" aria-hidden="true"></span></footer>
+</div></body></html>
