@@ -1,0 +1,17 @@
+{
+  "name": "ii archive",
+  "short_name": "archive",
+  "description": "your photo archive, kept on this device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060304",
+  "theme_color": "#060304",
+  "icons": [
+    { "src": "icons/mark-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "icons/mark-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ],
+  "share_target": { "action": "./share-target", "method": "POST", "enctype": "multipart/form-data", "params": { "files": [ { "name": "photos", "accept": ["image/*", "video/*"] } ] } }
+}

@@ -1,0 +1,73 @@
+/* bubble round, item 1 · the bubble's light for our Messages skin and Ask (#msg-ours, #ask).
+   My call: a soft edge glow in the depth colour. Every bubble is dark glass with a hairline rim; what you send carries
+   a quiet glow outside its edge (here, cream-gold; coral-red in red mode; rose in rose; red luminance steps in Full
+   red), what comes in carries the mid rose rim and no glow. The words sit on dark glass in a pale ink (on pale glass in
+   light), so the light never covers or washes out the text. No teal, no mint, no star glyphs.
+   The builder skin (#msg .mz-b) gets the same light in core/iione.css. Loaded after css/iichat.css. */
+
+/* night: the real depth hues */
+html:not(.red):not(.im-light) #msg-ours, html:not(.red):not(.im-light) #ask {
+  --im-sent: rgba(221, 188, 137, .12);
+  --im-sent-edge: rgba(221, 188, 137, .58);
+  --im-sent-ink: #f6efe2;
+  --im-sent-glow: rgba(221, 188, 137, .26);
+  --im-recv: rgba(34, 26, 30, .62);
+  --im-recv-edge: rgba(188, 143, 148, .34);
+  --im-recv-ink: #eee6e8;
+}
+/* red: the safelight; sent rim in near coral-red, received in pale rose, both on dark glass */
+html.red:not(.im-light) #msg-ours, html.red:not(.im-light) #ask {
+  --im-sent: rgba(176, 28, 48, .2);
+  --im-sent-edge: rgba(255, 98, 110, .62);
+  --im-sent-ink: #ffd8dc;
+  --im-sent-glow: rgba(255, 68, 87, .26);
+  --im-recv: rgba(34, 6, 10, .6);
+  --im-recv-edge: rgba(255, 176, 184, .3);
+  --im-recv-ink: #ffd4d8;
+}
+/* rose */
+html.red.tone-rose:not(.im-light) #msg-ours, html.red.tone-rose:not(.im-light) #ask {
+  --im-sent: rgba(160, 40, 60, .2);
+  --im-sent-edge: rgba(255, 176, 184, .62);
+  --im-sent-ink: #ffe6e9;
+  --im-sent-glow: rgba(255, 150, 165, .24);
+  --im-recv: rgba(38, 10, 16, .58);
+  --im-recv-edge: rgba(188, 143, 148, .4);
+  --im-recv-ink: #ffe4e7;
+}
+/* Full red: red luminance steps only (here #F0B4B4 · near #E1626B · mid #8A3A42 · far #4C2C31) */
+html[data-palette="fullred"].red:not(.im-light):not(.bl-x) #msg-ours, html[data-palette="fullred"].red:not(.im-light):not(.bl-x) #ask {
+  --im-sent: rgba(120, 12, 22, .28);
+  --im-sent-edge: rgba(240, 180, 180, .55);
+  --im-sent-ink: #ffd6d6;
+  --im-sent-glow: rgba(225, 98, 107, .24);
+  --im-recv: rgba(28, 4, 6, .62);
+  --im-recv-edge: rgba(138, 58, 66, .62);
+  --im-recv-ink: #f0b4b4;
+  --im-here: #F0B4B4; --im-near: #E1626B; --im-mid: #8A3A42; --im-far: #4C2C31;
+}
+/* light (day mode, or our own light toggle): pale glass, ink dark, the rim in the light set's deeper here */
+html.day:not(.red) #msg-ours, html.day:not(.red) #ask,
+html.im-light #msg-ours, html.im-light #ask {
+  --im-sent: rgba(250, 244, 234, .92);
+  --im-sent-edge: rgba(138, 92, 40, .62);
+  --im-sent-ink: #2a2024;
+  --im-sent-glow: rgba(176, 122, 58, .24);
+  --im-recv: rgba(255, 255, 255, .6);
+  --im-recv-edge: rgba(142, 94, 100, .36);
+  --im-recv-ink: #2a2024;
+  --im-glass: rgba(247, 241, 232, .88);
+  --im-line: rgba(180, 160, 168, .28);
+  --im-meta: rgba(90, 64, 70, .72);
+  --im-soft: #2a2420;
+  --im-here: #8a6a28; --im-near: #c24e42; --im-mid: #a87880; --im-far: #f6efe6;
+}
+/* the glow lives outside the bubble: a quiet ring of light, never a fill over the words */
+#msg-ours .im-b.me, #ask .im-b.me {
+  background: linear-gradient(165deg, rgba(255, 255, 255, .05), var(--im-sent));
+  box-shadow: 0 0 14px var(--im-sent-glow), inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+html.day:not(.red) #msg-ours .im-b.me, html.day:not(.red) #ask .im-b.me, html.im-light #msg-ours .im-b.me, html.im-light #ask .im-b.me { box-shadow: 0 1px 10px var(--im-sent-glow); }
+#msg-ours .im-b.them, #ask .im-b.them { background: var(--im-recv); }
+/* mint belongs to the dot alone: the typing dots in red mode take the near step instead */
+html.red:not(.im-light) .im-typing i { background: var(--depth-near, #E1626B); border-color: var(--depth-near, #E1626B); box-shadow: 0 0 6px rgba(225, 98, 107, .5); }

@@ -1,0 +1,190 @@
+/* ii red: the 35 mm room, full screen, night, 1-bit ᑕᐣᓯ chrome.
+   Viewfinder stays true colour. Hairlines, spaced caps, a quiet middot grid, the red dot, a rose fleck.
+   No white flash: a capture dips dark. No blur. In red mode the mint stays on the always-on red-mode dot alone. */
+#iicam { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: #050203; color: #f3f3ee;
+  font-family: Poppins, "Julius Sans One", sans-serif; --ic-ink: #f3f3ee; --ic-dim: rgba(243,243,238,.62); --ic-hair: rgba(243,243,238,.28);
+  --ic-red: #FF4457; --ic-rose: #FFB0B8; --ic-paper: #f3f3ee; --ic-t: 260ms; --ic-ease: cubic-bezier(.22,.7,.2,1);
+  --ic-dip: .55; --ic-dipms: 140ms; touch-action: none; overflow: hidden; }
+#iicam[hidden] { display: none !important; }
+#iicam, #iicam * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.camming { background: #050203; }
+html.camming #mark-tip, html.camming #dial-tip, html.camming #readout,
+html.camming #rail, html.camming #master, html.camming #master-read, html.camming #master2, html.camming .gdial { opacity: 0 !important; pointer-events: none !important; }
+html.camming #mark-tip { opacity: 0 !important; }
+html.camming #chrome { z-index: 200 !important; }
+html.camming #chrome .hit44, html.camming #iit .ii-red { pointer-events: auto; }
+
+/* top bar */
+#iicam .ic-top { position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) calc(54px + env(safe-area-inset-right, 0px)) 6px calc(58px + env(safe-area-inset-left, 0px));
+  pointer-events: none; }
+#iicam .ic-top > * { pointer-events: auto; }
+#iicam .ic-fmt { margin: 0; padding: 0 10px; height: 26px; border-radius: 13px; border: 1px solid var(--ic-hair); background: rgba(5,2,3,.4);
+  color: var(--ic-ink); font: 500 10px/26px Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+#iicam .ic-tools { display: flex; align-items: center; gap: 2px; height: 32px; padding: 0 4px; border-radius: 16px; border: 1px solid var(--ic-hair); background: rgba(5,2,3,.45); }
+#iicam .ic-tools button { width: 36px; height: 32px; margin: 0; padding: 0; border: 0; background: none; color: var(--ic-ink); display: grid; place-items: center; position: relative; }
+#iicam .ic-tools button.ic-night { width: auto; min-width: 36px; padding: 0 7px 0 5px; display: flex; align-items: center; justify-content: center; gap: 3px; }
+#iicam .ic-jmoon { display: block; width: 18px; height: 18px; border-radius: 50%; flex: 0 0 18px;
+  background: radial-gradient(circle at 32% 44%, transparent 0 47%, #eef4f8 48%); }
+#iicam .ic-night.on .ic-jmoon { filter: drop-shadow(0 0 4px rgba(255,176,184,.45)); }
+#iicam .ic-nsec { position: static; font: 600 11px/1 Poppins, sans-serif; letter-spacing: .04em; color: var(--ic-ink); text-shadow: 0 0 4px #050203; }
+#iicam .ic-night:not(.on) .ic-nsec { display: none; }
+#iicam .ic-flash i, #iicam .ic-more i { display: block; width: 16px; height: 16px; }
+#iicam .ic-flash.off { opacity: .4; }
+#iicam .ic-rec { position: absolute; left: 0; right: 0; top: calc(8px + env(safe-area-inset-top, 0px)); margin: 0; text-align: center;
+  font: 500 13px/1 Poppins, sans-serif; letter-spacing: .14em; color: var(--ic-red); pointer-events: none; }
+#iicam .ic-rec i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--ic-red); vertical-align: 0; box-shadow: 0 0 6px var(--ic-red); }
+#iicam .ic-locklab { position: absolute; left: 0; right: 0; z-index: 5; top: calc(76px + env(safe-area-inset-top, 0px)); margin: 0; text-align: center;
+  font: 600 12px/1 Poppins, sans-serif; letter-spacing: .16em; color: #f5e27a; text-shadow: 0 0 8px rgba(0,0,0,.7); pointer-events: none; }
+#iicam .ic-evread { position: absolute; left: 0; right: 0; z-index: 5; top: calc(96px + env(safe-area-inset-top, 0px)); margin: 0; text-align: center;
+  font: 500 12px/1 Poppins, sans-serif; letter-spacing: .08em; color: var(--ic-ink); text-shadow: 0 0 8px rgba(0,0,0,.7); pointer-events: none; }
+
+/* the frame: 3:4, true colour, dominant */
+#iicam .ic-frame { position: relative; flex: 1 1 auto; width: 100%; max-width: 100vw; margin: 0 auto; aspect-ratio: 3 / 4; max-height: calc(100dvh - 118px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  background: #000; overflow: hidden; }
+#iicam .ic-view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+#iicam .ic-tint, #iicam .ic-vig { position: absolute; inset: 0; pointer-events: none; }
+#iicam.dip .ic-frame::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--ic-dip); pointer-events: none; animation: icdip var(--ic-dipms) var(--ic-ease) both; }
+@keyframes icdip { 0% { opacity: var(--ic-dip); } 100% { opacity: 0; } }
+#iicam .ic-grid { position: absolute; inset: 0; pointer-events: none; }
+#iicam .ic-grid i { position: absolute; background: rgba(243,243,238,.28); }
+#iicam .ic-grid i:nth-child(1) { left: 33.33%; top: 0; bottom: 0; width: 1px; }
+#iicam .ic-grid i:nth-child(2) { left: 66.66%; top: 0; bottom: 0; width: 1px; }
+#iicam .ic-grid i:nth-child(3) { top: 33.33%; left: 0; right: 0; height: 1px; }
+#iicam .ic-grid i:nth-child(4) { top: 66.66%; left: 0; right: 0; height: 1px; }
+/* 16:9 guides live inside the same 3:4 FOV — no punch-in */
+#iicam .ic-wideg { position: absolute; left: 0; right: 0; pointer-events: none; background: rgba(0,0,0,.38); }
+#iicam .ic-wideg.top { top: 0; }
+#iicam .ic-wideg.bot { bottom: 0; }
+#iicam .ic-wideg b { position: absolute; left: 0; right: 0; height: 1px; background: rgba(243,243,238,.55); }
+#iicam .ic-wideg.top b { bottom: 0; }
+#iicam .ic-wideg.bot b { top: 0; }
+#iicam:not(.wide) .ic-wideg { display: none; }
+#iicam .ic-focus { position: absolute; width: 72px; height: 72px; margin: -36px 0 0 -36px; border: 1.5px solid #f5e27a; background: none; pointer-events: none; opacity: 0; }
+#iicam .ic-focus.go { animation: icfoc 1s var(--ic-ease) both; }
+@keyframes icfoc { 0% { opacity: 1; transform: scale(1.18); } 20% { opacity: 1; transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+#iicam.ae-lock .ic-focus { opacity: 1; animation: none; border-color: #f5e27a; }
+#iicam .ic-sun { position: absolute; left: 58%; top: 42%; width: 28px; height: 28px; margin: -14px 0 0 0; touch-action: none; }
+#iicam .ic-sun[hidden] { display: none !important; }
+#iicam .ic-sun i { display: none; } /* a rail only while nudging, drawn if .rail */
+#iicam .ic-sun.rail { height: 140px; margin-top: -70px; }
+#iicam .ic-sun.rail i { display: block; position: absolute; left: 13px; top: 0; bottom: 0; width: 1px; background: #f5e27a; }
+#iicam .ic-sun b { position: absolute; left: 2px; top: 50%; width: 24px; height: 24px; margin-top: -12px; background: none; border: 0; }
+#iicam .ic-sun b svg { width: 24px; height: 24px; stroke: #f5e27a; fill: none; stroke-width: 1.5; overflow: visible; filter: drop-shadow(0 0 4px #000); }
+#iicam .ic-toast { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; pointer-events: none; text-shadow: 0 0 10px #000; opacity: 0; }
+#iicam .ic-toast.in { animation: ict .32s var(--ic-ease) both; } #iicam .ic-toast.out { opacity: 1; animation: icto .3s var(--ic-ease) both; }
+@keyframes ict { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes icto { to { opacity: 0; } }
+#iicam .ic-hist { position: absolute; right: 8px; top: 8px; width: 88px; height: 48px; opacity: .85; pointer-events: none; }
+#iicam .ic-level { position: absolute; left: 10%; right: 10%; top: 50%; height: 1px; background: rgba(243,243,238,.35); pointer-events: none; transform-origin: 50% 50%; }
+#iicam .ic-level i { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 1px solid var(--ic-rose); }
+#iicam .ic-exlab { position: absolute; left: 0; right: 0; bottom: 12px; margin: 0; text-align: center; font-size: 11px; letter-spacing: .14em; color: var(--ic-dim); }
+
+/* dock */
+#iicam .ic-dock { position: relative; z-index: 4; padding: 6px calc(18px + env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) calc(18px + env(safe-area-inset-left, 0px));
+  background: #050203; }
+#iicam .ic-dock::before { content: ''; position: absolute; left: 50%; top: -20px; width: 180px; height: 180px; margin-left: -90px; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(243,243,238,.28) 0.5px, transparent 0.7px);
+  background-size: 8px 8px; opacity: .18;
+  -webkit-mask: radial-gradient(circle, #000 28%, transparent 68%);
+  mask: radial-gradient(circle, #000 28%, transparent 68%); }
+/* zoom chips sit on the picture, just above the shutter, like the phone's own camera */
+#iicam .ic-zooms { position: absolute; left: 0; right: 0; bottom: calc(112px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: center; align-items: center; gap: 14px; margin: 0; z-index: 5; pointer-events: none; }
+#iicam .ic-zooms button { pointer-events: auto; margin: 0; min-width: 28px; height: 28px; padding: 0 4px; border-radius: 14px; border: 0; background: none;
+  color: var(--ic-ink); font: 500 13px/28px Poppins, sans-serif; letter-spacing: .04em; text-shadow: 0 0 8px #000; }
+#iicam .ic-zooms button.on { min-width: 28px; height: 28px; border-radius: 50%; background: var(--ic-paper); color: #111; text-shadow: none; font-weight: 600; }
+#iicam.dialing .ic-zooms, #iicam:has(.ic-dial:not([hidden])) .ic-zooms { opacity: 0; pointer-events: none; }
+#iicam .ic-dial { position: absolute; left: 0; right: 0; bottom: calc(148px + env(safe-area-inset-bottom, 0px)); height: 230px; pointer-events: none; z-index: 5; }
+#iicam .ic-dial[hidden] { display: none; }
+#iicam .ic-dial::before { content: ''; position: absolute; left: 50%; bottom: -90px; width: 480px; height: 480px; margin-left: -240px;
+  border: 1px solid var(--ic-hair); border-radius: 50%; pointer-events: none; opacity: .7;
+  -webkit-mask: linear-gradient(to top, transparent 28%, #000 33%, #000 39%, transparent 44%);
+  mask: linear-gradient(to top, transparent 28%, #000 33%, #000 39%, transparent 44%); }
+#iicam .ic-dial b { position: absolute; left: 50%; bottom: 8px; width: 58px; margin-left: -29px; text-align: center;
+  font: 500 15px/1.1 Poppins, sans-serif; letter-spacing: .02em; color: var(--ic-ink); text-shadow: 0 0 8px #000;
+  transform-origin: 50% 240px; pointer-events: none; }
+#iicam .ic-dial b.on { color: var(--ic-paper); }
+#iicam .ic-dial b i { display: block; font-style: normal; font-size: 9px; letter-spacing: .14em; color: var(--ic-rose); text-shadow: 0 0 6px #000; margin-top: 2px; }
+
+#iicam .ic-row { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; min-height: 84px; }
+#iicam .ic-thumb { width: 52px; height: 52px; margin: 0; padding: 0; border: 1px solid var(--ic-hair); border-radius: 50%; background: #111; overflow: hidden; }
+#iicam .ic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: none !important; }
+#iicam .ic-thumb[hidden] { display: block !important; visibility: visible; pointer-events: none; opacity: .4; }
+#iicam .ic-shutwrap { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+#iicam .ic-shutter { width: 84px; height: 84px; margin: 0; padding: 0; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; }
+#iicam .ic-shutter i { display: block; width: 68px; height: 68px; border-radius: 50%; background: #f3f3ee; box-shadow: 0 0 0 3px #050203, 0 0 0 5px #f3f3ee; }
+#iicam.recording .ic-shutter i { box-shadow: 0 0 0 3px #050203, 0 0 0 5px var(--ic-red); }
+#iicam .ic-shutter:active i, #iicam .ic-shutter.down i { transform: scale(.94); }
+#iicam .ic-lockrec { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px 0 0 -118px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ic-red); color: #f3f3ee; display: grid; place-items: center; z-index: 3;
+  box-shadow: 0 0 0 2px rgba(5,2,3,.85), 0 0 10px rgba(255,68,87,.45); }
+#iicam .ic-lockrec[hidden] { display: none; }
+#iicam .ic-lockrec.on { box-shadow: 0 0 0 2px #f3f3ee, 0 0 12px rgba(255,68,87,.7); }
+#iicam .ic-lockrec svg { width: 16px; height: 16px; stroke: #f3f3ee; fill: none; stroke-width: 1.7; }
+#iicam .ic-flip { width: 48px; height: 48px; margin: 0; padding: 0; border: 0; background: none; color: var(--ic-ink); display: grid; place-items: center; }
+#iicam .ic-flip svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+/* More */
+#iicam .ic-moreSheet { position: absolute; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 6;
+  background: #0b0a09; border: 1px solid var(--ic-hair); border-radius: 18px; padding: 16px 16px 12px; color: var(--ic-ink); }
+#iicam .ic-moreSheet[hidden] { display: none; }
+#iicam .ic-moreSheet h3 { margin: 0 0 12px; font: 500 11px/1 Poppins, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--ic-dim); }
+#iicam .ic-moreSheet .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 40px; border-top: 1px solid rgba(243,243,238,.1); font: 400 14px/1 Poppins, sans-serif; }
+#iicam .ic-moreSheet .row span { letter-spacing: .04em; }
+#iicam .ic-moreSheet button.opt { margin: 0; padding: 0 10px; height: 28px; border-radius: 14px; border: 1px solid var(--ic-hair); background: none; color: var(--ic-ink);
+  font: 500 10px/28px Poppins, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+#iicam .ic-moreSheet button.opt.on { border-color: var(--ic-ink); }
+#iicam .ic-moreSheet .seg { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+#iicam .ic-moreSheet .done { display: block; width: 100%; margin: 12px 0 0; padding: 0; height: 36px; border: 0; background: none;
+  color: var(--ic-dim); font: 500 12px/36px Poppins, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+
+/* Tune stays a dark sheet, no blur */
+#iicam .ct { position: absolute; left: 0; right: 0; bottom: 0; top: 18%; z-index: 7; background: rgba(6,6,8,.96);
+  border-radius: 18px 18px 0 0; overflow: auto; color: var(--ic-ink); padding: 12px 16px 24px; }
+#iicam .ct[hidden] { display: none; }
+
+/* looks: chrome only */
+html.red #iicam { --ic-ink: #FF4457; --ic-dim: rgba(255,68,87,.7); --ic-hair: rgba(255,68,87,.34); }
+html.red #iicam .ic-shutter i { background: #FFB0B8; box-shadow: 0 0 0 3px #050203, 0 0 0 5px #FF4457; }
+html.red #iicam .ic-jmoon { background: radial-gradient(circle at 32% 44%, transparent 0 47%, #FF4457 48%); }
+html.red #iicam .ic-fmt, html.red #iicam .ic-tools { color: #FF4457; }
+html.e80-bit #iicam { background: #f3f3ee; color: #111; --ic-ink: #111; --ic-dim: rgba(17,17,17,.65); --ic-hair: #111; }
+html.e80-bit #iicam .ic-dock, html.e80-bit #iicam .ic-top { background: #f3f3ee; }
+html.e80-bit #iicam .ic-fmt, html.e80-bit #iicam .ic-tools { background: #f3f3ee; color: #111; }
+html.e80-bit #iicam .ic-jmoon { background: radial-gradient(circle at 32% 44%, transparent 0 47%, #111 48%); }
+html.e80-bit #iicam .ic-shutter i { background: #111; box-shadow: 0 0 0 3px #f3f3ee, 0 0 0 5px #111; }
+html.e80-bit #iicam .ic-dock::before { background-image: radial-gradient(circle, rgba(17,17,17,.35) 0.5px, transparent 0.7px); }
+
+/* Scope host (kept) */
+#icscope { position: fixed; inset: 0; z-index: 5200; background: #000; color: var(--ink, #e8e4dc); touch-action: none; }
+#icscope[hidden] { display: none; }
+#icscope .ics-stage { position: absolute; inset: 0; background: #000; display: grid; place-items: center; }
+#icscope .ics-frame { position: relative; overflow: hidden; background: #000; width: 100%; height: 100%; }
+#icscope .ics-frame video, #icscope .ics-frame img { filter: none !important; -webkit-filter: none !important; mix-blend-mode: normal !important; }
+#icscope .ics-chrome { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; margin: 0; padding: 18px calc(10px + env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) calc(10px + env(safe-area-inset-left, 0px)); background: linear-gradient(transparent, rgba(0,0,0,.72) 30%, rgba(0,0,0,.85)); transition: opacity .35s; }
+#icscope.sfull .ics-chrome { pointer-events: auto; }
+#icscope.sfull.calm .ics-chrome, #icscope.sfull.calm .ics-back { opacity: 0; pointer-events: none; }
+#icscope.sfull.calm { cursor: none; }
+#icscope .ics-back { display: none; position: absolute; left: calc(10px + env(safe-area-inset-left, 0px)); top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 4; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--ink, #e8e4dc); }
+#icscope .scope { margin: 0; color: var(--ink, #e8e4dc); --sc-mint: var(--ink, #e8e4dc); --sc-line: rgba(232,228,220,.32); --sc-ink: var(--ink, #e8e4dc); --sc-dim: rgba(232,228,220,.62); }
+#icscope .scope .sc-b { background: none; border-color: rgba(232,228,220,.28); }
+#icscope .scope .sc-fill { background: linear-gradient(90deg, rgba(255,176,184,.12), rgba(232,228,220,.75)); }
+#icscope .scope .sc-rail .tk.on { background: #e8e4dc; box-shadow: 0 0 6px 2px rgba(232,228,220,.35); animation: none; }
+#icscope .scope .sc-head { background: rgba(232,228,220,.85); box-shadow: 0 0 6px rgba(232,228,220,.4); }
+#icscope .scope .sc-head::after { background: #e8e4dc; box-shadow: 0 0 8px 2px rgba(232,228,220,.45), 2px 2px 0 -1px #FFB0B8, -2px -2px 0 -1px #FF4457; }
+#icscope .sc-fit.ld::before, #icscope .sc-fit.ld::after { display: none; }
+html.red #icscope .ics-back, html.red #icscope .scope { color: var(--red-ink, #FF4457); --sc-mint: var(--red-ink, #FF4457); --sc-ink: var(--red-ink, #FF4457); --sc-dim: rgba(255,68,87,.7); --sc-line: rgba(255,68,87,.34); }
+html.red #icscope .scope .sc-fill { background: linear-gradient(90deg, rgba(255,68,87,.15), rgba(255,176,184,.8)); }
+html.red #icscope .scope .sc-rail .tk.on, html.red #icscope .scope .sc-head::after { background: #FF4457; box-shadow: 0 0 8px 2px rgba(255,68,87,.45), 2px 2px 0 -1px #FFB0B8; }
+html.e80-bit #icscope, html.e80-bit #icscope .ics-stage { background: #111; }
+#icscope, #icscope * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.icscope-on #chrome { z-index: 5300; }
+#iicam .ct-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+#iicam .ct-top b { font: 500 11px/1 Poppins, sans-serif; letter-spacing: .22em; }
+#iicam .ct-done { margin: 0; border: 0; background: none; color: var(--ic-ink); font: 500 12px/1 Poppins, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+#iicam .ct-g { border-top: 1px solid var(--ic-hair); padding: 10px 0; }
+#iicam .ct-g h4 { margin: 0 0 4px; font: 500 16px/1.2 Poppins, sans-serif; }
+#iicam .ct-g p { margin: 0 0 8px; font-size: 12px; color: var(--ic-dim); }
+#iicam .ct-r, #iicam .ct-t { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 32px; font-size: 13px; }
+#iicam .ct-r input[type=range] { flex: 1; }
+html.e80-bit #iicam .ic-zooms button.on { background: #111; color: #f3f3ee; }

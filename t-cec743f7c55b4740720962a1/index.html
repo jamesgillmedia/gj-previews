@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-base="night" data-red="0" data-1br="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1D1D1F">
+<title>photo blender · ii</title>
+<link rel="icon" href="assets/mark/ii-v1-geometric-night-tight.svg">
+<script>
+/* Look before first paint: no flash of the wrong paper. night|1bit base, red accents, 1-bit red display. */
+(function(){var d=document.documentElement,b='night',r='0',o='0';
+try{var l=JSON.parse(localStorage.getItem('ii.blender.look')||'null');if(l){b=l.b==='1bit'?'1bit':'night';r=l.r==='1'?'1':'0';o=l.o==='1'?'1':'0';}}catch(e){}
+try{var q=new URLSearchParams(location.search);if(q.get('look')){var p=q.get('look').split('-');b=p[0]==='1bit'?'1bit':'night';r=p.indexOf('red')>0?'1':'0';o=q.get('look')==='1bitred'?'1':o;if(o==='1')b='1bit';}}catch(e){}
+d.setAttribute('data-base',b);d.setAttribute('data-red',r);d.setAttribute('data-1br',o);})();
+</script>
+<link rel="stylesheet" href="assets/blender.css">
+</head>
+<body>
+<div class="paper" aria-hidden="true"></div>
+<canvas id="flecks" aria-hidden="true"></canvas>
+
+<main class="app" id="app">
+  <header class="top" id="top">
+    <span class="syl" role="img" aria-label="ᑕᐣᓯ"></span>
+    <div class="lock" aria-label="ii photo blender">
+      <span class="mk">
+        <img class="p" src="assets/mark/ii-v1-geometric-paper-tight.svg" alt="">
+        <img class="n" src="assets/mark/ii-v1-geometric-night-tight.svg" alt="">
+        <img class="r" src="assets/mark/ii-mono-red.svg" alt="">
+      </span>
+      <span class="nm">photo blender</span>
+    </div>
+    <button type="button" class="tunebtn" id="tunebtn" aria-expanded="false" aria-controls="tune">tune</button>
+  </header>
+
+  <section class="stage" id="stage" aria-label="The live blend">
+    <canvas id="blend"></canvas>
+    <div class="pick" id="pick">
+      <button type="button" class="pickbtn" id="pickbtn">pick 3 to 6 photos</button>
+      <p class="picknote">your photos stay on this phone</p>
+    </div>
+    <div class="rec" id="rec" hidden><i></i><span id="rectime">0:00</span></div>
+    <div class="said" id="said" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="sources" id="sources" aria-label="Sources">
+    <div class="strip" id="strip"></div>
+    <button type="button" class="add" id="addbtn" aria-label="Add photos">+</button>
+  </section>
+
+  <section class="controls" id="controls" aria-label="Blend controls">
+    <div class="dialwrap">
+      <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Blend dial" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="face" cx="50" cy="50" r="46"/>
+          <g id="ticks"></g>
+          <line id="needle" x1="50" y1="50" x2="50" y2="13"/>
+          <circle class="hub" cx="50" cy="50" r="4"/>
+        </svg>
+      </div>
+      <span class="dl">blend</span>
+    </div>
+    <div class="side">
+      <div class="crow">
+        <span class="cl">frames</span>
+        <div class="seg" id="frames" role="radiogroup" aria-label="Frame count">
+          <button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button>
+        </div>
+      </div>
+      <div class="crow">
+        <span class="cl">layering</span>
+        <div class="seg wrap" id="layering" role="radiogroup" aria-label="Layering type">
+          <button type="button" data-v="plain">plain</button><button type="button" data-v="burn">soft burn</button><button type="button" data-v="light">soft light</button><button type="button" data-v="deep">deep burn</button><button type="button" data-v="overlay">overlay</button><button type="button" data-v="screen">screen</button>
+        </div>
+      </div>
+      <div class="crow">
+        <span class="cl">motion</span>
+        <input type="range" id="motion" min="0" max="100" value="0" aria-label="Motion: slow drift of the blend">
+      </div>
+    </div>
+  </section>
+
+  <footer class="bottom" id="bottom">
+    <div class="modes" id="modes" role="radiogroup" aria-label="Capture mode">
+      <button type="button" data-v="still" aria-checked="true">still</button>
+      <button type="button" data-v="clip">clip</button>
+    </div>
+    <button type="button" class="disc" id="disc" aria-label="Hold to capture two images">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" id="prog" cx="50" cy="50" r="46"/></svg>
+      <i></i>
+    </button>
+    <a class="arch" id="archlnk" href="archive/">iiarchive</a>
+  </footer>
+</main>
+
+<input type="file" id="filein" accept="image/*" multiple hidden>
+
+<aside class="tune" id="tune" role="dialog" aria-label="Tune" aria-hidden="true">
+  <div class="tune-top"><span>tune</span><button type="button" id="tuneclose">close</button></div>
+  <div class="tune-body">
+    <h3>look</h3>
+    <div class="trow"><span>paper</span><div class="seg" id="t-base"><button type="button" data-v="night">night</button><button type="button" data-v="1bit">1-bit <span class="sylt" role="img" aria-label="ᑕᐣᓯ"></span></button></div></div>
+    <div class="trow"><span>red</span><div class="seg" id="t-red"><button type="button" data-v="0">off</button><button type="button" data-v="1">on</button></div></div>
+    <div class="trow"><span>1-bit red</span><div class="seg" id="t-1br"><button type="button" data-v="0">off</button><button type="button" data-v="1">on</button></div></div>
+    <div class="trow slide"><span>glow</span><input type="range" id="t-glow" min="0" max="100" value="50" aria-label="Glow in 1-bit red"><em id="glowv">50</em></div>
+    <h3>capture view</h3>
+    <div class="trow"><span>current view</span><button type="button" class="tdisc" id="t-cap" aria-label="Capture the current view as a PNG"></button></div>
+    <details class="deep">
+      <summary>clip settings</summary>
+      <div class="trow"><span>resolution</span><div class="seg" id="t-res"><button type="button" data-v="720">720</button><button type="button" data-v="1080">1080</button></div></div>
+      <div class="trow"><span>fps</span><div class="seg" id="t-fps"><button type="button" data-v="24">24</button><button type="button" data-v="30">30</button></div></div>
+      <div class="trow"><span>bitrate</span><div class="seg" id="t-br"><button type="button" data-v="4">4 Mb</button><button type="button" data-v="8">8 Mb</button><button type="button" data-v="16">16 Mb</button></div></div>
+    </details>
+  </div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<script src="assets/archive-intake.js"></script>
+<script src="assets/mp4mux.js"></script>
+<script src="assets/blender.js"></script>
+</body>
+</html>
